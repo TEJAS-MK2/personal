@@ -4,7 +4,6 @@ import {
   AboutPage, ContactPage, ExperimentsPage, HomePage, NotFoundPage,
   WritingPage, UsesPage, NowPage,
 } from './pages/Pages'
-import './reference-style.css'
 import './mobbin-style.css'
 
 const knownRoutes = new Set(['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact'])
@@ -16,18 +15,15 @@ function readPath() {
 
 function pageMetadata(path: string) {
   const metadata: Record<string, { title: string; description: string }> = {
-    '/': {
-      title: 'Pijush Chakraborty — Student developer',
-      description: 'The personal website of Pijush Chakraborty: software, systems and curiosity.',
-    },
-    '/about': { title: 'About — PIJUSH', description: 'A little about Pijush, a student developer who learns by building.' },
-    '/experiments': { title: 'Interests — PIJUSH', description: 'Systems, creative web experiences and developer tools.' },
-    '/writing': { title: 'Writing — PIJUSH', description: 'Technical notes and observations from the process of building software.' },
-    '/uses': { title: 'Uses — PIJUSH', description: 'The tools and technologies Pijush uses to learn and build.' },
-    '/now': { title: 'Now — PIJUSH', description: 'What Pijush is currently learning and building.' },
-    '/contact': { title: 'Contact — PIJUSH', description: 'Get in touch with Pijush through verified public channels.' },
+    '/': { title: 'Pijush Chakraborty — Student developer', description: 'A personal website about software, systems, thoughtful interfaces and learning by building.' },
+    '/about': { title: 'About — Pijush Chakraborty', description: 'A little context about Pijush and how he approaches learning software.' },
+    '/experiments': { title: 'Interests — Pijush Chakraborty', description: 'Web interfaces, systems, networks and developer tools.' },
+    '/writing': { title: 'Field notes — Pijush Chakraborty', description: 'Working notes and observations about learning and building software.' },
+    '/uses': { title: 'Uses — Pijush Chakraborty', description: 'The tools and environments in Pijush’s current toolkit.' },
+    '/now': { title: 'Now — Pijush Chakraborty', description: 'A snapshot of what Pijush is currently learning and exploring.' },
+    '/contact': { title: 'Contact — Pijush Chakraborty', description: 'Get in touch through Pijush’s public GitHub profile.' },
   }
-  return { ...(metadata[path] ?? { title: 'Page not found — PIJUSH', description: 'This page could not be found.' }), indexable: knownRoutes.has(path) }
+  return { ...(metadata[path] ?? { title: 'Page not found — Pijush Chakraborty', description: 'This page could not be found.' }), indexable: knownRoutes.has(path) }
 }
 
 export default function App() {
