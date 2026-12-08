@@ -38,7 +38,7 @@ export function HomePage() {
       </div>
       <div className="hero-visual">
         <div className="visual-coordinate">22°34' N / 88°22' E</div>
-        <div className="portrait-frame"><img src="/profile-photo.webp" alt="Portrait of Pijush Chakraborty" width="1096" height="1536" fetchPriority="high" /></div>
+        <div className="portrait-frame"><img src="/profile-photo.avif" alt="Portrait of Pijush Chakraborty" width="416" height="583" fetchPriority="high" /></div>
         <div className="orbit orbit-one" /><div className="orbit orbit-two" />
         <div className="visual-stamp"><span>PC</span><small>BUILD<br />THINK<br />REPEAT</small></div>
         <p className="visual-caption">A WORK IN PROGRESS — LIKE THE WEB</p>
