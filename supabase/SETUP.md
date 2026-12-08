@@ -1,3 +1,5 @@
+> **Legacy infrastructure documentation:** These instructions describe the former VAULT application. The current PIJUSH personal website does not use Supabase authentication or storage. Preserve the existing project, bucket, objects, users and policies; do not follow these setup steps as part of website deployment.
+
 # Supabase setup
 
 VAULT is cloud-only. The dedicated Supabase project and private object bucket have already been created.

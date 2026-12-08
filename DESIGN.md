@@ -1,3 +1,5 @@
+> **Archived document:** This is the former VAULT product design specification. It does not describe the current PIJUSH personal website and is retained only as historical project context.
+
 # VAULT — Design specification
 
 ## Research references

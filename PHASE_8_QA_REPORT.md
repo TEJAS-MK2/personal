@@ -1,3 +1,5 @@
+> **Historical QA report:** Results below apply only to the branch, commit and date named in this report. They do not certify the current maintenance branch or the live production site.
+
 # PIJUSH Phase 8 — QA report
 
 Date: 22 November 2026

@@ -1,3 +1,5 @@
+<!-- Historical research only: this inventory is not rendered by the live site. The current website intentionally has no public project catalogue or repository timeline. Verify facts before any future editorial use. -->
+
 # PIJUSH — Content and Project Inventory
 
 Status: Initial inventory only. Repository names and past project context are leads, not proof of current production status. Verify each repository, live demo, screenshots, current state and authorship before publishing any claim.
