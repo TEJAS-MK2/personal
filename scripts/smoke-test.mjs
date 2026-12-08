@@ -35,12 +35,12 @@ assert.ok(cssAssets.length === 1, 'The site should ship one consolidated stylesh
 assert.ok(jsAssets.length > 0, 'The app must emit JavaScript')
 const css = readFileSync(assetsPath + '/' + cssAssets[0], 'utf8')
 assert.ok(statSync(assetsPath + '/' + cssAssets[0]).size > 7000, 'The stylesheet must contain the complete design system')
-for (const selector of ['site-header', 'hero-portrait', 'interest-row', 'now-band', 'toolkit-list', 'inner-page', 'contact-destination']) {
+for (const selector of ['site-header', 'hero-visual', 'interest-grid', 'now-section', 'toolkit-list', 'inner-page', 'contact-destination']) {
   assert.ok(css.includes(selector), `Missing design styling: ${selector}`)
 }
 
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
-for (const phrase of ['Pijush', 'Curious by nature', 'Web interfaces', 'Learning, testing', 'GitHub / TEJAS-MK2']) {
+for (const phrase of ['Pijush', 'I make things', 'Web interfaces', 'Making interfaces feel considered', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), `Missing site content: ${phrase}`)
 }
 for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
@@ -55,4 +55,4 @@ assert.match(guide, /Public GitHub account/)
 assert.equal(profile.github_username, 'TEJAS-MK2')
 assert.equal(profile.privacy.private_activity_exposed, false)
 assert.equal(profile.privacy.interactive_agent, false)
-console.log('PIJUSH production smoke test passed: consolidated CSS, metadata, all routes, portrait, editorial content and privacy boundaries.')
+console.log('PIJUSH production smoke test passed: consolidated CSS, metadata, all routes, portrait, portfolio content and privacy boundaries.')
