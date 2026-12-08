@@ -36,7 +36,7 @@ export function HomePage() {
         </div>
         <div className="reference-profile-visual">
           <div className="reference-profile-frame">
-            <img src="https://avatars.githubusercontent.com/u/300078060?v=4" alt="Pijush's public GitHub avatar" />
+            <img src="/profile-photo.jpg" alt="Portrait of Pijush Chakraborty" />
             
           </div>
           <div className="reference-profile-caption"><span>STUDENT DEVELOPER</span><span>SOFTWARE & SYSTEMS</span></div>
