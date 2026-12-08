@@ -29,8 +29,8 @@ test('navigation is route-aware and exposes active-page semantics', () => {
 test('homepage is a personal introduction and does not publish a project catalogue or timeline', () => {
   assert.doesNotMatch(pages, /GitHubTimeline|reference-timeline|id="projects"/)
   assert.match(pages, /Pijush/)
-  assert.match(pages, /Systems & infrastructure/)
-  assert.match(pages, /Creative web/)
+  assert.match(pages, /Systems & networking/)
+  assert.match(pages, /Web interfaces/)
   assert.match(pages, /Developer tools/)
 })
 
