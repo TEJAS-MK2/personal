@@ -124,3 +124,4 @@ export function NotFoundPage() {
     <a className="reference-text-link" href="/">Return home ↗</a>
   </div>
 }
+
