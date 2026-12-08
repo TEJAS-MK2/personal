@@ -19,12 +19,12 @@ const focusAreas = [
 export function HomePage() {
   return <div className="reference-home">
     <section className="reference-hero">
-      <div className="reference-hero-top"><span>STUDENT DEVELOPER</span><span>INDEPENDENT / EST. 2026</span></div>
+      <div className="reference-hero-top"><span>PERSONAL WEBSITE</span><span>SOFTWARE · SYSTEMS · WEB</span></div>
       <div className="reference-hero-main">
         <div className="reference-hero-copy">
           <p className="reference-eyebrow"><i /> HELLO, I'M PIJUSH</p>
           <h1>Pijush<br /><em>Chakraborty.</em></h1>
-          <p className="reference-hero-lede">I build things for the web, explore how technology works and learn by turning curious ideas into real, working software.</p>
+          <p className="reference-hero-lede">I’m a student developer interested in how software works — from the systems behind it to the interfaces people use.</p>
           <div className="reference-hero-links">
             <a href="#work" className="reference-primary-link">Explore what I do <span>↓</span></a>
             <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer" className="reference-secondary-link">GitHub ↗</a>
@@ -42,19 +42,19 @@ export function HomePage() {
           <div className="reference-profile-caption"><span>CURIOUS BY DEFAULT</span><span>BUILD / LEARN / REPEAT</span></div>
         </div>
       </div>
-      <div className="reference-hero-bottom"><span>SCROLL TO EXPLORE ↓</span><span>BASED IN INDIA · BUILDING IN PUBLIC</span></div>
+      <div className="reference-hero-bottom"><span>SCROLL TO EXPLORE ↓</span><span>BASED IN INDIA · STUDENT DEVELOPER</span></div>
     </section>
 
     <section className="reference-intro-line">
       <span>A LITTLE ABOUT ME</span>
-      <p>Technology is a playground for questions. I like learning how things work, then making something useful with what I discover.</p>
+      <p>I enjoy understanding how software is put together, experimenting with new tools and building small products to test what I learn.</p>
     </section>
 
     <section className="reference-section reference-focus" id="work" aria-labelledby="focus-title">
       <div className="reference-section-meta"><span>01 / WHAT I EXPLORE</span><span>ALWAYS LEARNING</span></div>
       <div className="reference-section-title">
         <h2 id="focus-title">Things I keep<br /><em>coming back to.</em></h2>
-        <p>Different disciplines, one shared instinct: understand how things work, then see what else they can do.</p>
+        <p>These are the areas I spend most of my time learning, experimenting and building in.</p>
       </div>
       <div className="reference-focus-list">{focusAreas.map(item => <article key={item.number}>
         <span>{item.number}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div><span className="reference-focus-arrow" aria-hidden="true">↗</span>
@@ -64,7 +64,7 @@ export function HomePage() {
     <section className="reference-contact" id="contact">
       <div className="reference-section-meta"><span>02 / SAY HELLO</span><span>THE INTERNET IS SMALL</span></div>
       <h2>Have a good<br /><em>idea to share?</em></h2>
-      <p>If you want to talk about technology, share an idea or compare notes on something you’re building, find me on GitHub.</p>
+      <p>For questions, feedback or a conversation about something you’re building, you can reach me through GitHub.</p>
       <a className="reference-primary-link" href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer">Find me on GitHub <span>↗</span></a>
     </section>
   </div>
