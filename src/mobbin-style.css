@@ -151,3 +151,14 @@ body:before{opacity:.07;background-size:64px 64px}
  .contact-band{padding-top:65px;padding-bottom:76px}
  .inner-page{padding-top:65px}
 }
+
+
+/* Preserve the supplied portrait's native aspect ratio and all four edges. */
+.portrait-frame img{
+  display:block;
+  width:100%;
+  height:auto;
+  aspect-ratio:auto;
+  object-fit:contain;
+  object-position:center;
+}
