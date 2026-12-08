@@ -9,10 +9,10 @@ function PageIntro({ number, label, title, children }: { number: string; label: 
 }
 
 const interests = [
-  { number: '01', title: 'The web', copy: 'Interfaces, frontend engineering, responsive systems and the small details that make software feel right.' },
-  { number: '02', title: 'Systems', copy: 'Linux, networking, servers and understanding what happens after you press Enter.' },
+  { number: '01', title: 'Web interfaces', copy: 'Interfaces, frontend engineering, responsive systems and the small details that make software feel right.' },
+  { number: '02', title: 'Systems & networking', copy: 'Linux, networking, servers and understanding what happens after you press Enter.' },
   { number: '03', title: 'Security', copy: 'Learning how systems fail, how to reason about risk and how to test responsibly in controlled environments.' },
-  { number: '04', title: 'Tools', copy: 'Developer utilities, command-line workflows and experiments that make everyday work better.' },
+  { number: '04', title: 'Developer tools', copy: 'Developer utilities, command-line workflows and experiments that make everyday work better.' },
 ]
 
 const toolkit = [
