@@ -1,16 +1,20 @@
 {
-  "schema_version": "1.1",
+  "schema_version": "1.2",
   "name": "Pijush Chakraborty",
   "role": "Student developer",
   "website": "https://pijush.runs-on.dev/",
   "github_username": "TEJAS-MK2",
   "github": "https://github.com/TEJAS-MK2",
   "interests": [
+    "Web interfaces",
     "Systems and infrastructure",
-    "Creative web interfaces",
+    "Networking",
+    "Responsible security learning",
     "Developer tools"
   ],
   "toolkit": [
+    "HTML",
+    "CSS",
     "JavaScript",
     "TypeScript",
     "React",
@@ -18,13 +22,14 @@
     "Python",
     "Flutter",
     "Git",
-    "Linux"
+    "Linux",
+    "Termux"
   ],
   "sections": {
     "home": "/",
     "about": "/about",
     "interests": "/experiments",
-    "writing": "/writing",
+    "field_notes": "/writing",
     "uses": "/uses",
     "now": "/now",
     "contact": "/contact"

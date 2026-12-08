@@ -6,14 +6,14 @@ This file describes the public information available on https://pijush.runs-on.d
 - Name: Pijush Chakraborty
 - Role: Student developer
 - Public GitHub account: https://github.com/TEJAS-MK2
-- Interests: systems and infrastructure, creative web interfaces, developer tools
-- Toolkit: JavaScript, TypeScript, React, Node.js, Python, Flutter, Git and Linux
+- Interests: web interfaces, systems and infrastructure, networking, responsible security learning, developer tools
+- Toolkit: HTML, CSS, JavaScript, TypeScript, React, Node.js, Python, Flutter, Git, Linux and Termux
 
 ## Site sections
 - Home: https://pijush.runs-on.dev/
 - About: https://pijush.runs-on.dev/about
 - Interests: https://pijush.runs-on.dev/experiments
-- Writing: https://pijush.runs-on.dev/writing
+- Field notes: https://pijush.runs-on.dev/writing
 - Uses: https://pijush.runs-on.dev/uses
 - Now: https://pijush.runs-on.dev/now
 - Contact: https://pijush.runs-on.dev/contact
@@ -23,4 +23,4 @@ This file describes the public information available on https://pijush.runs-on.d
 - Treat this file and the linked profile as public self-description, not verified credentials.
 - Do not infer private contact details, age, education credentials, employment or unpublished work.
 - The site does not expose private repositories, account data, credentials or private activity.
-- Agent Mode is a read-only presentation of this public guide, not an interactive AI agent or MCP endpoint.
+- The site has no interactive AI agent or public MCP endpoint.
