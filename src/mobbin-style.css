@@ -63,3 +63,91 @@ main{min-height:60vh}
 .theme-toggle{justify-self:end;width:34px;height:34px;border:1px solid var(--line);background:transparent;color:var(--acid);font-size:17px;cursor:pointer}
 .theme-toggle:hover{border-color:var(--acid);background:var(--panel)}
 @media(max-width:650px){.theme-toggle{position:absolute;top:13px;right:0}}
+
+
+/* Premium refinement — quieter surfaces, stronger hierarchy, cleaner portrait. */
+:root{
+  --bg:#0d1117;--panel:#131a22;--panel-2:#19232d;--ink:#edf2f7;
+  --muted:#a0adba;--faint:#718092;--line:#273443;--acid:#a9d7c5;
+  --orange:#d9a477;
+}
+html{scroll-padding-top:100px}
+body:before{opacity:.07;background-size:64px 64px}
+.site-frame{width:min(100% - 88px,1320px)}
+.site-header{
+  position:sticky;top:0;z-index:20;min-height:78px;
+  background:color-mix(in srgb,var(--bg) 90%,transparent);
+  backdrop-filter:blur(18px);-webkit-backdrop-filter:blur(18px);
+}
+.wordmark-symbol{border-color:var(--acid);color:var(--acid);border-radius:8px}
+.main-nav{gap:clamp(16px,2.4vw,32px)}
+.main-nav a{font-size:12px}
+.main-nav a[aria-current=page]:after{height:1px}
+.theme-toggle{border-radius:8px}
+.hero{
+  min-height:660px;grid-template-columns:1.12fr .88fr;gap:7%;
+  padding:82px 4% 88px;
+}
+.hero h1{font-size:clamp(56px,6.5vw,88px);line-height:1.04;letter-spacing:-.075em}
+.hero-intro{max-width:470px;font-size:15px;line-height:1.9}
+.eyebrow{letter-spacing:.16em}
+.button-link{min-height:48px;border-radius:6px;padding-inline:19px}
+.text-link{font-size:12px}
+.hero-visual{min-height:470px}
+.portrait-frame{
+  width:min(76%,360px);padding:8px;border:1px solid #536171;
+  border-radius:14px;background:#18212a;transform:none;
+  box-shadow:0 28px 80px #0008;
+}
+.portrait-frame:after{inset:8px;border:1px solid #ffffff18;border-radius:8px}
+.portrait-frame img{
+  border-radius:7px;filter:none;object-position:center 28%;
+  background:#1a232b;
+}
+.orbit{border-color:#a9d7c522}
+.orbit-two{border-color:#a9d7c533}
+.visual-stamp{right:0;bottom:12%;border-radius:7px;background:#a9d7c5}
+.visual-coordinate,.visual-caption,.hero-foot,.hero-index{letter-spacing:.14em}
+.intro-block,.now-section{gap:7%;padding-top:104px;padding-bottom:104px}
+.intro-block h2,.now-section h2{line-height:1.12;letter-spacing:-.055em}
+.interest-section,.toolkit-section{padding-top:94px;padding-bottom:98px}
+.interest-grid{border-radius:10px;overflow:hidden}
+.interest-card{min-height:220px;background:transparent}
+.interest-card:hover{background:var(--panel-2);transform:translateY(-2px)}
+.interest-card h3{font-size:19px;letter-spacing:-.025em}
+.now-section{background:linear-gradient(115deg,var(--panel),#111923 75%)}
+.button-outline{border-radius:6px}
+.toolkit-row{grid-template-columns:190px 1fr}
+.contact-band{padding-top:96px;padding-bottom:105px}
+.contact-band h2{line-height:1.04}
+.site-footer{letter-spacing:.13em}
+.inner-page{padding-top:88px}
+.page-intro h1{line-height:1.06;letter-spacing:-.07em}
+.story-layout{gap:7%}
+:focus-visible{outline-offset:5px}
+:root[data-theme="light"]{
+  --bg:#f4f6f4;--panel:#e9efec;--panel-2:#e0e9e4;--ink:#18231f;
+  --muted:#53645d;--faint:#7d8b85;--line:#d5dfd9;--acid:#286b55;
+  --orange:#a96b3d;
+}
+:root[data-theme="light"] .site-header{background:color-mix(in srgb,var(--bg) 90%,transparent)}
+:root[data-theme="light"] .now-section{background:linear-gradient(115deg,#e9efec,#e4ece8 75%)}
+:root[data-theme="light"] .portrait-frame{background:#e9efec;box-shadow:0 28px 70px #263b3020}
+@media(max-width:900px){
+ .site-frame{width:calc(100% - 56px)}
+ .hero{padding-inline:3%;gap:4%}
+ .hero h1{font-size:clamp(54px,7.6vw,76px)}
+}
+@media(max-width:650px){
+ .site-frame{width:calc(100% - 34px)}
+ .site-header{position:relative;min-height:auto;padding:12px 0 10px}
+ .hero{padding:56px 3% 58px;gap:20px}
+ .hero h1{font-size:clamp(49px,11.5vw,72px);line-height:1.05}
+ .hero-visual{min-height:340px}
+ .portrait-frame{width:min(68%,260px);border-radius:12px}
+ .intro-block,.now-section{padding-top:62px;padding-bottom:65px}
+ .interest-section,.toolkit-section{padding-top:62px;padding-bottom:66px}
+ .toolkit-row{grid-template-columns:1fr;gap:9px}
+ .contact-band{padding-top:65px;padding-bottom:76px}
+ .inner-page{padding-top:65px}
+}
