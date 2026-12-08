@@ -23,6 +23,7 @@ assert.match(html, /\/assets\//)
 assert.doesNotMatch(html, /\/Vault\/assets\//)
 assert.match(html, /Content-Security-Policy/)
 assert.match(html, /twitter:card/)
+assert.match(html, /theme-color.*#f7f7f4/)
 assert.doesNotMatch(html, /supabase\.co/)
 assert.equal(fallback, html, 'The 404 fallback must load the same router and assets')
 
@@ -46,6 +47,9 @@ for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/co
   assert.ok(js.includes(route), `The application route or content ${route} must be included in the production bundle`)
 }
 assert.doesNotMatch(js, /GitHubTimeline|reference-timeline/, 'The removed project timeline must not ship')
+assert.ok(js.includes('Curiosity,'), 'The homepage approach section must be present')
+assert.ok(js.includes('What I’m exploring'), 'The homepage exploration link must be present')
+assert.ok(existsSync('dist/profile-photo.jpg'), 'The supplied profile photo must be included in production output')
 assert.doesNotMatch(js, /supabase-js|supabase\.co/, 'The portfolio must not ship a Supabase integration')
 
 const guide = readFileSync('dist/llms.txt', 'utf8')
