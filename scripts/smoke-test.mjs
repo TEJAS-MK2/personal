@@ -40,7 +40,7 @@ for (const selector of ['site-header', 'hero-portrait', 'interest-row', 'now-ban
 }
 
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
-for (const phrase of ['Pijush', 'Curious by nature', 'The web, thoughtfully made', 'Learning, testing', 'GitHub / TEJAS-MK2']) {
+for (const phrase of ['Pijush', 'Curious by nature', 'Web interfaces', 'Learning, testing', 'GitHub / TEJAS-MK2']) {
   assert.ok(js.includes(phrase), `Missing site content: ${phrase}`)
 }
 for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {

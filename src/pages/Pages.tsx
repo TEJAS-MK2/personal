@@ -14,10 +14,10 @@ function PageIntro({ number, label, title, children }: {
 }
 
 const interests = [
-  { number: '01', title: 'Web interfaces', copy: 'Interfaces that feel fast, clear and considered. I enjoy working across the details: structure, interaction, accessibility and visual rhythm.' },
-  { number: '02', title: 'Systems & networking', copy: 'Linux, operating systems, servers, how devices communicate and the layers that make applications work beyond the browser.' },
-  { number: '03', title: 'Responsible security learning', copy: 'How services are exposed, how to understand risk and how to test systems responsibly in a controlled lab.' },
-  { number: '04', title: 'Developer tools', copy: 'Editors, command-line workflows, automation and small utilities that make development more useful.' },
+  { number: '01', title: 'The web, thoughtfully made', copy: 'Interfaces that feel fast, clear and considered. I enjoy working across the details: structure, interaction, accessibility and visual rhythm.' },
+  { number: '02', title: 'Systems beneath the screen', copy: 'Linux, operating systems, servers and the layers that make applications work beyond the browser.' },
+  { number: '03', title: 'Networks & security', copy: 'How devices communicate, how services are exposed and how to test systems responsibly in a lab.' },
+  { number: '04', title: 'Tools for making things', copy: 'Editors, command-line workflows, automation and small utilities that make development more useful.' },
 ]
 
 const toolkit = [

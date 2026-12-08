@@ -3,7 +3,6 @@ import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
 export type Navigate = (path: string) => void
 
 const navigation = [
-  { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Interests', path: '/experiments' },
   { label: 'Notes', path: '/writing' },
