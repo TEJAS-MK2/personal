@@ -140,5 +140,5 @@ export function ContactPage() {
 }
 
 export function NotFoundPage() {
-  return <div className="inner-page not-found-page"><PageIntro number="404" label="NOT FOUND" title={<>Wrong turn.<br /><em>It happens.</em>} /><a className="button-link" href="/">Back to the homepage <span>↗</span></a></div>
+  return <div className="inner-page not-found-page"><PageIntro number="404" label="NOT FOUND" title={<>Wrong turn.<br /><em>It happens.</em></>} /><a className="button-link" href="/">Back to the homepage <span>↗</span></a></div>
 }
