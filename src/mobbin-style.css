@@ -262,3 +262,36 @@ a:focus-visible,button:focus-visible { outline: 2px solid var(--accent); outline
 :root[data-theme="light"] .reference-command-item.active { background: var(--accent-soft); }
 :root[data-theme="light"] .reference-agent-overlay { background: var(--paper); }
 :root[data-theme="light"] .reference-agent-content { background: #fff; }
+
+
+/* Navigation and keyboard interaction refinements. */
+.reference-nav a[aria-current="page"] {
+  background: var(--accent-soft);
+  color: var(--accent);
+}
+.reference-nav a:focus-visible,
+.reference-command-trigger:focus-visible,
+.reference-agent-trigger:focus-visible,
+.reference-theme:focus-visible,
+.reference-command-item:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 3px;
+}
+@media (max-width: 900px) {
+  .reference-header { flex-wrap: wrap; row-gap: 8px; padding-block: 10px; }
+  .reference-nav {
+    order: 3;
+    width: 100%;
+    justify-content: flex-start;
+    gap: 4px;
+    overflow-x: auto;
+    overscroll-behavior-inline: contain;
+    scrollbar-width: thin;
+  }
+  .reference-nav a { flex: 0 0 auto; }
+  .reference-header-actions { margin-left: auto; }
+}
+@media (max-width: 480px) {
+  .reference-nav { padding-bottom: 5px; }
+  .reference-nav a { padding: 8px 10px; }
+}
