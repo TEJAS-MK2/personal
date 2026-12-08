@@ -31,9 +31,9 @@ function useKolkataClock() {
 
 function readSavedTheme() {
   try {
-    return window.localStorage.getItem('pijush-theme') !== 'light'
+    return window.localStorage.getItem('pijush-theme') === 'dark'
   } catch {
-    return true
+    return false
   }
 }
 
