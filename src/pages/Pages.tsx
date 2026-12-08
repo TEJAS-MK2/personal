@@ -29,6 +29,10 @@ export function HomePage() {
             <a href="#work" className="reference-primary-link">Explore what I do <span>↓</span></a>
             <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer" className="reference-secondary-link">GitHub ↗</a>
           </div>
+          <div className="reference-toolkit-preview" aria-label="Current technology toolkit">
+            <span className="reference-toolkit-label">CURRENT TOOLKIT</span>
+            <div className="reference-toolkit-tags"><span>TypeScript</span><span>React</span><span>Node.js</span><span>Python</span><span>Flutter</span></div>
+          </div>
         </div>
         <div className="reference-profile-visual">
           <div className="reference-profile-frame">
