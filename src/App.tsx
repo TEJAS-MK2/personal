@@ -4,12 +4,10 @@ import {
   AboutPage, ContactPage, ExperimentsPage, HomePage, NotFoundPage,
   WritingPage, UsesPage, NowPage,
 } from './pages/Pages'
-import './styles.css'
-import './enhancements.css'
 import './reference-style.css'
 import './mobbin-style.css'
 
-const knownRoutes = new Set(['/','/about','/experiments','/writing','/uses','/now','/contact'])
+const knownRoutes = new Set(['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact'])
 
 function readPath() {
   const path = window.location.pathname.replace(/\/+$/, '')
@@ -17,20 +15,19 @@ function readPath() {
 }
 
 function pageMetadata(path: string) {
-  const titles: Record<string, string> = {
-    '/': 'Pijush Chakraborty — Student developer',
-    '/about': 'About — PIJUSH',
-    '/experiments': 'Experiments — PIJUSH',
-    '/writing': 'Writing — PIJUSH',
-    '/uses': 'Uses — PIJUSH',
-    '/now': 'Now — PIJUSH',
-    '/contact': 'Contact — PIJUSH',
+  const metadata: Record<string, { title: string; description: string }> = {
+    '/': {
+      title: 'Pijush Chakraborty — Student developer',
+      description: 'The personal website of Pijush Chakraborty: software, systems and curiosity.',
+    },
+    '/about': { title: 'About — PIJUSH', description: 'A little about Pijush, a student developer who learns by building.' },
+    '/experiments': { title: 'Interests — PIJUSH', description: 'Systems, creative web experiences and developer tools.' },
+    '/writing': { title: 'Writing — PIJUSH', description: 'Technical notes and observations from the process of building software.' },
+    '/uses': { title: 'Uses — PIJUSH', description: 'The tools and technologies Pijush uses to learn and build.' },
+    '/now': { title: 'Now — PIJUSH', description: 'What Pijush is currently learning and building.' },
+    '/contact': { title: 'Contact — PIJUSH', description: 'Get in touch with Pijush through verified public channels.' },
   }
-  const title = titles[path] ?? 'Page not found — PIJUSH'
-  const description = path === '/'
-    ? 'The personal website of Pijush Chakraborty, student developer and curious builder.'
-    : 'Notes, experiments and personal interests from Pijush.'
-  return { title, description, indexable: knownRoutes.has(path) }
+  return { ...(metadata[path] ?? { title: 'Page not found — PIJUSH', description: 'This page could not be found.' }), indexable: knownRoutes.has(path) }
 }
 
 export default function App() {

@@ -22,12 +22,13 @@
   ],
   "sections": {
     "home": "/",
-    "projects": "/#projects",
-    "work": "/#work",
-    "opensource": "/#oss",
-    "contact": "/#contact"
+    "about": "/about",
+    "interests": "/experiments",
+    "writing": "/writing",
+    "uses": "/uses",
+    "now": "/now",
+    "contact": "/contact"
   },
-  "public_repositories_api": "https://api.github.com/users/TEJAS-MK2/repos",
   "privacy": {
     "public_only": true,
     "private_activity_exposed": false,

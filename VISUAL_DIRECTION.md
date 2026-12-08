@@ -1,3 +1,5 @@
+<!-- Historical design direction. The current live-site direction is a personal profile with no project index/timeline; the older selected-work recommendations below are not current requirements. -->
+
 # PIJUSH — Visual Direction
 
 Status: Phase 2 direction defined and implemented across Phases 3–8. Automated browser/accessibility QA passed; physical-device and assistive-technology review remain.

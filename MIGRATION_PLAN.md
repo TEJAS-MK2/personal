@@ -1,3 +1,5 @@
+> **Historical migration record:** This plan documents the earlier VAULT-to-PIJUSH migration. It is not the current release checklist. The current maintenance branch supersedes its old PR numbers, branch names, status and deployment references. Production remains on `main` until the current changes pass CI and are reviewed.
+
 # PIJUSH Personal Website — Migration Plan
 
 Status: Phases 1–8 implemented on the migration branch. Phase 8 browser QA and accessibility scans passed locally. Final CI passed on head `4c7ae6617ed22bbc2e5207aa0e76963fcd8f5d3b` (run [44944859195](https://github.com/TEJAS-MK2/Vault/actions/runs/44944859195)). PR #8 remains open and draft; production remains unchanged.

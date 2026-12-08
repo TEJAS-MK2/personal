@@ -1,3 +1,5 @@
+> **Historical audit:** Findings below apply to the earlier migration branch and commit. They are not a verification of the current maintenance branch or live production site.
+
 # PIJUSH production-readiness audit
 
 Date: 22 November 2026

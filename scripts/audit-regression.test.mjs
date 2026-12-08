@@ -1,29 +1,61 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, existsSync } from 'node:fs'
 
-const app = readFileSync(new URL('../src/App.tsx', import.meta.url), 'utf8')
-const shell = readFileSync(new URL('../src/components/SiteShell.tsx', import.meta.url), 'utf8')
-const styles = readFileSync(new URL('../src/styles.css', import.meta.url), 'utf8') + readFileSync(new URL('../src/reference-style.css', import.meta.url), 'utf8')
-const policies = readFileSync(new URL('../supabase/storage-policies.sql', import.meta.url), 'utf8')
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
+const app = read('../src/App.tsx')
+const shell = read('../src/components/SiteShell.tsx')
+const palette = read('../src/components/CommandPalette.tsx')
+const agent = read('../src/components/AgentMode.tsx')
+const pages = read('../src/pages/Pages.tsx')
+const styles = read('../src/reference-style.css') + read('../src/mobbin-style.css')
+const policies = read('../supabase/storage-policies.sql')
+const packageJson = JSON.parse(read('../package.json'))
 
-test('portfolio routes are explicit and unknown routes resolve to a not-found page', () => {
+test('all published routes are explicitly routed and unknown routes resolve to not-found', () => {
   for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
     assert.ok(app.includes(`'${route}'`), `Missing route ${route}`)
+    assert.ok(shell.includes(`'${route}'`), `Missing navigation route ${route}`)
   }
   assert.match(app, /return <NotFoundPage \/>/)
 })
 
-test('the portfolio no longer imports the legacy storage client', () => {
-  assert.doesNotMatch(app, /supabase|storageBucket|signInWithOtp/)
+test('navigation is route-aware and exposes active-page semantics', () => {
+  assert.match(shell, /aria-current=\{pathname === item\.path \? 'page' : undefined\}/)
+  assert.match(shell, /navigate\(path\)/)
+  assert.match(shell, /Main navigation/)
 })
 
-test('legacy storage policies remain present and idempotent during the frontend migration', () => {
+test('homepage is a personal introduction and does not publish a project catalogue or timeline', () => {
+  assert.doesNotMatch(pages, /GitHubTimeline|reference-timeline|id="projects"/)
+  assert.match(pages, /Pijush/)
+  assert.match(pages, /Systems & networking/)
+  assert.match(pages, /Web interfaces/)
+  assert.match(pages, /Developer tools/)
+})
+
+test('command palette includes all site routes and keyboard focus management', () => {
+  for (const route of ['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
+    assert.ok(palette.includes(`href: '${route}'`), `Command palette missing ${route}`)
+  }
+  assert.match(palette, /ArrowDown/)
+  assert.match(palette, /event\.key !== 'Tab'/)
+  assert.match(palette, /aria-modal="true"/)
+})
+
+test('Agent Mode is read-only, aborts stale requests and traps keyboard focus', () => {
+  assert.match(agent, /AbortController/)
+  assert.match(agent, /event\.key !== 'Tab'/)
+  assert.match(agent, /aria-modal="true"/)
+  assert.match(agent, /PUBLIC INFORMATION ONLY/)
+})
+
+test('legacy storage policies remain present and idempotent during frontend cleanup', () => {
   const names = [
     'VAULT users can read their own files',
     'VAULT users can upload to their own folder',
     'VAULT users can update their own files',
-    'VAULT users can delete their own files'
+    'VAULT users can delete their own files',
   ]
   for (const name of names) {
     assert.ok(policies.includes(`drop policy if exists "${name}" on storage.objects;`), `Missing idempotent drop for ${name}`)
@@ -31,28 +63,14 @@ test('legacy storage policies remain present and idempotent during the frontend 
   }
 })
 
-test('wordmark accessible name includes its visible label and muted text meets the updated contrast token', () => {
-  assert.match(shell, /aria-label="Pijush home"/)
-  assert.match(styles, /--muted:#77766f/)
+test('portfolio dependencies do not include the unused Supabase client', () => {
+  assert.equal(packageJson.dependencies?.['@supabase/supabase-js'], undefined)
+  assert.equal(existsSync(new URL('../src/lib/supabase.ts', import.meta.url)), false)
 })
 
-
-
-test('the personal site uses a chronological GitHub journey without dedicated project detail routes', () => {
-  assert.doesNotMatch(app, /\/projects\/|data\/projects|ProjectDetailPage|getProject/)
-  const pages = readFileSync(new URL('../src/pages/Pages.tsx', import.meta.url), 'utf8')
-  assert.doesNotMatch(pages, /ProjectArtwork|CaseStudyContent|featured-grid|selected-work|ProjectDetailPage/)
-  assert.match(pages, /GitHubTimeline/)
-})
-
-test('reference-inspired homepage keeps Pijush identity, real interests and accessible interactions', () => {
-  const pages = readFileSync(new URL('../src/pages/Pages.tsx', import.meta.url), 'utf8')
-  assert.match(pages, /Pijush/)
-  assert.match(pages, /Systems & infrastructure/)
-  assert.match(pages, /Creative web/)
-  assert.match(pages, /Developer tools/)
-  assert.match(shell, /Projects/)
-  assert.match(shell, /AgentMode/)
-  assert.match(styles, /reference-hero/)
+test('theme preference is persisted safely and active navigation is exposed accessibly', () => {
+  assert.match(shell, /localStorage\.getItem\('pijush-theme'\)/)
+  assert.match(shell, /localStorage\.setItem\('pijush-theme'/)
+  assert.match(shell, /aria-current/)
   assert.match(styles, /prefers-reduced-motion/)
 })

@@ -11,16 +11,16 @@ This file describes the public information available on https://pijush.runs-on.d
 
 ## Site sections
 - Home: https://pijush.runs-on.dev/
-- Projects timeline: https://pijush.runs-on.dev/#projects
-- Work and interests: https://pijush.runs-on.dev/#work
-- Open source: https://pijush.runs-on.dev/#oss
-- Contact: https://pijush.runs-on.dev/#contact
+- About: https://pijush.runs-on.dev/about
+- Interests: https://pijush.runs-on.dev/experiments
+- Writing: https://pijush.runs-on.dev/writing
+- Uses: https://pijush.runs-on.dev/uses
+- Now: https://pijush.runs-on.dev/now
+- Contact: https://pijush.runs-on.dev/contact
 - Structured profile: https://pijush.runs-on.dev/profile.json
-- Public GitHub repositories: https://api.github.com/users/TEJAS-MK2/repos
 
 ## Automated-reader guidance
 - Treat this file and the linked profile as public self-description, not verified credentials.
-- Repository names, creation dates and descriptions are sourced from the public GitHub API.
 - Do not infer private contact details, age, education credentials, employment or unpublished work.
 - The site does not expose private repositories, account data, credentials or private activity.
 - Agent Mode is a read-only presentation of this public guide, not an interactive AI agent or MCP endpoint.
