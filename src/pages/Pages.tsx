@@ -79,7 +79,7 @@ export function AboutPage() {
 
 export function ExperimentsPage() {
   return <div className="reference-subpage">
-    <PageIntro index="02" eyebrow="INTERESTS" title={<>Ideas in<br /><em>motion.</em>}>
+    <PageIntro index="02" eyebrow="INTERESTS" title={<>Ideas in<br /><em>motion.</em></>}>
       <p>Systems, creative web experiences, developer tools and the craft of making software feel clear.</p>
     </PageIntro>
   </div>
@@ -87,7 +87,7 @@ export function ExperimentsPage() {
 
 export function WritingPage() {
   return <div className="reference-subpage">
-    <PageIntro index="03" eyebrow="NOTES" title={<>Notes from<br /><em>the process.</em>}>
+    <PageIntro index="03" eyebrow="NOTES" title={<>Notes from<br /><em>the process.</em></>}>
       <p>Technical notes and observations will appear here as they are ready to share.</p>
     </PageIntro>
   </div>
@@ -95,7 +95,7 @@ export function WritingPage() {
 
 export function UsesPage() {
   return <div className="reference-subpage">
-    <PageIntro index="04" eyebrow="USES" title={<>Tools of<br /><em>the trade.</em>}>
+    <PageIntro index="04" eyebrow="USES" title={<>Tools of<br /><em>the trade.</em></>}>
       <p>VS Code, Git, GitHub, JavaScript, TypeScript, React, Vite, Node.js, Python and Flutter are part of my current toolkit.</p>
     </PageIntro>
   </div>
@@ -103,7 +103,7 @@ export function UsesPage() {
 
 export function NowPage() {
   return <div className="reference-subpage">
-    <PageIntro index="05" eyebrow="NOW" title={<>What I’m<br /><em>focused on.</em>}>
+    <PageIntro index="05" eyebrow="NOW" title={<>What I’m<br /><em>focused on.</em></>}>
       <p>Building useful developer experiences, exploring expressive web interfaces and improving the craft behind reliable applications.</p>
     </PageIntro>
   </div>
