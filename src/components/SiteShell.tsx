@@ -6,16 +6,23 @@ const navigation = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Interests', path: '/experiments' },
+  { label: 'Notes', path: '/writing' },
   { label: 'Now', path: '/now' },
   { label: 'Contact', path: '/contact' },
 ]
 
+function readSavedTheme() {
+  try { return window.localStorage.getItem('pijush-theme') !== 'light' } catch { return true }
+}
+
 export function SiteShell({ children, navigate, pathname = '/' }: { children: ReactNode; navigate: Navigate; pathname: string }) {
+  const [dark, setDark] = useState(readSavedTheme)
   useEffect(() => {
-    document.documentElement.dataset.theme = 'dark'
+    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (themeColor) themeColor.content = '#101214'
-  }, [])
+    if (themeColor) themeColor.content = dark ? '#101214' : '#f4f1e9'
+    try { window.localStorage.setItem('pijush-theme', dark ? 'dark' : 'light') } catch { /* Session-only preference. */ }
+  }, [dark])
 
   const handleNavigation = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -32,7 +39,7 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
       <nav className="main-nav" aria-label="Main navigation">
         {navigation.map(item => <a key={item.path} href={item.path} aria-current={pathname === item.path ? 'page' : undefined} onClick={event => handleNavigation(event, item.path)}>{item.label}</a>)}
       </nav>
-      <a className="header-status" href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer"><span /> AVAILABLE ON GITHUB ↗</a>
+      <button className="theme-toggle" type="button" onClick={() => setDark(value => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title="Toggle colour theme">{dark ? '☼' : '◐'}</button>
     </header>
     <main id="main" tabIndex={-1}>{children}</main>
     <footer className="site-footer"><a className="footer-mark" href="/" onClick={event => handleNavigation(event, '/')}>P.</a><span>MADE WHILE LEARNING · © {new Date().getFullYear()}</span><a href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer">GITHUB ↗</a></footer>
