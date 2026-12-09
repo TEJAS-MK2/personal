@@ -38,10 +38,17 @@ export default function App() {
   useEffect(() => {
     const metadata = pageMetadata(path)
     document.title = metadata.title
-    const description = document.querySelector<HTMLMetaElement>('meta[name="description"]')
-    if (description) description.content = metadata.description
-    const robots = document.querySelector<HTMLMetaElement>('meta[name="robots"]')
-    if (robots) robots.content = metadata.indexable ? 'index,follow' : 'noindex,nofollow'
+    const setMeta = (selector: string, value: string) => {
+      const element = document.querySelector<HTMLMetaElement>(selector)
+      if (element) element.content = value
+    }
+    setMeta('meta[name="description"]', metadata.description)
+    setMeta('meta[name="robots"]', metadata.indexable ? 'index,follow' : 'noindex,nofollow')
+    setMeta('meta[property="og:title"]', metadata.title)
+    setMeta('meta[property="og:description"]', metadata.description)
+    setMeta('meta[name="twitter:title"]', metadata.title)
+    setMeta('meta[name="twitter:description"]', metadata.description)
+    setMeta('meta[property="og:url"]', window.location.origin + path)
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
     if (canonical) canonical.href = window.location.origin + path
     window.scrollTo({ top: 0, behavior: 'instant' })
