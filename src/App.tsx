@@ -19,7 +19,7 @@ function pageMetadata(path: string) {
     '/': { title: 'Pijush Chakraborty', description: 'Pijush Chakraborty writes about software, technology, design, and the human questions that accompany building for the web.' },
     '/about': { title: 'About — Pijush Chakraborty', description: 'A little context about Pijush and how he approaches learning software.' },
     '/experiments': { title: 'Interests — Pijush Chakraborty', description: 'Web interfaces, systems, networks and developer tools.' },
-    '/writing': { title: 'Writing — Pijush Chakraborty', description: 'Essays about technology, learning and thoughtful software.' },
+    '/writing': { title: 'Field notes — Pijush Chakraborty', description: 'Working notes and observations about learning and building software.' },
     '/uses': { title: 'Uses — Pijush Chakraborty', description: 'The tools and environments in Pijush’s current toolkit.' },
     '/now': { title: 'Now — Pijush Chakraborty', description: 'A snapshot of what Pijush is currently learning and exploring.' },
     '/contact': { title: 'Contact — Pijush Chakraborty', description: 'Get in touch through Pijush’s public profiles.' },
