@@ -32,14 +32,11 @@ function ReferenceHome() {
     <header className="reference-introduction">
       <p className="reference-name">Pijush Chakraborty</p>
       <h1>Building tools for the web<span>.</span></h1>
-      <p className="reference-intro-copy">I'm a student developer interested in <em>crafting useful software</em> and thoughtful web experiences. I like taking ideas apart, understanding how they work, and building something better from them.</p>
-      <p className="reference-intro-copy">Most of my time goes into programming, experimenting with interfaces, and making small tools that solve real problems. I care about the details, but I care more about whether the thing is <em>actually useful</em>.</p>
+      <p className="reference-intro-copy">I'm a student developer drawn to the intersection of technology, design, and the systems that quietly shape our everyday lives. I’m interested in the discipline of turning abstract ideas into coherent, functional experiences — understanding not only how software behaves, but why particular decisions make it more intuitive, resilient, and worthwhile. For me, programming is as much an exercise in curiosity and critical thinking as it is a technical craft.</p>
+      <p className="reference-intro-copy">My work moves between web development, interface architecture, and exploratory projects that help me understand the possibilities and limitations of the tools around us. I enjoy examining complicated problems, questioning familiar approaches, and refining rough concepts through deliberate experimentation. I’m especially interested in software that feels considered rather than excessive: systems whose underlying complexity is handled with care, while the experience remains clear, accessible, and genuinely useful.</p>
+      <p className="reference-intro-copy">I’m still learning, and that is an intentional part of the process. Each project offers an opportunity to develop better technical judgement, strengthen my understanding of the web, and become more attentive to the details that distinguish something that merely works from something that works well.</p>
     </header>
-    <section className="reference-index-grid" aria-label="A little more">
-      <div className="reference-index-column">
-        <h2>Building</h2>
-        <p>Web applications</p><p>Developer tools</p><p>Open-source software</p><p>Small experiments</p>
-      </div>
+    <section className="reference-index-grid" aria-label="Writing">
       <div className="reference-index-column">
         <h2>Writing</h2>
         <p><a href="/writing/ai-before-2030.html">Will AI end the world before 2030?</a><span className="reference-description">A look at the evidence, the risks, and what we can actually say.</span></p>
@@ -48,7 +45,9 @@ function ReferenceHome() {
     </section>
     <section className="reference-now" aria-labelledby="reference-now-title">
       <h2 id="reference-now-title">Now</h2>
-      <p>Currently learning, building, and refining projects around the web. Lately, I've been spending time on developer tools, interface design, and making existing work simpler and more reliable.</p>
+      <p>At the moment, I’m concentrating on a more deliberate understanding of software development — strengthening my foundations while exploring the architectural, visual, and practical considerations that shape well-made digital products. Much of my attention is devoted to the web: how interfaces communicate, how applications are structured, how systems behave under real-world constraints, and how seemingly small implementation decisions influence reliability and usability.</p>
+      <p>I’m also revisiting existing projects with a more critical perspective, looking beyond whether a feature functions and considering whether it belongs, whether it is understandable, and whether it meaningfully improves the experience. That means refining interfaces, simplifying unnecessary complexity, improving the quality of implementation, and learning to recognise when restraint is a better design decision than adding another feature.</p>
+      <p>Alongside this practical work, I’m interested in the broader implications of technology — particularly the relationship between human judgement and increasingly capable computational tools. I want to understand these developments with curiosity rather than assumption, and to build a perspective informed by experimentation, evidence, and independent thought. For now, the emphasis is on learning consistently, making thoughtful progress, and allowing each project to become a little more considered than the last.</p>
     </section>
     <footer className="reference-connect">
       <p>Elsewhere, you can find me on <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://www.instagram.com/404__error_try_again/" target="_blank" rel="noopener noreferrer">Instagram</a>, or reach me at <a href="mailto:omarchyhyprland@gmail.com">email</a>.</p>
