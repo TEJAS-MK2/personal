@@ -99,12 +99,12 @@ export function ExperimentsPage() {
 }
 
 const writingEntries = [
-  { number: '01', title: 'Will AI end the world before 2030?', href: '/writing/ai-before-2030.html', topic: 'AI & SOCIETY', summary: 'A careful look at catastrophic risk, the evidence available today, and what a 2030 horizon can — and cannot — tell us.', time: '6 MIN READ' },
-  { number: '02', title: 'Are we still thinking for ourselves?', href: '/writing/thinking-for-ourselves.html', topic: 'LEARNING & JUDGEMENT', summary: 'What research says about AI assistance, cognitive effort, and the difference between getting an answer and learning.', time: '5 MIN READ' },
-  { number: '03', title: 'The future of intelligence is not a contest', href: '/writing/future-of-human-judgement.html', topic: 'HUMAN–AI DECISIONS', summary: 'Why capability is only one part of intelligence, and why human judgement needs a meaningful place in automated decisions.', time: '7 MIN READ' },
-  { number: '04', title: 'Understanding technology, not just using it', href: '/writing/understanding-technology.html', topic: 'DIGITAL LITERACY', summary: 'A case for looking beneath familiar interfaces, understanding their assumptions, and making more informed choices.', time: '7 MIN READ' },
-  { number: '05', title: 'The quiet responsibility of building software', href: '/writing/quiet-responsibility-of-software.html', topic: 'SOFTWARE ENGINEERING', summary: 'Why security, reliability, privacy, and care belong in ordinary engineering decisions — not as an afterthought.', time: '6 MIN READ' },
-  { number: '06', title: 'The Internet Is Becoming Less Human', href: '/writing/internet-becoming-less-human.html', topic: 'THE SOCIAL WEB', summary: 'How automation, synthetic media, and recommendation systems are changing what online activity means.', time: '7 MIN READ' },
+  { number: '01', title: 'Will AI end the world before 2030?', href: '/writing/ai-before-2030.html', topic: 'AI & SOCIETY', summary: 'A careful look at catastrophic risk, the evidence available today, and what a 2030 horizon can — and cannot — tell us.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '6 MIN READ' },
+  { number: '02', title: 'Are we still thinking for ourselves?', href: '/writing/thinking-for-ourselves.html', topic: 'LEARNING & JUDGEMENT', summary: 'What research says about AI assistance, cognitive effort, and the difference between getting an answer and learning.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '5 MIN READ' },
+  { number: '03', title: 'The future of intelligence is not a contest', href: '/writing/future-of-human-judgement.html', topic: 'HUMAN–AI DECISIONS', summary: 'Why capability is only one part of intelligence, and why human judgement needs a meaningful place in automated decisions.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ' },
+  { number: '04', title: 'Understanding technology, not just using it', href: '/writing/understanding-technology.html', topic: 'DIGITAL LITERACY', summary: 'A case for looking beneath familiar interfaces, understanding their assumptions, and making more informed choices.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ' },
+  { number: '05', title: 'The quiet responsibility of building software', href: '/writing/quiet-responsibility-of-software.html', topic: 'SOFTWARE ENGINEERING', summary: 'Why security, reliability, privacy, and care belong in ordinary engineering decisions — not as an afterthought.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '6 MIN READ' },
+  { number: '06', title: 'The Internet Is Becoming Less Human', href: '/writing/internet-becoming-less-human.html', topic: 'THE SOCIAL WEB', summary: 'How automation, synthetic media, and recommendation systems are changing what online activity means.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ' },
 ]
 
 export function WritingPage() {
@@ -121,7 +121,7 @@ export function WritingPage() {
             <h2 className="writing-entry-title">{entry.title}</h2>
             <span className="writing-entry-summary">{entry.summary}</span>
           </span>
-          <span className="writing-entry-meta"><span>09 DEC 2026</span><span>{entry.time}</span><span className="writing-entry-arrow" aria-hidden="true">↗</span></span>
+          <span className="writing-entry-meta"><time dateTime={entry.dateTime}>{entry.date}</time><span>{entry.time}</span><span className="writing-entry-arrow" aria-hidden="true">↗</span></span>
         </a>
       </li>)}
     </ol>
