@@ -111,7 +111,7 @@ test('small muted and warm accent text colours meet WCAG AA contrast on white', 
 test('homepage portrait connection is warmed without changing the image or its priority', () => {
   const html = read('../index.html')
   const app = read('../src/pages/Pages.tsx')
-  assert.match(html, /rel="preconnect" href="https:\\/\\/d2ol7oe51mr4n9\\.cloudfront\\.net" crossorigin/)
+  assert.ok(html.includes('<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin />'))
   assert.match(app, /fetchPriority="high" decoding="async"/)
   assert.match(app, /width="1096" height="1536"/)
 })
@@ -121,7 +121,7 @@ test('small-screen layouts retain a fluid container and visible keyboard focus',
   const home = read('../src/reference-home.css')
   const articles = read('../public/styles.css')
   assert.match(css, /@media\\(max-width:650px\\)[\\s\\S]*?\.site-frame\\{width:calc\\(100% - 34px\\)\\}/)
-  assert.match(css, /:focus-visible\\{outline:2px solid var\\(--accent\\)/)
+  assert.ok(css.includes(":focus-visible{outline:2px solid var(--accent);"))
   assert.match(home, /\.reference-home a:focus-visible/)
-  assert.match(articles, /a:focus-visible/)
+  assert.ok(articles.includes("a:focus-visible"))
 })
