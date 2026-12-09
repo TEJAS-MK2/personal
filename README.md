@@ -8,9 +8,9 @@ A personal website for Pijush Chakraborty: a student developer interested in sys
 ## Product direction
 
 - Personal storytelling, not a project catalogue.
-- Warm editorial interface with a persistent, optional dark theme.
-- Responsive navigation across every published route.
-- Keyboard-accessible command palette and read-only public Agent Mode.
+- A single light editorial theme with a restrained, consistent visual language.
+- Responsive, keyboard-accessible navigation across every published route.
+- A static public reference guide at `/llms.txt`; no interactive AI agent or command palette is exposed.
 - No authentication, user tracking, private activity or backend dependency.
 - Reduced-motion support and semantic page structure.
 
@@ -53,7 +53,7 @@ GitHub Actions builds the Vite application, prepares direct route documents and 
 
 ## Content accuracy
 
-Only public self-description and the public GitHub profile are linked. The website does not publish private repositories, private activity, credentials, fabricated metrics or testimonials. Agent Mode displays the public guide in `/llms.txt`; it is not an interactive AI agent or MCP endpoint.
+Only public self-description and the public GitHub profile are linked. The website does not publish private repositories, private activity, credentials, fabricated metrics or testimonials. The public guide in `/llms.txt` is static reference material, not an interactive AI agent or MCP endpoint.
 
 ## License
 
