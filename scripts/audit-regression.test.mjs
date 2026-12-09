@@ -74,3 +74,13 @@ test('theme preference is persisted safely and active navigation is exposed acce
   assert.match(shell, /aria-current/)
   assert.match(styles, /prefers-reduced-motion/)
 })
+
+test('route metadata is synchronized for search and social previews, and skip navigation can focus main', () => {
+  assert.match(app, /og:title/)
+  assert.match(app, /og:description/)
+  assert.match(app, /twitter:title/)
+  assert.match(app, /twitter:description/)
+  assert.match(app, /og:url/)
+  assert.match(shell, /<main id="main" tabIndex=\{-1\}>/)
+  assert.match(styles, /min-height:40px/)
+})

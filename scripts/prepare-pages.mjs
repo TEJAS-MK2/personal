@@ -1,26 +1,47 @@
 import assert from 'node:assert/strict'
-import { copyFileSync, existsSync, mkdirSync } from 'node:fs'
+import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 
 const entry = 'dist/index.html'
 assert.ok(existsSync(entry), 'Build the Vite app before preparing GitHub Pages routes')
 
-// Materialize the known client-side routes as real Pages documents. This keeps
-// the React router in control while avoiding HTTP 404 responses for deep links.
-const routes = [
-  'about',
-  'experiments',
-  'writing',
-  'uses',
-  'now',
-  'contact',
-]
-
-for (const route of routes) {
-  const target = join('dist', route, 'index.html')
-  mkdirSync(dirname(target), { recursive: true })
-  copyFileSync(entry, target)
+const routes = {
+  about: ['About — Pijush Chakraborty', 'A little context about Pijush and how he approaches learning software.'],
+  experiments: ['Interests — Pijush Chakraborty', 'Web interfaces, systems, networks and developer tools.'],
+  writing: ['Field notes — Pijush Chakraborty', 'Working notes and observations about learning and building software.'],
+  uses: ['Uses — Pijush Chakraborty', 'The tools and environments in Pijush’s current toolkit.'],
+  now: ['Now — Pijush Chakraborty', 'A snapshot of what Pijush is currently learning and exploring.'],
+  contact: ['Contact — Pijush Chakraborty', 'Get in touch through Pijush’s public GitHub profile.'],
 }
 
-copyFileSync(entry, 'dist/404.html')
-console.log(`Prepared ${routes.length} direct GitHub Pages routes and the SPA fallback.`)
+function escapeAttribute(value) {
+  return value.replaceAll('&', '&amp;').replaceAll('"', '&quot;').replaceAll('<', '&lt;').replaceAll('>', '&gt;')
+}
+
+function routeDocument(route, title, description, indexable = true) {
+  const url = 'https://pijush.runs-on.dev/' + route
+  let html = readFileSync(entry, 'utf8')
+  html = html.replace(/<title>[^<]*<\/title>/, '<title>' + escapeAttribute(title) + '</title>')
+  const setMeta = (attribute, key, value) => {
+    const pattern = new RegExp('<meta\\s+' + attribute + '="' + key + '"\\s+content="[^"]*"\\s*\\/>')
+    html = html.replace(pattern, '<meta ' + attribute + '="' + key + '" content="' + escapeAttribute(value) + '" />')
+  }
+  setMeta('name', 'description', description)
+  setMeta('name', 'robots', indexable ? 'index,follow' : 'noindex,nofollow')
+  setMeta('property', 'og:title', title)
+  setMeta('property', 'og:description', description)
+  setMeta('property', 'og:url', url)
+  setMeta('name', 'twitter:title', title)
+  setMeta('name', 'twitter:description', description)
+  html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, '<link rel="canonical" href="' + url + '" />')
+  return html
+}
+
+for (const [route, [title, description]] of Object.entries(routes)) {
+  const target = join('dist', route, 'index.html')
+  mkdirSync(dirname(target), { recursive: true })
+  writeFileSync(target, routeDocument(route, title, description))
+}
+
+writeFileSync('dist/404.html', routeDocument('404', 'Page not found — Pijush Chakraborty', 'This page could not be found.', false))
+console.log('Prepared ' + Object.keys(routes).length + ' direct GitHub Pages routes with route-specific metadata and a noindex 404 fallback.')

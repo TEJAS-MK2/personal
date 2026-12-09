@@ -41,10 +41,10 @@ a{color:inherit}button{font:inherit}::selection{background:var(--accent);color:w
 .wordmark{display:flex;align-items:center;gap:12px;width:max-content;text-decoration:none;font:600 10px var(--mono);letter-spacing:.16em}
 .wordmark-symbol{display:grid;width:36px;height:36px;place-items:center;border:1px solid var(--ink);color:var(--ink);font:italic 24px var(--display);letter-spacing:-.1em}.wordmark-symbol span{color:var(--coral)}
 .main-nav{display:flex;align-items:center;gap:clamp(15px,2.2vw,30px)}
-.main-nav a{position:relative;padding:12px 0;color:var(--muted);text-decoration:none;font-size:11px;transition:color .2s}
+.main-nav a{position:relative;display:inline-flex;align-items:center;min-height:40px;padding:8px 0;color:var(--muted);text-decoration:none;font-size:11px;transition:color .2s}
 .main-nav a:hover,.main-nav a[aria-current=page]{color:var(--accent)}
 .main-nav a[aria-current=page]:after{position:absolute;right:0;bottom:5px;left:0;height:2px;background:var(--accent);content:""}
-.theme-toggle{justify-self:end;width:36px;height:36px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:17px;cursor:pointer;transition:background .2s,border-color .2s}
+.theme-toggle{justify-self:end;width:40px;height:40px;border:1px solid var(--line);border-radius:50%;background:transparent;color:var(--ink);font-size:17px;cursor:pointer;transition:background .2s,border-color .2s}
 .theme-toggle:hover{border-color:var(--accent);background:var(--accent-soft)}
 main{min-height:60vh}
 .hero{position:relative;display:grid;grid-template-columns:1.08fr .92fr;align-items:center;gap:7%;min-height:660px;padding:76px 5% 88px;border-bottom:1px solid var(--line);overflow:hidden}
@@ -66,7 +66,7 @@ main{min-height:60vh}
 .hero-visual{position:relative;display:grid;min-height:485px;place-items:center}
 .portrait-frame{position:relative;z-index:1;width:min(70%,340px);padding:10px;border:1px solid var(--line);background:var(--surface);box-shadow:18px 18px 0 var(--paper-deep);transform:rotate(1.5deg)}
 .portrait-frame:after{position:absolute;inset:5px;border:1px solid color-mix(in srgb,var(--ink) 15%,transparent);content:"";pointer-events:none}
-.portrait-frame img{display:block;width:100%;height:auto;aspect-ratio:416/583;object-fit:cover;object-position:center 28%}
+.portrait-frame img{display:block;width:100%;height:auto;aspect-ratio:384/539;object-fit:cover;object-position:center 28%;image-rendering:auto}
 .visual-coordinate{position:absolute;top:4%;left:0;color:var(--faint);font:8px var(--mono);letter-spacing:.12em}
 .orbit{position:absolute;width:90%;aspect-ratio:1;border:1px solid color-mix(in srgb,var(--accent) 25%,transparent);border-radius:50%;transform:rotate(-24deg) scaleY(.55)}
 .orbit-one{width:100%}.orbit-two{width:74%;transform:rotate(35deg) scaleY(.58);border-color:color-mix(in srgb,var(--coral) 35%,transparent)}
@@ -158,7 +158,7 @@ main{min-height:60vh}
   .theme-toggle{grid-column:2;grid-row:1}
   .main-nav{grid-column:1/-1;grid-row:2;justify-content:space-between;gap:10px;width:100%;overflow-x:auto;scrollbar-width:none}
   .main-nav::-webkit-scrollbar{display:none}
-  .main-nav a{flex:0 0 auto;padding:8px 0;font-size:10px}
+  .main-nav a{flex:0 0 auto;min-height:40px;padding:8px 0;font-size:10px}
   .hero{grid-template-columns:1fr;gap:25px;min-height:0;padding:55px 3% 58px}
   .eyebrow{font-size:8px;letter-spacing:.1em}
   .hero h1{margin:27px 0 19px;font-size:clamp(55px,12.5vw,78px)}
