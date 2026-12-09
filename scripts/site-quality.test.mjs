@@ -155,9 +155,11 @@ test('every published essay includes a social image and matching BlogPosting ima
     const article = read(`../public/writing/${slug}.html`)
     assert.match(article, /<meta property="og:image" content="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\//, slug)
     assert.match(article, /<meta name="twitter:image" content="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\//, slug)
-    const schemaMatch = article.match(/<script type="application\\/ld\\+json">([\\s\\S]*?)<\\/script>/)
-    assert.ok(schemaMatch, `${slug}: missing structured data`)
-    const schema = JSON.parse(schemaMatch[1])
+    const schemaStart = article.indexOf('<script type="application/ld+json">')
+    const schemaContentStart = article.indexOf('>', schemaStart) + 1
+    const schemaContentEnd = article.indexOf('</script>', schemaContentStart)
+    assert.ok(schemaStart >= 0 && schemaContentEnd > schemaContentStart, `${slug}: missing structured data`)
+    const schema = JSON.parse(article.slice(schemaContentStart, schemaContentEnd))
     assert.equal(schema['@type'], 'BlogPosting', slug)
     assert.ok(schema.image.startsWith('https://d2ol7oe51mr4n9.cloudfront.net/'), slug)
   }
