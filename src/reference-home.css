@@ -1,0 +1,24 @@
+:root{color-scheme:light;--reference-background:#fff;--reference-text:#3a3a3a;--reference-muted:#858585;--reference-rule:#e8e8e8;--reference-serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;--reference-sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
+html{background:var(--reference-background)}
+body{margin:0;background:var(--reference-background);color:var(--reference-text);font-family:var(--reference-sans);font-size:15px;font-weight:400;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
+.reference-home{width:min(100% - 48px,620px);margin:0 auto;padding:104px 0 48px}
+.reference-name{margin:0 0 24px;color:var(--reference-muted);font-size:13px;letter-spacing:.005em}
+.reference-home h1{margin:0 0 25px;color:var(--reference-text);font-size:clamp(27px,5vw,34px);font-weight:500;line-height:1.25;letter-spacing:-.055em}
+.reference-home h1 span{color:#a4a4a4}
+.reference-intro-copy{max-width:610px;margin:0 0 14px;font-size:15px;line-height:1.9}
+.reference-home em{font-family:var(--reference-serif);font-size:1.07em;font-weight:400}
+.reference-home a{color:var(--reference-text);text-decoration-line:underline;text-decoration-color:#bcbcbc;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .18s ease,text-decoration-color .18s ease}
+.reference-home a:hover{color:#000;text-decoration-color:#3a3a3a}
+.reference-index-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:42px;margin-top:54px}
+.reference-index-column h2,.reference-now h2{margin:0 0 17px;color:var(--reference-muted);font-size:12px;font-weight:500;letter-spacing:.01em}
+.reference-index-column p{margin:0 0 11px;font-size:13px;line-height:1.65}
+.reference-description{display:block;margin-top:2px;color:var(--reference-muted);font-size:12px;line-height:1.55}
+.reference-now{margin-top:55px}
+.reference-now h2{margin-bottom:10px}
+.reference-now p{max-width:610px;margin:0;font-size:14px;line-height:1.85}
+.reference-connect{margin-top:52px;padding-top:18px;border-top:1px solid var(--reference-rule)}
+.reference-connect p{margin:0;font-size:13px;line-height:1.8}
+.reference-connect .reference-copyright{margin-top:15px;color:var(--reference-muted);font-size:11px}
+.reference-home a:focus-visible{outline:2px solid #777;outline-offset:4px;border-radius:1px}
+@media(max-width:600px){.reference-home{width:min(100% - 40px,620px);padding-top:67px}.reference-index-grid{gap:30px;margin-top:42px}.reference-index-column p{font-size:13px}.reference-now{margin-top:42px}.reference-connect{margin-top:43px}}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
