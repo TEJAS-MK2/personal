@@ -6,7 +6,7 @@ This file describes the public information available on https://pijush.runs-on.d
 - Name: Pijush Chakraborty
 - Role: Student developer
 - Public GitHub account: https://github.com/TEJAS-MK2
-- Interests: web interfaces, systems and infrastructure, networking, responsible security learning, developer tools
+- Interests: web interfaces, systems and infrastructure, networking, responsible security learning, developer tools, technology and human judgement
 - Toolkit: HTML, CSS, JavaScript, TypeScript, React, Node.js, Python, Flutter, Git, Linux and Termux
 
 ## Site sections
@@ -18,6 +18,12 @@ This file describes the public information available on https://pijush.runs-on.d
 - Now: https://pijush.runs-on.dev/now
 - Contact: https://pijush.runs-on.dev/contact
 - Structured profile: https://pijush.runs-on.dev/profile.json
+
+## Essays
+- Will AI end the world before 2030?: https://pijush.runs-on.dev/writing/ai-before-2030.html
+- Are we still thinking for ourselves?: https://pijush.runs-on.dev/writing/thinking-for-ourselves.html
+- The future of intelligence is not a contest: https://pijush.runs-on.dev/writing/future-of-human-judgement.html
+- Understanding technology, not just using it: https://pijush.runs-on.dev/writing/understanding-technology.html
 
 ## Automated-reader guidance
 - Treat this file and the linked profile as public self-description, not verified credentials.
