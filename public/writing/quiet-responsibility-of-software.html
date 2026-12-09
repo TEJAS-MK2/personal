@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Pijush Chakraborty">
+  <meta name="description" content="Good software is more than a working feature. It is a set of decisions about safety, privacy, reliability, and the people who depend on it.">
+  <meta property="og:type" content="article">
+  <meta property="og:title" content="The quiet responsibility of building software — Pijush Chakraborty">
+  <meta property="og:description" content="A reflection on the responsibilities hidden in ordinary engineering decisions, from secure defaults to graceful failure.">
+  <meta property="og:url" content="https://pijush.runs-on.dev/writing/quiet-responsibility-of-software.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://pijush.runs-on.dev/writing/quiet-responsibility-of-software.html">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='white'/%3E%3Ctext x='8' y='48' font-family='Arial' font-size='48' fill='%233a3a3a'%3Ep%3C/text%3E%3C/svg%3E">
+  <link rel="stylesheet" href="../styles.css">
+  <title>The quiet responsibility of building software — Pijush Chakraborty</title>
+</head>
+<body>
+  <main class="page essay">
+    <nav class="article-nav" aria-label="Breadcrumb">
+      <a href="/">Pijush Chakraborty</a>
+      <span aria-hidden="true"> / </span>
+      <span>Writing</span>
+    </nav>
+    <header class="article-header">
+      <p class="article-meta">9 December 2026 <span aria-hidden="true">·</span> 6 min read</p>
+      <h1>The quiet responsibility of building software</h1>
+      <p class="article-dek">A feature can work exactly as intended and still leave important questions unanswered. Good engineering begins when we consider the people who will depend on the result.</p>
+      <p class="article-byline">By Pijush Chakraborty</p>
+    </header>
+    <article class="article-body">
+      <p>When I start building something, the first questions are usually practical. What should it do? Which technologies make sense? How should the interface look? I want to see the idea become something real, and getting the first version working is satisfying.</p>
+
+      <p>But a working demonstration is a very small part of a finished piece of software. The moment another person uses it, the project becomes more than an exercise in making code run. It becomes something that handles information, sets expectations, and asks for a certain amount of trust.</p>
+
+      <p>That responsibility is easy to overlook because it rarely appears in a screenshot. It lives in decisions about what data to collect, what happens when a request fails, which permissions a feature receives, and whether a user can understand what the application is doing. None of these decisions is especially glamorous. Together, they determine whether the software deserves to be relied on.</p>
+
+      <h2>The happy path is not the whole product</h2>
+      <p>Most early testing follows the happy path. A form receives valid input. The server responds. The page displays the expected result. It is a useful starting point, but real use is rarely that orderly. Networks disconnect, users make unexpected choices, services become unavailable, and data arrives in a shape the developer did not anticipate.</p>
+
+      <p>A mature implementation has to account for those ordinary interruptions. If a save operation fails, does the interface make that clear? If a user refreshes at the wrong moment, could information be duplicated or lost? If an external service is slow, does the application remain understandable, or does it leave someone staring at an endless spinner?</p>
+
+      <p>I have started to think of error handling as part of the user experience rather than a technical detail added after the interface is complete. A useful error message is a form of respect: it tells someone what happened, what was preserved, and what they can reasonably do next.</p>
+
+      <h2>Security is a design decision</h2>
+      <p>Security is sometimes treated as a final checklist: add a few headers, scan dependencies, and hope the important issues have been covered. Those steps can help, but they cannot repair every assumption made earlier in a system's design.</p>
+
+      <p>The <a href="https://owasp.org/www-project-secure-by-design-framework/" target="_blank" rel="noopener noreferrer">OWASP Secure by Design Framework</a> places attention on architecture decisions made before implementation: clear trust boundaries, least privilege, safe defaults, protection of data, and the ability to observe and respond when something goes wrong. The principle is straightforward. It is easier to build a system around sensible security assumptions than to retrofit them after the system has grown around weaker ones.</p>
+
+      <p>For a small application, that might mean refusing access by default instead of making a resource public and trying to hide it later. It might mean keeping credentials out of source code, validating data at the boundary, or collecting only the information a feature genuinely needs. These choices do not make a project invulnerable. They reduce avoidable exposure and make the system easier to reason about.</p>
+
+      <h2>Data belongs to someone</h2>
+      <p>Developers can start thinking of data as rows, objects, files, or API responses. Those abstractions are useful, but they can make it easy to forget that the information often describes a real person. A name, a location, a message, or a usage record may look like an ordinary field in a database. It can still reveal something someone did not intend to share.</p>
+
+      <p>That changes the questions worth asking. Does the application need this information at all? Who can read it? How long should it remain? Can a user correct or remove it? What would happen if the database or an account were exposed?</p>
+
+      <p>The <a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener noreferrer">NIST Secure Software Development Framework</a> recommends practices for protecting software and its components, producing well-secured releases, and responding to vulnerabilities. It is written for software producers, but its underlying lesson is relevant to projects of any size: security is an ongoing process, not a property that can be declared once and forgotten.</p>
+
+      <h2>Reliability is a promise made in advance</h2>
+      <p>When someone opens an application, they do not know how it was built. They only know whether it behaves consistently enough to use. Reliability is therefore partly a technical quality and partly a promise. A button should do what it says. A saved item should remain saved. A destructive action should not happen because of an ambiguous click.</p>
+
+      <p>Making that promise credible requires testing more than the obvious outcome. It means checking boundaries, considering failure states, and being honest about limitations. It also means resisting the temptation to add complexity simply because a feature is possible. Every extra service, permission, dependency, and background process creates another thing that someone will eventually need to understand and maintain.</p>
+
+      <p>Sometimes the responsible engineering choice is to remove a feature, keep information on the device, or make a limitation explicit. Simplicity is not automatically safer, but unnecessary complexity can make risks harder to see.</p>
+
+      <h2>What I want to remember as I build</h2>
+      <p>I am still learning how to make good engineering decisions, and I do not think there is a checklist that can replace judgement. Standards and frameworks are useful because they make important questions harder to ignore. They do not remove the need to understand the context of a particular project.</p>
+
+      <p>There are a few questions I want to keep asking before calling something finished:</p>
+      <ul>
+        <li><strong>What could go wrong?</strong> Think beyond the expected input and the ideal network connection.</li>
+        <li><strong>What information am I handling?</strong> Collect less, protect what remains, and make access understandable.</li>
+        <li><strong>What happens when the system fails?</strong> Preserve user work where possible and explain the next step clearly.</li>
+        <li><strong>Can I justify this complexity?</strong> Prefer the smallest design that meets the real requirement without hiding important trade-offs.</li>
+        <li><strong>How will I know it still works?</strong> Test important behaviour and make failures visible rather than assuming deployment is the end.</li>
+      </ul>
+
+      <p>None of this is as immediately rewarding as watching a new feature appear on the screen. It is quieter work, and much of it is invisible when everything goes well. But that is precisely why it matters. People rarely notice a permission that was correctly restricted or a failure that was handled gracefully. They simply get to use the product without an avoidable problem.</p>
+
+      <p>I want to build software that does more than demonstrate technical ability. I want to understand the consequences of its design, be honest about what it cannot guarantee, and treat the trust it receives as something that has to be earned. A project is not responsible because its creator intended well. It becomes more responsible through the decisions, tests, and maintenance that follow.</p>
+
+      <aside class="source-note" aria-label="Research sources">
+        <h2>Sources and further reading</h2>
+        <ul>
+          <li><a href="https://owasp.org/www-project-secure-by-design-framework/" target="_blank" rel="noopener noreferrer">OWASP Secure by Design Framework</a> — design-time principles including least privilege, secure defaults, data protection and resilience.</li>
+          <li><a href="https://csrc.nist.gov/pubs/sp/800/218/final" target="_blank" rel="noopener noreferrer">NIST SP 800-218: Secure Software Development Framework (SSDF) 1.1</a> — practices for protecting software, producing secure releases and responding to vulnerabilities.</li>
+          <li><a href="https://www.ncsc.gov.uk/collection/software-security-code-of-practice-implementation-guidance/theme-1-secure-design-development" target="_blank" rel="noopener noreferrer">UK NCSC: Secure design and development</a> — guidance on integrating security throughout the software development lifecycle.</li>
+        </ul>
+        <p class="research-date">Research checked 9 December 2026. These frameworks provide guidance, not a guarantee that any particular application is secure or reliable.</p>
+      </aside>
+    </article>
+    <footer class="article-footer">
+      <a href="/">← Back to the homepage</a>
+      <p class="copyright">© 2026 Pijush Chakraborty</p>
+    </footer>
+  </main>
+</body>
+</html>
