@@ -94,7 +94,7 @@ test('homepage uses the newly uploaded original portrait and permits only its ex
 test('homepage name has no decorative orange dot and uses the larger label size', () => {
   const homeStyles = read('../src/reference-home.css')
   assert.doesNotMatch(homeStyles, /\.reference-name:before/)
-  assert.match(homeStyles, /\.reference-name\{[\\s\\S]*?font-size:14px/)
+  assert.match(homeStyles, /\.reference-name\{[\s\S]*?font-size:14px/)
 })
 
 test('site-wide editorial polish keeps page folios, removes misleading card affordances and remains light-only', () => {
