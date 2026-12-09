@@ -92,3 +92,12 @@ test('mobile layout keeps primary navigation visible and scales the hero and por
   assert.match(styles, /\.portrait-frame\{width:min\(72%,260px\)/)
   assert.match(styles, /@media\(max-width:380px\)/)
 })
+
+
+test('homepage uses the intact native AVIF portrait instead of the corrupted WebP derivative', () => {
+  assert.match(pages, /src="\\/profile-photo\\.avif"/)
+  assert.match(pages, /width="416" height="583"/)
+  assert.doesNotMatch(pages, /profile-photo\\.webp/)
+  const portrait = readFileSync(new URL('../public/profile-photo.avif', import.meta.url))
+  assert.equal(portrait.subarray(4, 12).toString('ascii'), 'ftypavif')
+})
