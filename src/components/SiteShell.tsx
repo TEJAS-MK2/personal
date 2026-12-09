@@ -1,4 +1,4 @@
-import { useEffect, useState, type MouseEvent, type ReactNode } from 'react'
+import { useEffect, useRef, useState, type MouseEvent, type ReactNode } from 'react'
 
 export type Navigate = (path: string) => void
 
@@ -18,6 +18,20 @@ function readSavedTheme() {
 
 export function SiteShell({ children, navigate, pathname = '/' }: { children: ReactNode; navigate: Navigate; pathname: string }) {
   const [dark, setDark] = useState(readSavedTheme)
+  const [menuOpen, setMenuOpen] = useState(false)
+  const menuButtonRef = useRef<HTMLButtonElement>(null)
+  useEffect(() => {
+    if (!menuOpen) return
+    const onKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setMenuOpen(false)
+        menuButtonRef.current?.focus()
+      }
+    }
+    window.addEventListener('keydown', onKeyDown)
+    return () => window.removeEventListener('keydown', onKeyDown)
+  }, [menuOpen])
+  useEffect(() => { setMenuOpen(false) }, [pathname])
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
@@ -37,9 +51,12 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
       <a className="wordmark" href="/" onClick={event => handleNavigation(event, '/')} aria-label="Pijush home">
         <span className="wordmark-symbol">P<span>.</span></span><span>PIJUSH /</span>
       </a>
-      <nav className="main-nav" aria-label="Main navigation">
-        {navigation.map(item => <a key={item.path} href={item.path} aria-current={pathname === item.path ? 'page' : undefined} onClick={event => handleNavigation(event, item.path)}>{item.label}</a>)}
+      <nav id="site-navigation" className={menuOpen ? 'main-nav mobile-menu-open' : 'main-nav'} aria-label="Main navigation">
+        {navigation.map(item => <a key={item.path} href={item.path} aria-current={pathname === item.path ? 'page' : undefined} onClick={event => { handleNavigation(event, item.path); setMenuOpen(false) }}>{item.label}</a>)}
       </nav>
+      <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(value => !value)}>
+        <span className="menu-toggle-lines" aria-hidden="true"><span /><span /></span>
+      </button>
       <button className="theme-toggle" type="button" onClick={() => setDark(value => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} title="Toggle colour theme">{dark ? '☼' : '◐'}</button>
     </header>
     <main id="main" tabIndex={-1}>{children}</main>
