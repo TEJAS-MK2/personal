@@ -53,9 +53,11 @@ test('all published essays follow the same editorial and structured-data standar
     assert.match(article, /id="sources-title">Sources and further reading/, slug)
     assert.match(article, /class="related-reading"/, slug)
 
-    const schemaMatch = article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
-    assert.ok(schemaMatch, `${slug}: missing BlogPosting structured data`)
-    const schema = JSON.parse(schemaMatch[1])
+    const schemaStart = article.indexOf('<script type="application/ld+json">')
+    const schemaContentStart = article.indexOf('>', schemaStart) + 1
+    const schemaContentEnd = article.indexOf('</script>', schemaContentStart)
+    assert.ok(schemaStart >= 0 && schemaContentEnd > schemaContentStart, `${slug}: missing structured data`)
+    const schema = JSON.parse(article.slice(schemaContentStart, schemaContentEnd))
     assert.equal(schema['@type'], 'BlogPosting', slug)
     assert.equal(schema.author.name, 'Pijush Chakraborty', slug)
     assert.equal(schema.datePublished, '2026-12-09', slug)
