@@ -53,9 +53,11 @@ test('all published essays follow the same editorial and structured-data standar
     assert.match(article, /id="sources-title">Sources and further reading/, slug)
     assert.match(article, /class="related-reading"/, slug)
 
-    const schemaMatch = article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
-    assert.ok(schemaMatch, `${slug}: missing BlogPosting structured data`)
-    const schema = JSON.parse(schemaMatch[1])
+    const schemaStart = article.indexOf('<script type="application/ld+json">')
+    const schemaContentStart = article.indexOf('>', schemaStart) + 1
+    const schemaContentEnd = article.indexOf('</script>', schemaContentStart)
+    assert.ok(schemaStart >= 0 && schemaContentEnd > schemaContentStart, `${slug}: missing structured data`)
+    const schema = JSON.parse(article.slice(schemaContentStart, schemaContentEnd))
     assert.equal(schema['@type'], 'BlogPosting', slug)
     assert.equal(schema.author.name, 'Pijush Chakraborty', slug)
     assert.equal(schema.datePublished, '2026-12-09', slug)
@@ -124,4 +126,41 @@ test('small-screen layouts retain a fluid container and visible keyboard focus',
   assert.ok(css.includes(":focus-visible{outline:2px solid var(--accent);"))
   assert.ok(home.includes(".reference-home a:focus-visible"))
   assert.ok(articles.includes("a:focus-visible"))
+})
+
+
+test('homepage publishes a verified Person identity and social preview image', () => {
+  const html = read('../index.html')
+  assert.match(html, /<meta property="og:image" content="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\//)
+  assert.match(html, /<meta name="twitter:image" content="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\//)
+  const schemaMatch = html.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+  assert.ok(schemaMatch, 'homepage must include Person structured data')
+  const schema = JSON.parse(schemaMatch[1])
+  assert.equal(schema['@type'], 'Person')
+  assert.equal(schema.name, 'Pijush Chakraborty')
+  assert.equal(schema.url, 'https://pijush.runs-on.dev/')
+  assert.ok(schema.sameAs.includes('https://github.com/TEJAS-MK2'))
+  assert.ok(schema.sameAs.includes('https://www.instagram.com/koi.nam.nai.mila'))
+})
+
+test('static route generation keeps social preview metadata for non-JavaScript crawlers', () => {
+  const script = read('./prepare-pages.mjs')
+  for (const token of ["og:image", "og:image:alt", "twitter:image", "twitter:image:alt"]) {
+    assert.ok(script.includes(token), 'static route generator must include ' + token)
+  }
+})
+
+test('every published essay includes a social image and matching BlogPosting image data', () => {
+  for (const slug of publishedEssays) {
+    const article = read(`../public/writing/${slug}.html`)
+    assert.match(article, /<meta property="og:image" content="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\//, slug)
+    assert.match(article, /<meta name="twitter:image" content="https:\/\/d2ol7oe51mr4n9\.cloudfront\.net\//, slug)
+    const schemaStart = article.indexOf('<script type="application/ld+json">')
+    const schemaContentStart = article.indexOf('>', schemaStart) + 1
+    const schemaContentEnd = article.indexOf('</script>', schemaContentStart)
+    assert.ok(schemaStart >= 0 && schemaContentEnd > schemaContentStart, `${slug}: missing structured data`)
+    const schema = JSON.parse(article.slice(schemaContentStart, schemaContentEnd))
+    assert.equal(schema['@type'], 'BlogPosting', slug)
+    assert.ok(schema.image.startsWith('https://d2ol7oe51mr4n9.cloudfront.net/'), slug)
+  }
 })
