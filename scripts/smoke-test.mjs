@@ -22,7 +22,7 @@ const jsAssets = assets.filter(name => name.endsWith('.js'))
 assert.match(html, /<title>Pijush Chakraborty — Student developer<\/title>/)
 assert.match(html, /Content-Security-Policy/)
 assert.match(html, /twitter:card/)
-assert.match(html, /theme-color.*#f4f1e9/)
+assert.match(html, /theme-color.*#F5F1E8/)
 assert.equal(fallback, html, 'The 404 fallback must load the same app and assets')
 
 for (const route of ['about', 'experiments', 'writing', 'uses', 'now', 'contact']) {
@@ -40,7 +40,7 @@ for (const selector of ['site-header', 'hero-visual', 'interest-grid', 'now-sect
 }
 
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
-for (const phrase of ['Pijush', 'I make things', 'Web interfaces', 'Making interfaces feel considered', 'github.com/TEJAS-MK2']) {
+for (const phrase of ['Pijush', 'what’s', 'Web interfaces', 'Making interfaces feel considered', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), `Missing site content: ${phrase}`)
 }
 for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
@@ -55,4 +55,4 @@ assert.match(guide, /Public GitHub account/)
 assert.equal(profile.github_username, 'TEJAS-MK2')
 assert.equal(profile.privacy.private_activity_exposed, false)
 assert.equal(profile.privacy.interactive_agent, false)
-console.log('PIJUSH production smoke test passed: consolidated CSS, metadata, all routes, portrait, portfolio content and privacy boundaries.')
+console.log('PIJUSH production smoke test passed: editorial visual system, metadata, all routes, portrait, portfolio content and privacy boundaries.')
