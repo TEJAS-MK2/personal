@@ -3,6 +3,7 @@ import type { ReactNode } from 'react'
 function PageIntro({ number, label, title, children }: { number: string; label: string; title: ReactNode; children?: ReactNode }) {
   return <header className="page-intro">
     <p className="eyebrow"><span>{number}</span>{label}</p>
+    <span className="page-folio">PERSONAL NOTEBOOK / {number}</span>
     <h1>{title}</h1>
     {children && <div className="page-lede">{children}</div>}
   </header>
@@ -57,7 +58,7 @@ export function HomePage() {
     <section className="interest-section">
       <div className="section-top"><p className="eyebrow">SUBJECTS I KEEP EXPLORING <span>02</span></p><p className="section-aside">Different layers. One curiosity.</p></div>
       <div className="interest-grid">{interests.map(item => <article className="interest-card" key={item.number}>
-        <span className="card-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div><span className="card-arrow" aria-hidden="true">↗</span>
+        <span className="card-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div>
       </article>)}</div>
       <a className="text-link" href="/experiments">A closer look at my interests <span>↗</span></a>
     </section>
