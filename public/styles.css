@@ -345,3 +345,26 @@ a:focus-visible {
 @media (prefers-reduced-motion:reduce){
   .related-reading-link{transition:none}
 }
+
+
+/* Mobile reading polish — preserve the editorial layout while improving legibility and touch access. */
+@media (max-width: 600px) {
+  .article-nav a,
+  .article-footer a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 24px;
+  }
+  .article-body {
+    font-size: 16px;
+    line-height: 1.85;
+  }
+  .article-body p { margin-bottom: 18px; }
+  .source-note li {
+    font-size: 13px;
+    line-height: 1.75;
+  }
+  .article-body .research-date { font-size: 12px; }
+  .related-reading-topic { font-size: 10px; }
+  .related-reading-summary { font-size: 13px; }
+}
