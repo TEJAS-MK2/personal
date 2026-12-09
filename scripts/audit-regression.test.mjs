@@ -19,7 +19,7 @@ test('all published routes are explicitly routed and unknown routes resolve to n
 })
 
 test('Writing page metadata matches the direct-route document during client navigation', () => {
-  assert.match(app, /'\\/writing': \\{ title: 'Field notes — Pijush Chakraborty', description: 'Working notes and observations about learning and building software\\.' \\}/)
+  assert.ok(app.includes("'/writing': { title: 'Field notes — Pijush Chakraborty', description: 'Working notes and observations about learning and building software.' }"))
 })
 
 test('navigation is route-aware and exposes active-page semantics', () => {
