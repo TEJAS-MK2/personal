@@ -28,6 +28,8 @@ body{
   padding:96px 0 46px;
 }
 .reference-name-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
+.reference-name-row{margin-bottom:23px}
+.reference-name-row .reference-name{margin:0}
 .reference-name{
   display:flex;
   align-items:center;
