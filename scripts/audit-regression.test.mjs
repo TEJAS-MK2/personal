@@ -55,7 +55,6 @@ test('site remains light-only, contains no dormant theme controls and exposes ac
   assert.doesNotMatch(app, /pijush-theme|data-theme/)
   assert.doesNotMatch(styles, /:root\[data-theme=['"]dark['"]\]/)
   assert.doesNotMatch(styles, /theme-toggle|data-theme|color-scheme:\s*dark/)
-  assert.doesNotMatch(styles, /theme-toggle|data-theme|color-scheme:\s*dark/)
   assert.equal(existsSync(new URL('../src/reference-style.css', import.meta.url)), false)
   assert.equal(existsSync(new URL('../src/components/CommandPalette.tsx', import.meta.url)), false)
   assert.equal(existsSync(new URL('../src/components/AgentMode.tsx', import.meta.url)), false)
