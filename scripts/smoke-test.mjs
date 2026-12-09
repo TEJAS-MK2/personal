@@ -23,7 +23,7 @@ const jsAssets = assets.filter(name => name.endsWith('.js'))
 assert.match(html, /<title>Pijush Chakraborty — Student developer<\/title>/)
 assert.match(html, /Content-Security-Policy/)
 assert.match(html, /twitter:card/)
-assert.match(html, /theme-color.*#F5F1E8/)
+assert.match(html, /theme-color.*#ffffff/)
 assert.match(fallback, /<title>Page not found — Pijush Chakraborty<\/title>/)
 assert.match(fallback, /name="robots" content="noindex,nofollow"/)
 
@@ -47,13 +47,13 @@ assert.ok(cssAssets.length === 1, 'The site should ship one consolidated stylesh
 assert.ok(jsAssets.length > 0, 'The app must emit JavaScript')
 const css = readFileSync(assetsPath + '/' + cssAssets[0], 'utf8')
 assert.ok(statSync(assetsPath + '/' + cssAssets[0]).size > 7000, 'The stylesheet must contain the complete design system')
-for (const selector of ['site-header', 'hero-visual', 'interest-grid', 'now-section', 'toolkit-list', 'inner-page', 'contact-destination']) {
+for (const selector of ['reference-home', 'reference-index-grid', 'reference-now', 'reference-connect']) {
   assert.ok(css.includes(selector), 'Missing design styling: ' + selector)
 }
 
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
-assert.ok(js.includes('https://d2ol7oe51mr4n9.cloudfront.net/user_3JYUOupfnbfGuibIt7uE53FdEg8/3697d0d4-5f7e-482e-b45d-4126bb77bf9a.webp'), 'The homepage must reference the newly uploaded original portrait')
-for (const phrase of ['Pijush', 'what’s', 'Web interfaces', 'Making interfaces feel considered', 'github.com/TEJAS-MK2']) {
+assert.ok(js.includes('Building tools for the web'), 'The homepage must match the PIJUSH reference headline')
+for (const phrase of ['Pijush', 'crafting useful software', 'Web applications', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), 'Missing site content: ' + phrase)
 }
 for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
@@ -61,6 +61,14 @@ for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/co
 }
 assert.doesNotMatch(js, /Agent mode|reference-agent-view|GitHubTimeline|reference-timeline/, 'The removed agent control and project catalogue must not ship')
 assert.doesNotMatch(js, /supabase-js|supabase\.co/, 'The portfolio must not ship a Supabase integration')
+
+assert.ok(existsSync('dist/styles.css'), 'The reference writing stylesheet must be copied to production')
+for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html']) {
+  const articlePath = 'dist/writing/' + article
+  assert.ok(existsSync(articlePath), 'The reference writing page must be served directly: ' + article)
+  const articleHtml = readFileSync(articlePath, 'utf8')
+  assert.ok(articleHtml.includes('https://pijush.runs-on.dev/writing/'), 'The article canonical URL must use the custom domain')
+}
 
 const guide = readFileSync('dist/llms.txt', 'utf8')
 const profile = JSON.parse(readFileSync('dist/profile.json', 'utf8'))
