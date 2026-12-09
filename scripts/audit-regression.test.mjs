@@ -84,3 +84,11 @@ test('route metadata is synchronized for search and social previews, and skip na
   assert.match(shell, /<main id="main" tabIndex=\{-1\}>/)
   assert.match(styles, /min-height:40px/)
 })
+
+test('mobile layout keeps primary navigation visible and scales the hero and portrait on narrow screens', () => {
+  assert.match(styles, /grid-template-columns:repeat\(4,minmax\(0,1fr\)\)/)
+  assert.match(styles, /\.main-nav a:nth-child\(5\)\{grid-column:2\}/)
+  assert.match(styles, /\.hero h1\{margin:27px 0 19px;font-size:clamp\(48px,11\.5vw,68px\)/)
+  assert.match(styles, /\.portrait-frame\{width:min\(72%,260px\)/)
+  assert.match(styles, /@media\(max-width:380px\)/)
+})
