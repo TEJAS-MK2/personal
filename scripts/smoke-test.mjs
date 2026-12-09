@@ -61,6 +61,7 @@ for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/co
 assert.doesNotMatch(js, /Agent mode|reference-agent-view|GitHubTimeline|reference-timeline/, 'The removed agent control and project catalogue must not ship')
 assert.doesNotMatch(js, /supabase-js|supabase\.co/, 'The portfolio must not ship a Supabase integration')
 
+assert.ok(existsSync('dist/reading-progress.js'), 'The accessible reading progress script must be copied to production')
 assert.ok(existsSync('dist/styles.css'), 'The reference writing stylesheet must be copied to production')
 for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html', 'future-of-human-judgement.html', 'understanding-technology.html', 'quiet-responsibility-of-software.html', 'internet-becoming-less-human.html']) {
   const articlePath = 'dist/writing/' + article
@@ -68,6 +69,8 @@ for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html', 'fu
   const articleHtml = readFileSync(articlePath, 'utf8')
   assert.ok(articleHtml.includes('https://pijush.runs-on.dev/writing/'), 'The article canonical URL must use the custom domain')
   assert.ok(articleHtml.includes('Sources and further reading'), 'Every essay must provide its research trail')
+  assert.ok(articleHtml.includes('<progress class="reading-progress"'), 'Every essay must expose reading progress')
+  assert.ok(articleHtml.includes('reading-progress.js'), 'Every essay must load the reading progress script')
 }
 const essayOne = readFileSync('dist/writing/future-of-human-judgement.html', 'utf8')
 const essayTwo = readFileSync('dist/writing/understanding-technology.html', 'utf8')
