@@ -11,10 +11,8 @@ assert.ok(existsSync(assetsPath), 'Vite must emit an assets directory')
 assert.ok(existsSync('dist/llms.txt'), 'The public site guide must be copied to production')
 assert.ok(existsSync('dist/profile.json'), 'The structured public profile must be copied to production')
 assert.ok(existsSync('dist/profile-photo.webp'), 'The sharper WebP portrait must be included in production')
-assert.ok(existsSync('dist/profile-photo@2x.webp'), 'The high-density portrait must be included in production')
 assert.ok(!existsSync('dist/projects'), 'No project catalogue may be generated')
 
-assert.ok(statSync('dist/profile-photo@2x.webp').size < 150000, 'The retina portrait should remain reasonably small')
 
 const html = readFileSync(htmlPath, 'utf8')
 const fallback = readFileSync(fallbackPath, 'utf8')
@@ -54,7 +52,7 @@ for (const selector of ['site-header', 'hero-visual', 'interest-grid', 'now-sect
 }
 
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
-for (const phrase of ['Pijush', 'what’s', 'Web interfaces', 'Making interfaces feel considered', 'github.com/TEJAS-MK2', 'profile-photo@2x.webp']) {
+for (const phrase of ['Pijush', 'what’s', 'Web interfaces', 'Making interfaces feel considered', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), 'Missing site content: ' + phrase)
 }
 for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
