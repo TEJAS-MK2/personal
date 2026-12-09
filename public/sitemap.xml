@@ -1,16 +1,16 @@
 <?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
-  <url><loc>https://pijush.runs-on.dev/</loc></url>
-  <url><loc>https://pijush.runs-on.dev/about</loc></url>
-  <url><loc>https://pijush.runs-on.dev/experiments</loc></url>
-  <url><loc>https://pijush.runs-on.dev/writing</loc></url>
-  <url><loc>https://pijush.runs-on.dev/uses</loc></url>
-  <url><loc>https://pijush.runs-on.dev/now</loc></url>
-  <url><loc>https://pijush.runs-on.dev/contact</loc></url>
-  <url><loc>https://pijush.runs-on.dev/writing/ai-before-2030.html</loc></url>
-  <url><loc>https://pijush.runs-on.dev/writing/thinking-for-ourselves.html</loc></url>
-  <url><loc>https://pijush.runs-on.dev/writing/future-of-human-judgement.html</loc></url>
-  <url><loc>https://pijush.runs-on.dev/writing/understanding-technology.html</loc></url>
-  <url><loc>https://pijush.runs-on.dev/writing/quiet-responsibility-of-software.html</loc></url>
-  <url><loc>https://pijush.runs-on.dev/writing/internet-becoming-less-human.html</loc></url>
+  <url><loc>https://pijush.runs-on.dev/</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/about</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/experiments</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/writing</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/uses</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/now</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/contact</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/writing/ai-before-2030.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/writing/thinking-for-ourselves.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/writing/future-of-human-judgement.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/writing/understanding-technology.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/writing/quiet-responsibility-of-software.html</loc><lastmod>2026-12-10</lastmod></url>
+  <url><loc>https://pijush.runs-on.dev/writing/internet-becoming-less-human.html</loc><lastmod>2026-12-10</lastmod></url>
 </urlset>
