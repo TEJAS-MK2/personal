@@ -94,12 +94,11 @@ test('mobile layout keeps primary navigation visible and scales the hero and por
 })
 
 
-test('homepage uses the user's original full-resolution WebP portrait', () => {
-  assert.ok(pages.includes('src="/profile-photo.webp"'))
+test('homepage uses the newly uploaded original portrait and permits only its exact image host', () => {
+  const portraitUrl = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JYUOupfnbfGuibIt7uE53FdEg8/3697d0d4-5f7e-482e-b45d-4126bb77bf9a.webp'
+  assert.ok(pages.includes(`src="${portraitUrl}"`))
   assert.ok(pages.includes('width="1096" height="1536"'))
-  assert.ok(!pages.includes('profile-photo.avif'))
-  const portrait = readFileSync(new URL('../public/profile-photo.webp', import.meta.url))
-  assert.equal(portrait.subarray(0, 4).toString('ascii'), 'RIFF')
-  assert.equal(portrait.subarray(8, 12).toString('ascii'), 'WEBP')
-  assert.equal(portrait.length, 68620)
+  assert.ok(!pages.includes('/profile-photo.webp'))
+  assert.ok(!pages.includes('/profile-photo.avif'))
+  assert.ok(read('../index.html').includes('https://d2ol7oe51mr4n9.cloudfront.net'))
 })
