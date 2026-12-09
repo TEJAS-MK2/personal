@@ -106,7 +106,11 @@ test('site-wide editorial polish keeps page folios, removes misleading card affo
   assert.doesNotMatch(pages, /className="card-arrow"/)
   assert.doesNotMatch(shell, /theme-toggle|aria-pressed|pijush-theme/)
   assert.doesNotMatch(styles, /:root\[data-theme=['"]dark['"]\]/)
-  assert.match(styles, /--paper:#F4F0E7/)
+  assert.match(styles, /--paper:#fff/)
+  assert.match(styles, /--paper-deep:#F7F7F7/)
+  assert.match(styles, /--surface:#fff/)
+  assert.doesNotMatch(styles, /radial-gradient\(#172943/)
+  assert.match(app, /internet-becoming-less-human\.html/)
   assert.match(styles, /--accent:#315BD6/)
   assert.match(styles, /\.page-intro/)
   assert.match(styles, /\.portrait-frame img\{aspect-ratio:1096\/1536/)
@@ -139,4 +143,18 @@ test('homepage uses an editorial portrait composition and a readable numbered in
   assert.match(styles, /\.hero-visual:before/)
   assert.match(styles, /filter:none/)
   assert.match(styles, /prefers-reduced-motion:reduce/)
+})
+
+
+test('the sixth essay is linked from the homepage and all six research-backed essays are discoverable', () => {
+  const homepage = read('../src/App.tsx')
+  const sitemap = read('../public/sitemap.xml')
+  const guide = read('../public/llms.txt')
+  assert.match(homepage, /The Internet Is Becoming Less Human/)
+  assert.match(sitemap, /writing\/internet-becoming-less-human\.html/)
+  assert.match(guide, /The Internet Is Becoming Less Human/)
+  for (const slug of ['ai-before-2030', 'thinking-for-ourselves', 'future-of-human-judgement', 'understanding-technology', 'quiet-responsibility-of-software', 'internet-becoming-less-human']) {
+    assert.ok(sitemap.includes('/writing/' + slug + '.html'), 'Missing essay from sitemap: ' + slug)
+    assert.ok(guide.includes('/writing/' + slug + '.html'), 'Missing essay from public guide: ' + slug)
+  }
 })
