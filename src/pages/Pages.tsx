@@ -38,7 +38,7 @@ export function HomePage() {
       </div>
       <div className="hero-visual">
         <div className="visual-coordinate">PERSONAL NOTEBOOK&nbsp; / &nbsp;2026</div>
-        <div className="portrait-frame"><img src="/profile-photo.avif" alt="Portrait of Pijush Chakraborty" width="416" height="583" fetchPriority="high" /></div>
+        <div className="portrait-frame"><img src="/profile-photo.webp" srcSet="/profile-photo@2x.webp 2x" alt="Portrait of Pijush Chakraborty" width="384" height="539" fetchPriority="high" decoding="async" /></div>
         <div className="orbit orbit-one" /><div className="orbit orbit-two" />
         <div className="visual-stamp"><span>P.</span><small>MAKE<br />THINGS<br />MAKE SENSE</small></div>
         <p className="visual-caption">CURIOUS BY DEFAULT</p>
