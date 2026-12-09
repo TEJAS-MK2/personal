@@ -44,6 +44,7 @@ function ReferenceHome() {
         <p><a href="/writing/future-of-human-judgement.html">The future of intelligence is not a contest</a><span className="reference-description">Why capability alone cannot tell us what intelligent systems are for.</span></p>
         <p><a href="/writing/understanding-technology.html">Understanding technology, not just using it</a><span className="reference-description">A case for looking beneath the interfaces we rely on every day.</span></p>
         <p><a href="/writing/quiet-responsibility-of-software.html">The quiet responsibility of building software</a><span className="reference-description">Why security, reliability, and care belong in everyday engineering decisions.</span></p>
+        <p><a href="/writing/internet-becoming-less-human.html">The Internet Is Becoming Less Human</a><span className="reference-description">How automation and synthetic content are changing online conversation.</span></p>
       </div>
     </section>
     <section className="reference-now" aria-labelledby="reference-now-title">
