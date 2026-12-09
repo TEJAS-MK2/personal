@@ -8,7 +8,7 @@ A personal website for Pijush Chakraborty: a student developer interested in sys
 ## Product direction
 
 - Personal storytelling, not a project catalogue.
-- Dark-first editorial interface with an optional light theme.
+- Warm editorial interface with a persistent, optional dark theme.
 - Responsive navigation across every published route.
 - Keyboard-accessible command palette and read-only public Agent Mode.
 - No authentication, user tracking, private activity or backend dependency.
