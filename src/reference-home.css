@@ -139,7 +139,12 @@ body{
   *,*::before,*::after{transition-duration:.01ms!important}
 }
 
-
-
-
-
+/* Shared white canvas: keep every section and route on the requested white background. */
+:root{
+  --paper:#fff;
+  --paper-deep:#fff;
+  --surface:#fff;
+  --line:#e8e8e8;
+}
+html,body{background:#fff}
+body:before{display:none}
