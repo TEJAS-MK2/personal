@@ -94,10 +94,11 @@ test('mobile layout keeps primary navigation visible and scales the hero and por
 })
 
 
-test('homepage uses the intact native AVIF portrait instead of the corrupted WebP derivative', () => {
-  assert.ok(pages.includes('src="/profile-photo.avif"'))
-  assert.ok(pages.includes('width="416" height="583"'))
-  assert.ok(!pages.includes('profile-photo.webp'))
-  const portrait = readFileSync(new URL('../public/profile-photo.avif', import.meta.url))
-  assert.equal(portrait.subarray(4, 12).toString('ascii'), 'ftypavif')
+test('homepage uses the newly uploaded original portrait and permits only its exact image host', () => {
+  const portraitUrl = 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JYUOupfnbfGuibIt7uE53FdEg8/3697d0d4-5f7e-482e-b45d-4126bb77bf9a.webp'
+  assert.ok(pages.includes(`src="${portraitUrl}"`))
+  assert.ok(pages.includes('width="1096" height="1536"'))
+  assert.ok(!pages.includes('/profile-photo.webp'))
+  assert.ok(!pages.includes('/profile-photo.avif'))
+  assert.ok(read('../index.html').includes('https://d2ol7oe51mr4n9.cloudfront.net'))
 })
