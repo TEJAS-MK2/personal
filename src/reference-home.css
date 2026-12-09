@@ -27,8 +27,6 @@ body{
   margin:0 auto;
   padding:96px 0 46px;
 }
-.reference-name-row{display:flex;align-items:center;justify-content:space-between;gap:16px}
-.reference-name-row{margin-bottom:23px}
 .reference-name-row .reference-name{margin:0}
 .reference-name{
   display:flex;
@@ -39,7 +37,6 @@ body{
   font-size:12px;
   letter-spacing:.035em;
 }
-.reference-theme-toggle{flex:0 0 auto}
 .reference-name:before{
   width:7px;
   height:7px;
@@ -151,16 +148,7 @@ body{
   *,*::before,*::after{transition-duration:.01ms!important}
 }
 
-:root[data-theme="dark"]{
-  color-scheme:dark;
-  --reference-background:#101b2b;
-  --reference-text:#f1f0e9;
-  --reference-muted:#aeb9c8;
-  --reference-rule:#34445a;
-  --reference-accent:#a9bfff;
-  --reference-accent-soft:#f0a087;
-}
-:root[data-theme="dark"] .reference-intro-copy,
-:root[data-theme="dark"] .reference-now p{color:#c2cad5}
-:root[data-theme="dark"] ::selection{background:#344b72;color:#fff}
-:root[data-theme="dark"] .reference-home a:hover{color:#d5e0ff}
+
+
+
+
