@@ -52,7 +52,7 @@ const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).j
 assert.ok(js.includes('Building tools for the web'), 'The homepage must match the PIJUSH reference headline')
 assert.ok(!js.includes('Web applications'), 'The removed Building section must not appear on the homepage')
 assert.ok(!js.includes('>Building</h2>'), 'The removed Building heading must not appear on the homepage')
-for (const phrase of ['Pijush', 'intersection of technology, design', 'independent judgement', 'strengthening the fundamentals', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'The future of intelligence is not a contest', 'Understanding technology, not just using it', 'github.com/TEJAS-MK2']) {
+for (const phrase of ['Pijush', 'systems people depend on', 'independent judgement', 'strengthening the fundamentals', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'The future of intelligence is not a contest', 'Understanding technology, not just using it', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), 'Missing site content: ' + phrase)
 }
 for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
