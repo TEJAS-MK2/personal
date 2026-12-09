@@ -1,24 +1,148 @@
-:root{color-scheme:light;--reference-background:#fff;--reference-text:#3a3a3a;--reference-muted:#858585;--reference-rule:#e8e8e8;--reference-serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;--reference-sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif}
-html{background:var(--reference-background)}
-body{margin:0;background:var(--reference-background);color:var(--reference-text);font-family:var(--reference-sans);font-size:15px;font-weight:400;line-height:1.8;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility}
-.reference-home{width:min(100% - 48px,620px);margin:0 auto;padding:104px 0 48px}
-.reference-name{margin:0 0 24px;color:var(--reference-muted);font-size:13px;letter-spacing:.005em}
-.reference-home h1{margin:0 0 25px;color:var(--reference-text);font-size:clamp(27px,5vw,34px);font-weight:500;line-height:1.25;letter-spacing:-.055em}
-.reference-home h1 span{color:#a4a4a4}
-.reference-intro-copy{max-width:610px;margin:0 0 14px;font-size:15px;line-height:1.9}
-.reference-home em{font-family:var(--reference-serif);font-size:1.07em;font-weight:400}
-.reference-home a{color:var(--reference-text);text-decoration-line:underline;text-decoration-color:#bcbcbc;text-decoration-thickness:1px;text-underline-offset:3px;transition:color .18s ease,text-decoration-color .18s ease}
-.reference-home a:hover{color:#000;text-decoration-color:#3a3a3a}
-.reference-index-grid{display:grid;grid-template-columns:minmax(0,1fr);gap:42px;margin-top:54px}
-.reference-index-column h2,.reference-now h2{margin:0 0 17px;color:var(--reference-muted);font-size:12px;font-weight:500;letter-spacing:.01em}
-.reference-index-column p{margin:0 0 11px;font-size:13px;line-height:1.65}
-.reference-description{display:block;margin-top:2px;color:var(--reference-muted);font-size:12px;line-height:1.55}
-.reference-now{margin-top:55px}
-.reference-now h2{margin-bottom:10px}
-.reference-now p{max-width:610px;margin:0;font-size:14px;line-height:1.85}
-.reference-connect{margin-top:52px;padding-top:18px;border-top:1px solid var(--reference-rule)}
+:root{
+  color-scheme:light;
+  --reference-background:#faf9f6;
+  --reference-text:#283445;
+  --reference-muted:#78818d;
+  --reference-rule:#e5e1d9;
+  --reference-accent:#4263a8;
+  --reference-accent-soft:#d8a18a;
+  --reference-serif:"Iowan Old Style","Palatino Linotype","Book Antiqua",Georgia,serif;
+  --reference-sans:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+html{background:var(--reference-background);scroll-behavior:smooth}
+body{
+  margin:0;
+  background:var(--reference-background);
+  color:var(--reference-text);
+  font-family:var(--reference-sans);
+  font-size:15px;
+  font-weight:400;
+  line-height:1.82;
+  -webkit-font-smoothing:antialiased;
+  text-rendering:optimizeLegibility;
+}
+::selection{background:#dce4f2;color:#23334e}
+.reference-home{
+  width:min(100% - 48px,640px);
+  margin:0 auto;
+  padding:96px 0 46px;
+}
+.reference-name{
+  display:flex;
+  align-items:center;
+  gap:10px;
+  margin:0 0 23px;
+  color:var(--reference-muted);
+  font-size:12px;
+  letter-spacing:.035em;
+}
+.reference-name:before{
+  width:7px;
+  height:7px;
+  border-radius:50%;
+  background:var(--reference-accent-soft);
+  content:"";
+}
+.reference-home h1{
+  margin:0 0 25px;
+  color:var(--reference-text);
+  font-size:clamp(28px,5vw,35px);
+  font-weight:500;
+  line-height:1.24;
+  letter-spacing:-.055em;
+}
+.reference-home h1 span{color:var(--reference-accent-soft)}
+.reference-intro-copy{
+  max-width:620px;
+  margin:0 0 15px;
+  color:#465365;
+  font-size:15px;
+  line-height:1.9;
+}
+.reference-home em{
+  font-family:var(--reference-serif);
+  font-size:1.07em;
+  font-weight:400;
+}
+.reference-home a{
+  color:var(--reference-accent);
+  text-decoration-line:underline;
+  text-decoration-color:#b7c2d5;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+  transition:color .18s ease,text-decoration-color .18s ease;
+}
+.reference-home a:hover{
+  color:#263f72;
+  text-decoration-color:var(--reference-accent);
+}
+.reference-index-grid{
+  display:grid;
+  grid-template-columns:minmax(0,1fr);
+  gap:42px;
+  margin-top:51px;
+}
+.reference-index-column h2,.reference-now h2{
+  margin:0 0 17px;
+  color:var(--reference-muted);
+  font-size:11px;
+  font-weight:600;
+  letter-spacing:.12em;
+  text-transform:uppercase;
+}
+.reference-index-column p{
+  margin:0 0 13px;
+  font-size:13px;
+  line-height:1.7;
+}
+.reference-description{
+  display:block;
+  margin-top:3px;
+  color:var(--reference-muted);
+  font-size:12px;
+  line-height:1.6;
+}
+.reference-now{
+  margin-top:53px;
+  padding-top:22px;
+  border-top:1px solid var(--reference-rule);
+}
+.reference-now h2{margin-bottom:12px}
+.reference-now p{
+  max-width:620px;
+  margin:0 0 15px;
+  color:#465365;
+  font-size:14px;
+  line-height:1.9;
+}
+.reference-now p:last-child{margin-bottom:0}
+.reference-connect{
+  margin-top:48px;
+  padding-top:17px;
+  border-top:1px solid var(--reference-rule);
+}
 .reference-connect p{margin:0;font-size:13px;line-height:1.8}
-.reference-connect .reference-copyright{margin-top:15px;color:var(--reference-muted);font-size:11px}
-.reference-home a:focus-visible{outline:2px solid #777;outline-offset:4px;border-radius:1px}
-@media(max-width:600px){.reference-home{width:min(100% - 40px,620px);padding-top:67px}.reference-index-grid{gap:30px;margin-top:42px}.reference-index-column p{font-size:13px}.reference-now{margin-top:42px}.reference-connect{margin-top:43px}}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{scroll-behavior:auto!important;transition-duration:.01ms!important}}
+.reference-connect .reference-copyright{
+  margin-top:13px;
+  color:var(--reference-muted);
+  font-size:11px;
+}
+.reference-home a:focus-visible{
+  outline:2px solid var(--reference-accent);
+  outline-offset:4px;
+  border-radius:1px;
+}
+@media(max-width:600px){
+  .reference-home{width:min(100% - 40px,640px);padding-top:62px}
+  .reference-home h1{font-size:clamp(28px,7vw,34px)}
+  .reference-intro-copy{font-size:14px;line-height:1.85}
+  .reference-index-grid{gap:28px;margin-top:39px}
+  .reference-index-column p{font-size:13px}
+  .reference-now{margin-top:40px;padding-top:19px}
+  .reference-now p{font-size:13px;line-height:1.85}
+  .reference-connect{margin-top:39px}
+}
+@media(prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  *,*::before,*::after{transition-duration:.01ms!important}
+}
