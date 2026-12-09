@@ -16,7 +16,7 @@ function readPath() {
 
 function pageMetadata(path: string) {
   const metadata: Record<string, { title: string; description: string }> = {
-    '/': { title: 'Pijush Chakraborty', description: 'Pijush Chakraborty — student developer building tools for the web and thoughtful software experiences.' },
+    '/': { title: 'Pijush Chakraborty', description: 'Pijush Chakraborty — student developer exploring technology, design, software architecture, and thoughtful digital experiences.' },
     '/about': { title: 'About — Pijush Chakraborty', description: 'A little context about Pijush and how he approaches learning software.' },
     '/experiments': { title: 'Interests — Pijush Chakraborty', description: 'Web interfaces, systems, networks and developer tools.' },
     '/writing': { title: 'Writing — Pijush Chakraborty', description: 'Essays about technology, learning and thoughtful software.' },
