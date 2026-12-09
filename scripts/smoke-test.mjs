@@ -52,7 +52,7 @@ const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).j
 assert.ok(js.includes('Building tools for the web'), 'The homepage must match the PIJUSH reference headline')
 assert.ok(!js.includes('Web applications'), 'The removed Building section must not appear on the homepage')
 assert.ok(!js.includes('>Building</h2>'), 'The removed Building heading must not appear on the homepage')
-for (const phrase of ['Pijush', 'systems people depend on', 'independent judgement', 'strengthening the fundamentals', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'The future of intelligence is not a contest', 'Understanding technology, not just using it', 'The quiet responsibility of building software', 'github.com/TEJAS-MK2']) {
+for (const phrase of ['Pijush', 'systems people depend on', 'independent judgement', 'strengthening the fundamentals', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'The future of intelligence is not a contest', 'Understanding technology, not just using it', 'The quiet responsibility of building software', 'The Internet Is Becoming Less Human', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), 'Missing site content: ' + phrase)
 }
 for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
@@ -62,7 +62,7 @@ assert.doesNotMatch(js, /Agent mode|reference-agent-view|GitHubTimeline|referenc
 assert.doesNotMatch(js, /supabase-js|supabase\.co/, 'The portfolio must not ship a Supabase integration')
 
 assert.ok(existsSync('dist/styles.css'), 'The reference writing stylesheet must be copied to production')
-for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html', 'future-of-human-judgement.html', 'understanding-technology.html', 'quiet-responsibility-of-software.html']) {
+for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html', 'future-of-human-judgement.html', 'understanding-technology.html', 'quiet-responsibility-of-software.html', 'internet-becoming-less-human.html']) {
   const articlePath = 'dist/writing/' + article
   assert.ok(existsSync(articlePath), 'The reference writing page must be served directly: ' + article)
   const articleHtml = readFileSync(articlePath, 'utf8')
@@ -89,4 +89,10 @@ assert.match(guide, /understanding-technology/)
 assert.equal(profile.github_username, 'TEJAS-MK2')
 assert.equal(profile.privacy.private_activity_exposed, false)
 assert.equal(profile.privacy.interactive_agent, false)
-console.log('PIJUSH production smoke test passed: preserved editorial design, homepage content, five essays, research trails, route metadata and privacy boundaries.')
+const sixthEssay = readFileSync('dist/writing/internet-becoming-less-human.html', 'utf8')
+assert.match(sixthEssay, /Thales Bad Bot Report/)
+assert.match(sixthEssay, /Scientific Reports/)
+assert.match(sixthEssay, /Harvard Kennedy School Misinformation Review/)
+assert.match(sixthEssay, /Research checked 9 December 2026/)
+
+console.log('PIJUSH production smoke test passed: preserved editorial design, homepage content, six essays, research trails, route metadata and privacy boundaries.')
