@@ -62,7 +62,7 @@ assert.doesNotMatch(js, /Agent mode|reference-agent-view|GitHubTimeline|referenc
 assert.doesNotMatch(js, /supabase-js|supabase\.co/, 'The portfolio must not ship a Supabase integration')
 
 assert.ok(existsSync('dist/styles.css'), 'The reference writing stylesheet must be copied to production')
-for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html', 'future-of-human-judgement.html', 'understanding-technology.html']) {
+for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html', 'future-of-human-judgement.html', 'understanding-technology.html', 'quiet-responsibility-of-software.html']) {
   const articlePath = 'dist/writing/' + article
   assert.ok(existsSync(articlePath), 'The reference writing page must be served directly: ' + article)
   const articleHtml = readFileSync(articlePath, 'utf8')
@@ -76,6 +76,11 @@ assert.match(essayOne, /human judgement/i)
 assert.match(essayTwo, /digital literacy/i)
 assert.match(essayTwo, /OECD/)
 
+const newEssay = readFileSync('dist/writing/quiet-responsibility-of-software.html', 'utf8')
+assert.match(newEssay, /OWASP Secure by Design/)
+assert.match(newEssay, /NIST Secure Software Development Framework/)
+assert.match(newEssay, /What happens when the system fails/)
+
 const guide = readFileSync('dist/llms.txt', 'utf8')
 const profile = JSON.parse(readFileSync('dist/profile.json', 'utf8'))
 assert.match(guide, /Public GitHub account/)
@@ -84,4 +89,4 @@ assert.match(guide, /understanding-technology/)
 assert.equal(profile.github_username, 'TEJAS-MK2')
 assert.equal(profile.privacy.private_activity_exposed, false)
 assert.equal(profile.privacy.interactive_agent, false)
-console.log('PIJUSH production smoke test passed: preserved editorial design, homepage content, four essays, research trails, route metadata and privacy boundaries.')
+console.log('PIJUSH production smoke test passed: preserved editorial design, homepage content, five essays, research trails, route metadata and privacy boundaries.')
