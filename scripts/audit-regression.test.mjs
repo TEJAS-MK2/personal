@@ -115,3 +115,17 @@ test('site-wide editorial polish keeps page folios, removes misleading card affo
   assert.match(styles, /@media\(max-width:650px\)/)
   assert.match(styles, /@media\(max-width:380px\)/)
 })
+
+
+test('mobile navigation uses an accessible hamburger dropdown and supports Escape and route-close behaviour', () => {
+  assert.match(shell, /className="menu-toggle"/)
+  assert.match(shell, /aria-expanded=\{menuOpen\}/)
+  assert.match(shell, /aria-controls="site-navigation"/)
+  assert.match(shell, /aria-label=\{menuOpen \? 'Close navigation menu' : 'Open navigation menu'\}/)
+  assert.match(shell, /event\.key === 'Escape'/)
+  assert.match(shell, /setMenuOpen\(false\) \}, \[pathname\]\)/)
+  assert.match(shell, /mobile-menu-open/)
+  assert.match(styles, /\.main-nav\.mobile-menu-open\{display:grid\}/)
+  assert.match(styles, /\.menu-toggle-lines/)
+  assert.match(styles, /@media\(max-width:650px\)/)
+})
