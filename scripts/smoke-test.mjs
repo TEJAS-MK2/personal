@@ -96,6 +96,6 @@ const sixthEssay = readFileSync('dist/writing/internet-becoming-less-human.html'
 assert.match(sixthEssay, /Thales Bad Bot Report/)
 assert.match(sixthEssay, /Scientific Reports/)
 assert.match(sixthEssay, /Harvard Kennedy School Misinformation Review/)
-assert.match(sixthEssay, /Research checked 9 December 2026/)
+assert.match(sixthEssay, /Research checked 10 December 2026/)
 
 console.log('PIJUSH production smoke test passed: preserved editorial design, homepage content, six essays, research trails, route metadata and privacy boundaries.')
