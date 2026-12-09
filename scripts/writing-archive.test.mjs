@@ -4,7 +4,7 @@ import test from 'node:test'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const pages = read('../src/pages/Pages.tsx')
-const archive = pages.slice(pages.indexOf('export function WritingPage()'), pages.indexOf('export function UsesPage()'))
+const archive = pages.slice(pages.indexOf('const writingEntries'), pages.indexOf('export function UsesPage()'))
 
 const essays = [
   ['ai-before-2030', 'Will AI end the world before 2030?'],
