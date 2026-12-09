@@ -53,14 +53,6 @@ function ReferenceHome() {
     </section>
     <footer className="reference-connect">
       <p>Elsewhere, you can find me on <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://www.instagram.com/404__error_try_again/" target="_blank" rel="noopener noreferrer">Instagram</a>, or reach me at <a href="mailto:omarchyhyprland@gmail.com">email</a>.</p>
-      <nav className="reference-site-links" aria-label="More pages">
-        <a href="/about">About</a>
-        <a href="/experiments">Interests</a>
-        <a href="/writing">Writing index</a>
-        <a href="/uses">Uses</a>
-        <a href="/now">Now</a>
-        <a href="/contact">Contact</a>
-      </nav>
       <p className="reference-copyright">© 2026 Pijush Chakraborty</p>
     </footer>
   </main>
