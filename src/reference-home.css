@@ -29,20 +29,11 @@ body{
 }
 .reference-name-row .reference-name{margin:0}
 .reference-name{
-  display:flex;
-  align-items:center;
-  gap:10px;
   margin:0 0 23px;
   color:var(--reference-muted);
-  font-size:12px;
+  font-size:14px;
+  font-weight:500;
   letter-spacing:.035em;
-}
-.reference-name:before{
-  width:7px;
-  height:7px;
-  border-radius:50%;
-  background:var(--reference-accent-soft);
-  content:"";
 }
 .reference-home h1{
   margin:0 0 25px;
