@@ -632,3 +632,31 @@ body:before{opacity:.13;background-size:9px 9px}
  .writing-sources{margin-top:46px}
  .writing-sources li{font-size:11px}
 }
+
+
+/* Writing archive — a quiet, readable index for the six published essays. */
+.writing-archive{margin:56px 0 0;padding:0;border-top:1px solid var(--line);list-style:none}
+.writing-archive-item{border-bottom:1px solid var(--line)}
+.writing-entry{display:grid;grid-template-columns:58px minmax(0,1fr) 132px;align-items:start;gap:20px;padding:27px 14px 29px 0;color:inherit;text-decoration:none;transition:padding .2s ease,background .2s ease}
+.writing-entry:hover{padding-left:12px;background:color-mix(in srgb,var(--accent-soft) 30%,transparent)}
+.writing-entry-number{padding-top:6px;color:var(--coral);font:10px var(--mono);letter-spacing:.08em}
+.writing-entry-copy{display:grid;gap:8px;min-width:0}
+.writing-entry-topic{color:var(--faint);font:8px var(--mono);letter-spacing:.13em}
+.writing-entry-title{color:var(--ink);font:500 clamp(24px,2.8vw,32px)/1.15 var(--display);letter-spacing:-.04em}
+.writing-entry-summary{max-width:660px;color:var(--muted);font-size:12px;line-height:1.85}
+.writing-entry-meta{display:grid;justify-items:end;gap:8px;padding-top:6px;color:var(--faint);font:8px var(--mono);letter-spacing:.08em;text-align:right}
+.writing-entry-arrow{color:var(--accent);font:17px var(--sans);opacity:.7;transition:transform .2s,opacity .2s}
+.writing-entry:hover .writing-entry-arrow{transform:translate(3px,-3px);opacity:1}
+.writing-entry:focus-visible{outline:2px solid var(--accent);outline-offset:4px}
+@media(max-width:650px){
+  .writing-archive{margin-top:36px}
+  .writing-entry{grid-template-columns:34px minmax(0,1fr);gap:12px;padding:22px 3px 23px 0}
+  .writing-entry:hover{padding-left:5px}
+  .writing-entry-title{font-size:24px}
+  .writing-entry-summary{font-size:11px;line-height:1.85}
+  .writing-entry-meta{grid-column:2;display:flex;flex-wrap:wrap;align-items:center;gap:8px 15px;padding-top:2px;text-align:left}
+  .writing-entry-arrow{margin-left:auto}
+}
+@media(prefers-reduced-motion:reduce){
+  .writing-entry,.writing-entry:hover,.writing-entry-arrow{transition:none;padding-left:0}
+}
