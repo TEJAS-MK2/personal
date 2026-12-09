@@ -24,7 +24,7 @@ test('the mobile navigation exposes its expanded state and supports keyboard dis
 })
 
 test('the homepage portrait retains descriptive alternative text and intrinsic dimensions', () => {
-  const app = read('../src/App.tsx')
+  const app = read('../src/pages/Pages.tsx')
   assert.match(app, /alt="Portrait of Pijush Chakraborty"/)
   assert.match(app, /width="1096" height="1536"/)
   assert.match(app, /fetchPriority="high" decoding="async"/)
