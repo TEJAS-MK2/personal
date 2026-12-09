@@ -99,14 +99,53 @@ export function ExperimentsPage() {
 }
 
 export function WritingPage() {
-  const notes = [
-    { number: '01', title: 'Observe before changing things', copy: 'When something breaks, understand what is happening first. Logs, small tests and a clear reproduction beat random edits.' },
-    { number: '02', title: 'The interface is part of the engineering', copy: 'Readable content, useful feedback and predictable behaviour are not finishing touches. They are part of making software work.' },
-    { number: '03', title: 'Learn the layers underneath', copy: 'A browser, an API, a server and a network each have their own responsibilities. Knowing where one ends and another begins makes debugging easier.' },
-  ]
-  return <div className="inner-page">
-    <PageIntro number="03" label="FIELD NOTES" title={<>Notes from the<br /><em>learning process.</em></>}><p>Small observations I return to while building and experimenting. More notebook than publication.</p></PageIntro>
-    <div className="interest-detail-list">{notes.map(note => <article key={note.number}><span>{note.number}</span><div><h2>{note.title}</h2><p>{note.copy}</p></div></article>)}</div>
+  return <div className="inner-page writing-page">
+    <PageIntro number="03" label="FIELD NOTES / DECEMBER 2026" title={<>Will AI end the world<br /><em>before 2030?</em></>}>
+      <p>It is a fair question. The headlines swing between miracle and apocalypse; the evidence is less tidy, and more interesting, than either extreme.</p>
+    </PageIntro>
+    <article className="writing-article">
+      <p className="writing-deck">My short answer: there is no solid basis for saying that AI is likely to end the world by 2030. But there are serious risks worth taking seriously now — including a few that are difficult to measure and even harder to reverse.</p>
+      <p className="writing-meta">AN ESSAY ON AI RISK, UNCERTAINTY AND THE NEXT FOUR YEARS · 8 MIN READ</p>
+
+      <h2>First, what do we mean by “end the world”?</h2>
+      <p>People often use one sentence to describe several very different fears. One is that AI could contribute to human extinction. Another is that people might lose meaningful control over powerful systems, or that a small number of organisations could gain extraordinary influence. Then there are harms that are already much less hypothetical: fraud, manipulation, cyberattacks, biased decisions and disruption to work.</p>
+      <p>Those outcomes matter, but they are not interchangeable. A convincing essay about AI should not quietly turn a risk of serious social damage into a prediction of human extinction. The distinction matters because the evidence, the timescale and the ways to reduce each risk are different.</p>
+
+      <h2>What the evidence says today</h2>
+      <p>The 2026 <a href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026" target="_blank" rel="noreferrer">International AI Safety Report</a>, prepared with input from more than 100 independent experts and nominees from over 30 countries and organisations, describes a field moving quickly — but not in a way that makes the future easy to call. Systems have improved at coding, reasoning and scientific tasks. At the same time, their abilities remain uneven: a model can perform impressively on a difficult benchmark and still make a basic mistake in a longer, messy task.</p>
+      <p>The report lays out several plausible paths to 2030. Progress could slow because of limits in data, chips, energy or investment. It could continue at roughly the current pace. Or it could accelerate if AI systems become useful enough to speed up AI research itself. The report does not claim to know which path will win. That uncertainty is not a footnote; it is the central fact.</p>
+      <p>There is also evidence of real harm already. The report documents AI being used in scams, fraud, influence operations and cyber activity, while warning that measuring the full scale of these harms remains difficult. These are not science-fiction scenarios. They are practical problems for people, companies and governments right now.</p>
+
+      <h2>So why do serious people worry about catastrophe?</h2>
+      <p>Because capability is only one part of the story. A powerful system could be misused by a person, behave in an unexpected way, or be deployed in an environment where nobody has a reliable way to supervise it. If systems become more autonomous and are given access to important tools, mistakes or misuse could travel further before a human notices.</p>
+      <p>A 2026 Delphi study involving 272 international AI experts asked participants to assess 24 categories of risk. In its business-as-usual scenario, experts judged that 18 categories had at least a 10% chance of a catastrophic outcome over the following five years. The study defines catastrophic outcomes broadly — for example, more than one million deaths or over 100 billion US dollars in financial loss. That is a serious warning, but it is not a finding that AI has a 10% chance of making humanity extinct. Reading the number carefully is part of taking it seriously.</p>
+      <p>There are also disagreements about how likely loss-of-control scenarios are, how soon they could become relevant, and whether current technical safeguards will scale to much more capable systems. Experts do not share one countdown clock. Some see a narrow window for prevention; others think the most dramatic scenarios are uncertain or overstated. Pretending that this debate is settled would be misleading.</p>
+
+      <h2>Why 2030 is a useful horizon — not a deadline</h2>
+      <p>Four years is close enough to make planning concrete, but far enough away that technology, policy and public choices can change the outcome. The UK Government Office for Science has published several AI scenarios for 2030 and is explicit that they are tools for stress-testing decisions, not predictions. That is a healthier way to think about the date: as a planning horizon, not an appointment with destiny.</p>
+      <p>One scenario can imagine very capable systems; another can imagine slower progress and stubborn limitations. Neither becomes true just because someone writes it vividly. Forecasts help us ask better questions, but they are not evidence that a particular future is inevitable.</p>
+
+      <h2>What would actually make the next few years safer?</h2>
+      <p>Not panic, and not blind confidence. We need independent evaluations of powerful systems before and after release; meaningful reporting when models show dangerous capabilities; security practices that make theft and misuse harder; and clear responsibility when companies deploy systems into high-stakes settings. Researchers also need room to test systems honestly, including publishing failures rather than only impressive demonstrations.</p>
+      <p>Governments have a role in setting expectations and coordinating across borders. Developers have a responsibility to understand what their systems can do, where they fail and what happens when safeguards are bypassed. The public deserves plain explanations instead of marketing promises or cinematic predictions.</p>
+      <p>And there is a quieter point: the future is not made by AI companies alone. Choices about where systems are used, what decisions they are allowed to make, who benefits and who carries the risk are human choices. We should not describe those choices as if they were weather.</p>
+
+      <h2>My conclusion</h2>
+      <p>Will AI end the world before 2030? I don't think the available evidence lets anyone responsibly answer “yes”. It also does not justify a casual “impossible”. The honest answer is that extinction is an uncertain, high-impact possibility discussed by some researchers, while nearer-term harms are already visible and deserve immediate attention.</p>
+      <p>I would rather we spend less time arguing over a dramatic date and more time building systems that can be checked, limited and held accountable. If AI becomes enormously capable, that work will matter even more. If progress slows, it will still have made the technology safer and more useful.</p>
+      <p>Four years from now, I hope the important question is not whether we predicted the apocalypse correctly. I hope it is whether we were sensible enough to reduce the risks while there was still time to make choices.</p>
+
+      <div className="writing-sources">
+        <p className="eyebrow">SOURCES & FURTHER READING</p>
+        <ol>
+          <li><a href="https://internationalaisafetyreport.org/publication/international-ai-safety-report-2026" target="_blank" rel="noreferrer">International AI Safety Report 2026</a> — an international scientific assessment of capabilities, emerging risks and risk management.</li>
+          <li><a href="https://airisk.mit.edu/priorities" target="_blank" rel="noreferrer">Prioritizing the risks from Artificial Intelligence</a> — a Delphi study of 272 international experts, including its definitions and findings.</li>
+          <li><a href="https://www.gov.uk/government/publications/ai-scenarios-2030-helping-policymakers-plan-for-the-future-of-ai/ai-scenarios-2030-helping-policymakers-plan-for-the-future-of-ai" target="_blank" rel="noreferrer">AI Scenarios 2030</a> — UK Government scenarios designed to explore uncertainty, not predict a single future.</li>
+          <li><a href="https://ai-2027.com/" target="_blank" rel="noreferrer">AI 2027</a> — one detailed forecasting scenario; useful to consider, but not a consensus forecast.</li>
+        </ol>
+      </div>
+      <p className="page-footnote">Written in December 2026. This is an independent student essay, not a scientific forecast. Claims and figures are linked to the original research so readers can check the context themselves.</p>
+    </article>
   </div>
 }
 
