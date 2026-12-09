@@ -54,7 +54,7 @@ function ReferenceHome() {
       <p>Outside implementation, I’ve been reading and thinking about the place of technology in education, work, and public life — especially the relationship between automated assistance and human judgement. I’m interested in what these systems can genuinely help us do, where their limitations become important, and how people can remain informed participants rather than passive users. The aim is not to arrive at a fixed opinion too quickly, but to keep learning, check claims against evidence, and let practical experience improve the questions I ask.</p>
     </section>
     <footer className="reference-connect">
-      <p>Elsewhere, you can find me on <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://www.instagram.com/404__error_try_again/" target="_blank" rel="noopener noreferrer">Instagram</a>, or reach me at <a href="mailto:omarchyhyprland@gmail.com">email</a>.</p>
+      <p>Elsewhere, you can find me on <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://www.instagram.com/koi.nam.nai.mila" target="_blank" rel="noopener noreferrer">Instagram</a>, or reach me at <a href="mailto:omarchyhyprland@gmail.com">email</a>.</p>
       <p className="reference-copyright">© 2026 Pijush Chakraborty</p>
     </footer>
   </main>
