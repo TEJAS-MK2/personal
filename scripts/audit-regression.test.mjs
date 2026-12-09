@@ -68,9 +68,10 @@ test('portfolio dependencies do not include the unused Supabase client', () => {
   assert.equal(existsSync(new URL('../src/lib/supabase.ts', import.meta.url)), false)
 })
 
-test('theme preference is persisted safely and active navigation is exposed accessibly', () => {
-  assert.match(shell, /localStorage\.getItem\('pijush-theme'\)/)
-  assert.match(shell, /localStorage\.setItem\('pijush-theme'/)
+test('site remains light-only and active navigation is exposed accessibly', () => {
+  assert.doesNotMatch(shell, /pijush-theme|theme-toggle|aria-pressed/)
+  assert.doesNotMatch(app, /pijush-theme|data-theme/)
+  assert.doesNotMatch(styles, /:root\[data-theme=['"]dark['"]\]/)
   assert.match(shell, /aria-current/)
   assert.match(styles, /prefers-reduced-motion/)
 })
@@ -104,10 +105,11 @@ test('homepage uses the newly uploaded original portrait and permits only its ex
 })
 
 
-test('site-wide editorial polish keeps page folios, removes misleading card affordances and exposes theme state', () => {
+test('site-wide editorial polish keeps page folios, removes misleading card affordances and remains light-only', () => {
   assert.match(pages, /className="page-folio"/)
   assert.doesNotMatch(pages, /className="card-arrow"/)
-  assert.match(shell, /aria-pressed=\{dark\}/)
+  assert.doesNotMatch(shell, /theme-toggle|aria-pressed|pijush-theme/)
+  assert.doesNotMatch(styles, /:root\[data-theme=['"]dark['"]\]/)
   assert.match(styles, /--paper:#F4F0E7/)
   assert.match(styles, /--accent:#315BD6/)
   assert.match(styles, /\.page-intro/)
