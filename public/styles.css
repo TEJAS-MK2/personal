@@ -270,3 +270,78 @@ a:focus-visible {
 @media (prefers-reduced-motion: reduce){
   .reading-progress{scroll-behavior:auto}
 }
+
+
+/* Related reading: one carefully selected next step at the end of each essay. */
+.article-topic{
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.09em;
+  text-transform:uppercase;
+}
+.related-reading{
+  margin:38px 0 0;
+  padding-top:22px;
+  border-top:1px solid var(--rule);
+}
+.related-reading-label{
+  margin:0 0 9px;
+  color:var(--muted);
+  font-size:10px;
+  font-weight:600;
+  letter-spacing:.12em;
+}
+.related-reading-heading{
+  margin:0 0 12px;
+  color:var(--text);
+  font-family:var(--serif);
+  font-size:21px;
+  font-weight:500;
+  letter-spacing:-.025em;
+}
+.related-reading-link{
+  position:relative;
+  display:grid;
+  gap:7px;
+  padding:15px 42px 15px 16px;
+  border:1px solid var(--rule);
+  color:inherit;
+  text-decoration:none;
+  transition:border-color .2s,background .2s;
+}
+.related-reading-link:hover{
+  border-color:var(--muted);
+  background:color-mix(in srgb,var(--rule) 28%,transparent);
+}
+.related-reading-link:focus-visible{
+  outline:2px solid var(--text);
+  outline-offset:4px;
+}
+.related-reading-topic{
+  color:var(--muted);
+  font-size:9px;
+  letter-spacing:.1em;
+}
+.related-reading-link strong{
+  font-family:var(--serif);
+  font-size:18px;
+  font-weight:500;
+  line-height:1.3;
+}
+.related-reading-summary{
+  color:var(--muted);
+  font-size:12px;
+  line-height:1.7;
+}
+.related-reading-arrow{
+  position:absolute;
+  top:50%;
+  right:16px;
+  color:var(--text);
+  font-size:18px;
+  transform:translateY(-50%);
+}
+@media (prefers-reduced-motion:reduce){
+  .related-reading-link{transition:none}
+}
