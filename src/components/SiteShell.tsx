@@ -12,12 +12,7 @@ const navigation = [
   { label: 'Contact', path: '/contact' },
 ]
 
-function readSavedTheme() {
-  try { return window.localStorage.getItem('pijush-theme') === 'dark' } catch { return false }
-}
-
-export function SiteShell({ children, navigate, pathname = '/' }: { children: ReactNode; navigate: Navigate; pathname: string }) {
-  const [dark, setDark] = useState(readSavedTheme)
+export function SiteShell({ children, navigate, pathname = '/', dark, onToggleTheme }: { children: ReactNode; navigate: Navigate; pathname: string; dark: boolean; onToggleTheme: () => void }) {
   const [menuOpen, setMenuOpen] = useState(false)
   const menuButtonRef = useRef<HTMLButtonElement>(null)
   useEffect(() => {
@@ -32,12 +27,6 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
     return () => window.removeEventListener('keydown', onKeyDown)
   }, [menuOpen])
   useEffect(() => { setMenuOpen(false) }, [pathname])
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (themeColor) themeColor.content = dark ? '#101B2B' : '#F5F1E8'
-    try { window.localStorage.setItem('pijush-theme', dark ? 'dark' : 'light') } catch { /* Session-only preference. */ }
-  }, [dark])
 
   const handleNavigation = (event: MouseEvent<HTMLAnchorElement>, path: string) => {
     if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
@@ -62,7 +51,7 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
         </div>
         <div className="nav-panel-footer"><span>STUDENT DEVELOPER</span><span>INDIA · 2026</span></div>
       </nav>
-      <button className="theme-toggle" type="button" onClick={() => setDark(value => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} title="Toggle colour theme">{dark ? '☼' : '◐'}</button>
+      <button className="theme-toggle" type="button" onClick={onToggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} title="Toggle colour theme">{dark ? '☼' : '◐'}</button>
     </header>
     <main id="main" tabIndex={-1}>{children}</main>
     <footer className="site-footer"><a className="footer-mark" href="/" onClick={event => handleNavigation(event, '/')}>P.</a><span>MADE WHILE LEARNING · © {new Date().getFullYear()}</span><a href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer">GITHUB ↗</a></footer>
