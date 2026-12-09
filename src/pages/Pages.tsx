@@ -118,7 +118,7 @@ export function WritingPage() {
           <span className="writing-entry-number">{entry.number}</span>
           <span className="writing-entry-copy">
             <span className="writing-entry-topic">{entry.topic}</span>
-            <span className="writing-entry-title">{entry.title}</span>
+            <h2 className="writing-entry-title">{entry.title}</h2>
             <span className="writing-entry-summary">{entry.summary}</span>
           </span>
           <span className="writing-entry-meta"><span>09 DEC 2026</span><span>{entry.time}</span><span className="writing-entry-arrow" aria-hidden="true">↗</span></span>
