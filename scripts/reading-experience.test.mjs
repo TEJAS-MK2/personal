@@ -31,3 +31,24 @@ test('the reading progress indicator is fixed and does not add layout height', (
   assert.ok(rule.includes('height:3px'))
   assert.ok(css.includes('prefers-reduced-motion: reduce'))
 })
+
+
+test('mobile writing archive keeps metadata readable and rows easy to tap', () => {
+  const css = read('../src/mobbin-style.css')
+  const mobile = css.slice(css.lastIndexOf('@media(max-width:650px)'))
+  assert.match(mobile, /\.writing-entry-topic\{font-size:9px\}/)
+  assert.match(mobile, /\.writing-entry-summary\{font-size:12px;line-height:1\.8\}/)
+  assert.match(mobile, /\.writing-entry-meta\{[^}]*min-height:24px/)
+  assert.match(mobile, /\.writing-entry\{grid-template-columns:34px minmax\(0,1fr\)/)
+})
+
+test('mobile essays improve body and source readability without changing the white canvas', () => {
+  const css = read('../public/styles.css')
+  const mobile = css.slice(css.lastIndexOf('@media (max-width: 600px)'))
+  assert.match(mobile, /\.article-body\s*\{\s*font-size:\s*16px;\s*line-height:\s*1\.85;/)
+  assert.match(mobile, /\.source-note li\s*\{\s*font-size:\s*13px;/)
+  assert.match(mobile, /\.article-body \.research-date\s*\{\s*font-size:\s*12px;/)
+  assert.match(mobile, /min-height:\s*24px/)
+  assert.match(css, /--background:\s*#fff/)
+  assert.match(css, /color-scheme:\s*light/)
+})
