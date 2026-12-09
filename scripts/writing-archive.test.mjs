@@ -1,0 +1,41 @@
+import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
+import test from 'node:test'
+
+const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
+const pages = read('../src/pages/Pages.tsx')
+const archive = pages.slice(pages.indexOf('export function WritingPage()'), pages.indexOf('export function UsesPage()'))
+
+const essays = [
+  ['ai-before-2030', 'Will AI end the world before 2030?'],
+  ['thinking-for-ourselves', 'Are we still thinking for ourselves?'],
+  ['future-of-human-judgement', 'The future of intelligence is not a contest'],
+  ['understanding-technology', 'Understanding technology, not just using it'],
+  ['quiet-responsibility-of-software', 'The quiet responsibility of building software'],
+  ['internet-becoming-less-human', 'The Internet Is Becoming Less Human'],
+]
+
+test('writing archive lists all six published essays and links to their standalone pages', () => {
+  assert.ok(archive.includes('Ideas worth'))
+  assert.ok(archive.includes('Published essays'))
+  assert.ok(!archive.includes('AN ESSAY ON AI RISK, UNCERTAINTY AND THE NEXT FOUR YEARS'))
+  for (const [slug, title] of essays) {
+    assert.ok(archive.includes('/writing/' + slug + '.html'), 'Missing archive link: ' + slug)
+    assert.ok(archive.includes(title), 'Missing archive title: ' + title)
+  }
+})
+
+test('each published essay has a research trail, research date, and reading metadata', () => {
+  for (const [slug] of essays) {
+    const html = read('../public/writing/' + slug + '.html')
+    assert.ok(html.includes('<title>'), slug + ' needs a document title')
+    assert.ok(html.includes('class="article-meta"'), slug + ' needs reading metadata')
+    assert.ok(html.includes('Sources and further reading'), slug + ' needs a source section')
+    assert.ok(html.includes('class="research-date"'), slug + ' needs a research review date')
+    assert.ok(html.split('href="https://').length - 1 >= 2, slug + ' needs verifiable external references')
+    const footerStart = html.indexOf('<footer class="article-footer">')
+    const footerEnd = html.indexOf('</footer>', footerStart)
+    const footer = html.slice(footerStart, footerEnd)
+    assert.ok(footer.includes('href="/writing"'), slug + ' should link back to the writing archive')
+  }
+})
