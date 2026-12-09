@@ -129,3 +129,16 @@ test('mobile navigation uses an accessible hamburger dropdown and supports Escap
   assert.match(styles, /\.menu-toggle-lines/)
   assert.match(styles, /@media\(max-width:650px\)/)
 })
+
+
+test('homepage uses an editorial portrait composition and a readable numbered interest index', () => {
+  assert.match(pages, /className="interest-index"/)
+  assert.match(pages, /className="interest-entry"/)
+  assert.match(pages, /PERSONAL NOTEBOOK/)
+  assert.doesNotMatch(pages, /className="orbit orbit-one"/)
+  assert.doesNotMatch(pages, /className="visual-stamp"/)
+  assert.match(styles, /\.interest-entry/)
+  assert.match(styles, /\.hero-visual:before/)
+  assert.match(styles, /filter:none/)
+  assert.match(styles, /prefers-reduced-motion:reduce/)
+})

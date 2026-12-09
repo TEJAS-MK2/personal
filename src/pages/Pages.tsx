@@ -38,11 +38,9 @@ export function HomePage() {
         <div className="hero-foot"><span>LEARNING IN PUBLIC</span><span>BUILD / TEST / UNDERSTAND</span></div>
       </div>
       <div className="hero-visual">
-        <div className="visual-coordinate">PERSONAL NOTEBOOK&nbsp; / &nbsp;2026</div>
+        <p className="visual-coordinate">PERSONAL NOTEBOOK <span>/</span> 2026</p>
         <div className="portrait-frame"><img src="https://d2ol7oe51mr4n9.cloudfront.net/user_3JYUOupfnbfGuibIt7uE53FdEg8/3697d0d4-5f7e-482e-b45d-4126bb77bf9a.webp" alt="Portrait of Pijush Chakraborty" width="1096" height="1536" fetchPriority="high" decoding="async" /></div>
-        <div className="orbit orbit-one" /><div className="orbit orbit-two" />
-        <div className="visual-stamp"><span>P.</span><small>MAKE<br />THINGS<br />MAKE SENSE</small></div>
-        <p className="visual-caption">CURIOUS BY DEFAULT</p>
+        <p className="visual-caption"><span>01 / THE PERSON</span><span>CURIOUS BY DEFAULT</span></p>
       </div>
       <span className="hero-index">01 <i>—</i> 04</span>
     </section>
@@ -57,8 +55,8 @@ export function HomePage() {
 
     <section className="interest-section">
       <div className="section-top"><p className="eyebrow">SUBJECTS I KEEP EXPLORING <span>02</span></p><p className="section-aside">Different layers. One curiosity.</p></div>
-      <div className="interest-grid">{interests.map(item => <article className="interest-card" key={item.number}>
-        <span className="card-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div>
+      <div className="interest-index">{interests.map(item => <article className="interest-entry" key={item.number}>
+        <span className="entry-number">{item.number}</span><div><h3>{item.title}</h3><p>{item.copy}</p></div><span className="entry-mark" aria-hidden="true">↗</span>
       </article>)}</div>
       <a className="text-link" href="/experiments">A closer look at my interests <span>↗</span></a>
     </section>
