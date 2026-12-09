@@ -10,7 +10,7 @@ assert.ok(existsSync(fallbackPath), 'GitHub Pages needs a 404.html SPA fallback'
 assert.ok(existsSync(assetsPath), 'Vite must emit an assets directory')
 assert.ok(existsSync('dist/llms.txt'), 'The public site guide must be copied to production')
 assert.ok(existsSync('dist/profile.json'), 'The structured public profile must be copied to production')
-assert.ok(existsSync('dist/profile-photo.webp'), 'The sharper WebP portrait must be included in production')
+
 assert.ok(!existsSync('dist/projects'), 'No project catalogue may be generated')
 
 
@@ -52,6 +52,7 @@ for (const selector of ['site-header', 'hero-visual', 'interest-grid', 'now-sect
 }
 
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
+assert.ok(js.includes('https://d2ol7oe51mr4n9.cloudfront.net/user_3JYUOupfnbfGuibIt7uE53FdEg8/3697d0d4-5f7e-482e-b45d-4126bb77bf9a.webp'), 'The homepage must reference the newly uploaded original portrait')
 for (const phrase of ['Pijush', 'what’s', 'Web interfaces', 'Making interfaces feel considered', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), 'Missing site content: ' + phrase)
 }
@@ -67,4 +68,4 @@ assert.match(guide, /Public GitHub account/)
 assert.equal(profile.github_username, 'TEJAS-MK2')
 assert.equal(profile.privacy.private_activity_exposed, false)
 assert.equal(profile.privacy.interactive_agent, false)
-console.log('PIJUSH production smoke test passed: editorial visual system, route metadata, all routes, portrait integrity, portfolio content and privacy boundaries.')
+console.log('PIJUSH production smoke test passed: editorial visual system, route metadata, all routes, portrait integrity, portrait source, portfolio content and privacy boundaries.')
