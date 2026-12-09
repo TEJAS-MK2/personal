@@ -20,7 +20,7 @@ const assets = readdirSync(assetsPath)
 const cssAssets = assets.filter(name => name.endsWith('.css'))
 const jsAssets = assets.filter(name => name.endsWith('.js'))
 
-assert.match(html, /<title>Pijush Chakraborty — Student developer<\/title>/)
+assert.match(html, /<title>Pijush Chakraborty<\/title>/)
 assert.match(html, /Content-Security-Policy/)
 assert.match(html, /twitter:card/)
 assert.match(html, /theme-color.*#ffffff/)
