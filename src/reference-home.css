@@ -114,9 +114,6 @@ body{
   border-top:1px solid var(--reference-rule);
 }
 .reference-connect p{margin:0;font-size:13px;line-height:1.8}
-.reference-site-links{display:flex;flex-wrap:wrap;gap:7px 17px;margin-top:14px;font-size:11px;line-height:1.7}
-.reference-site-links a{color:var(--reference-muted);text-decoration-color:var(--reference-rule)}
-.reference-site-links a:hover{color:var(--reference-accent)}
 .reference-connect .reference-copyright{
   margin-top:13px;
   color:var(--reference-muted);
