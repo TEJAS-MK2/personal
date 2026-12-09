@@ -13,7 +13,7 @@ const navigation = [
 ]
 
 function readSavedTheme() {
-  try { return window.localStorage.getItem('pijush-theme') !== 'light' } catch { return true }
+  try { return window.localStorage.getItem('pijush-theme') === 'dark' } catch { return false }
 }
 
 export function SiteShell({ children, navigate, pathname = '/' }: { children: ReactNode; navigate: Navigate; pathname: string }) {
@@ -21,7 +21,7 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
   useEffect(() => {
     document.documentElement.dataset.theme = dark ? 'dark' : 'light'
     const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (themeColor) themeColor.content = dark ? '#101214' : '#f4f1e9'
+    if (themeColor) themeColor.content = dark ? '#101B2B' : '#F5F1E8'
     try { window.localStorage.setItem('pijush-theme', dark ? 'dark' : 'light') } catch { /* Session-only preference. */ }
   }, [dark])
 
