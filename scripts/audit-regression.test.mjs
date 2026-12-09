@@ -102,3 +102,16 @@ test('homepage uses the newly uploaded original portrait and permits only its ex
   assert.ok(!pages.includes('/profile-photo.avif'))
   assert.ok(read('../index.html').includes('https://d2ol7oe51mr4n9.cloudfront.net'))
 })
+
+
+test('site-wide editorial polish keeps page folios, removes misleading card affordances and exposes theme state', () => {
+  assert.match(pages, /className="page-folio"/)
+  assert.doesNotMatch(pages, /className="card-arrow"/)
+  assert.match(shell, /aria-pressed=\{dark\}/)
+  assert.match(styles, /--paper:#F4F0E7/)
+  assert.match(styles, /--accent:#315BD6/)
+  assert.match(styles, /\.page-intro/)
+  assert.match(styles, /\.portrait-frame img\{aspect-ratio:1096\/1536/)
+  assert.match(styles, /@media\(max-width:650px\)/)
+  assert.match(styles, /@media\(max-width:380px\)/)
+})
