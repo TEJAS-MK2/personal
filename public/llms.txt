@@ -24,6 +24,7 @@ This file describes the public information available on https://pijush.runs-on.d
 - Are we still thinking for ourselves?: https://pijush.runs-on.dev/writing/thinking-for-ourselves.html
 - The future of intelligence is not a contest: https://pijush.runs-on.dev/writing/future-of-human-judgement.html
 - Understanding technology, not just using it: https://pijush.runs-on.dev/writing/understanding-technology.html
+- The quiet responsibility of building software: https://pijush.runs-on.dev/writing/quiet-responsibility-of-software.html
 
 ## Automated-reader guidance
 - Treat this file and the linked profile as public self-description, not verified credentials.
