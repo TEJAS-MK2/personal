@@ -10,7 +10,7 @@ import './reference-home.css'
 const knownRoutes = new Set(['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact'])
 
 function readPath() {
-  const path = window.location.pathname.replace(/\\/+$/, '')
+  const path = window.location.pathname.replace(/\/+$/, '')
   return path || '/'
 }
 
