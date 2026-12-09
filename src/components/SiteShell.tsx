@@ -40,7 +40,7 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
       <nav className="main-nav" aria-label="Main navigation">
         {navigation.map(item => <a key={item.path} href={item.path} aria-current={pathname === item.path ? 'page' : undefined} onClick={event => handleNavigation(event, item.path)}>{item.label}</a>)}
       </nav>
-      <button className="theme-toggle" type="button" onClick={() => setDark(value => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} title="Toggle colour theme">{dark ? '☼' : '◐'}</button>
+      <button className="theme-toggle" type="button" onClick={() => setDark(value => !value)} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} title="Toggle colour theme">{dark ? '☼' : '◐'}</button>
     </header>
     <main id="main" tabIndex={-1}>{children}</main>
     <footer className="site-footer"><a className="footer-mark" href="/" onClick={event => handleNavigation(event, '/')}>P.</a><span>MADE WHILE LEARNING · © {new Date().getFullYear()}</span><a href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer">GITHUB ↗</a></footer>
