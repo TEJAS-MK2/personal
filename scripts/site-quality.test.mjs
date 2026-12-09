@@ -78,3 +78,50 @@ test('the writing archive uses semantic publication dates and the sitemap record
   assert.equal((sitemap.match(/<url>/g) || []).length, 13)
   assert.equal((sitemap.match(/<lastmod>2026-12-10<\/lastmod>/g) || []).length, 13)
 })
+
+
+function luminance(hex) {
+  const channels = hex.slice(1).match(/.{2}/g).map(value => parseInt(value, 16) / 255)
+  const linear = channels.map(value => value <= 0.04045 ? value / 12.92 : ((value + 0.055) / 1.055) ** 2.4)
+  return 0.2126 * linear[0] + 0.7152 * linear[1] + 0.0722 * linear[2]
+}
+
+function contrastAgainstWhite(hex) {
+  return 1.05 / (luminance(hex) + 0.05)
+}
+
+test('small muted and warm accent text colours meet WCAG AA contrast on white', () => {
+  const checks = [
+    ['../src/mobbin-style.css', ['--faint', '--coral']],
+    ['../src/reference-home.css', ['--reference-muted']],
+    ['../public/styles.css', ['--muted']],
+  ]
+  for (const [path, tokens] of checks) {
+    const css = read(path)
+    for (const token of tokens) {
+      const values = [...css.matchAll(new RegExp(token + ':\\s*(#[0-9a-fA-F]{6})', 'g'))].map(match => match[1])
+      assert.ok(values.length > 0, path + ' must define ' + token)
+      for (const value of values) {
+        assert.ok(contrastAgainstWhite(value) >= 4.5, path + ' ' + token + ' ' + value + ' must meet 4.5:1 contrast')
+      }
+    }
+  }
+})
+
+test('homepage portrait connection is warmed without changing the image or its priority', () => {
+  const html = read('../index.html')
+  const app = read('../src/pages/Pages.tsx')
+  assert.ok(html.includes('<link rel="preconnect" href="https://d2ol7oe51mr4n9.cloudfront.net" crossorigin />'))
+  assert.match(app, /fetchPriority="high" decoding="async"/)
+  assert.match(app, /width="1096" height="1536"/)
+})
+
+test('small-screen layouts retain a fluid container and visible keyboard focus', () => {
+  const css = read('../src/mobbin-style.css')
+  const home = read('../src/reference-home.css')
+  const articles = read('../public/styles.css')
+  assert.ok(css.includes(".site-frame{width:calc(100% - 34px)}"))
+  assert.ok(css.includes(":focus-visible{outline:2px solid var(--accent);"))
+  assert.ok(home.includes(".reference-home a:focus-visible"))
+  assert.ok(articles.includes("a:focus-visible"))
+})
