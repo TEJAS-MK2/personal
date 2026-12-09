@@ -53,7 +53,9 @@ for (const selector of ['reference-home', 'reference-index-grid', 'reference-now
 
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
 assert.ok(js.includes('Building tools for the web'), 'The homepage must match the PIJUSH reference headline')
-for (const phrase of ['Pijush', 'crafting useful software', 'Web applications', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'github.com/TEJAS-MK2']) {
+assert.ok(!js.includes('Web applications'), 'The removed Building section must not appear on the homepage')
+assert.ok(!js.includes('>Building</h2>'), 'The removed Building heading must not appear on the homepage')
+for (const phrase of ['Pijush', 'intersection of technology, design', 'technical craft', 'architectural, visual, and practical considerations', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), 'Missing site content: ' + phrase)
 }
 for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
