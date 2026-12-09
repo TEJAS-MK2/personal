@@ -5,10 +5,8 @@ import { readFileSync, existsSync } from 'node:fs'
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const app = read('../src/App.tsx')
 const shell = read('../src/components/SiteShell.tsx')
-const palette = read('../src/components/CommandPalette.tsx')
-const agent = read('../src/components/AgentMode.tsx')
 const pages = read('../src/pages/Pages.tsx')
-const styles = read('../src/reference-style.css') + read('../src/mobbin-style.css')
+const styles = read('../src/mobbin-style.css')
 const policies = read('../supabase/storage-policies.sql')
 const packageJson = JSON.parse(read('../package.json'))
 
@@ -34,22 +32,6 @@ test('homepage is a personal introduction and does not publish a project catalog
   assert.match(pages, /Developer tools/)
 })
 
-test('command palette includes all site routes and keyboard focus management', () => {
-  for (const route of ['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
-    assert.ok(palette.includes(`href: '${route}'`), `Command palette missing ${route}`)
-  }
-  assert.match(palette, /ArrowDown/)
-  assert.match(palette, /event\.key !== 'Tab'/)
-  assert.match(palette, /aria-modal="true"/)
-})
-
-test('Agent Mode is read-only, aborts stale requests and traps keyboard focus', () => {
-  assert.match(agent, /AbortController/)
-  assert.match(agent, /event\.key !== 'Tab'/)
-  assert.match(agent, /aria-modal="true"/)
-  assert.match(agent, /PUBLIC INFORMATION ONLY/)
-})
-
 test('legacy storage policies remain present and idempotent during frontend cleanup', () => {
   const names = [
     'VAULT users can read their own files',
@@ -68,10 +50,15 @@ test('portfolio dependencies do not include the unused Supabase client', () => {
   assert.equal(existsSync(new URL('../src/lib/supabase.ts', import.meta.url)), false)
 })
 
-test('site remains light-only and active navigation is exposed accessibly', () => {
+test('site remains light-only, contains no dormant theme controls and exposes active navigation accessibly', () => {
   assert.doesNotMatch(shell, /pijush-theme|theme-toggle|aria-pressed/)
   assert.doesNotMatch(app, /pijush-theme|data-theme/)
   assert.doesNotMatch(styles, /:root\[data-theme=['"]dark['"]\]/)
+  assert.doesNotMatch(styles, /theme-toggle|data-theme|color-scheme:\s*dark/)
+  assert.doesNotMatch(styles, /theme-toggle|data-theme|color-scheme:\s*dark/)
+  assert.equal(existsSync(new URL('../src/reference-style.css', import.meta.url)), false)
+  assert.equal(existsSync(new URL('../src/components/CommandPalette.tsx', import.meta.url)), false)
+  assert.equal(existsSync(new URL('../src/components/AgentMode.tsx', import.meta.url)), false)
   assert.match(shell, /aria-current/)
   assert.match(styles, /prefers-reduced-motion/)
 })
