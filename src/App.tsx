@@ -9,10 +9,6 @@ import './reference-home.css'
 
 const knownRoutes = new Set(['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact'])
 
-function readSavedTheme() {
-  try { return window.localStorage.getItem('pijush-theme') === 'dark' } catch { return false }
-}
-
 function readPath() {
   const path = window.location.pathname.replace(/\/+$/, '')
   return path || '/'
@@ -31,10 +27,10 @@ function pageMetadata(path: string) {
   return { ...(metadata[path] ?? { title: 'Page not found — Pijush Chakraborty', description: 'This page could not be found.' }), indexable: knownRoutes.has(path) }
 }
 
-function ReferenceHome({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: () => void }) {
+function ReferenceHome() {
   return <main className="reference-home">
     <header className="reference-introduction">
-      <div className="reference-name-row"><p className="reference-name">Pijush Chakraborty</p><button className="theme-toggle reference-theme-toggle" type="button" onClick={onToggleTheme} aria-label={dark ? 'Switch to light theme' : 'Switch to dark theme'} aria-pressed={dark} title="Toggle colour theme">{dark ? '☼' : '◐'}</button></div>
+      <p className="reference-name">Pijush Chakraborty</p>
       <h1>Building tools for the web<span>.</span></h1>
       <p className="reference-intro-copy">I’m a student developer interested in how technology becomes part of everyday life: the systems people depend on, the interfaces they make sense of, and the decisions that shape both. I like the work of taking an idea that is still indistinct and giving it a useful form. That means thinking about more than whether something runs. It means asking what problem it actually solves, what assumptions it makes, and whether its details make the experience clearer or more difficult.</p>
       <p className="reference-intro-copy">Most of my practical work is centred on the web, but the questions behind it are broader. I’m drawn to software architecture, interaction design, networks, and the small engineering choices that determine how a product behaves once it meets real people and imperfect conditions. I enjoy understanding how things fit together, tracing a problem beyond its visible symptoms, and improving an implementation without making it needlessly elaborate.</p>
@@ -64,17 +60,6 @@ function ReferenceHome({ dark, onToggleTheme }: { dark: boolean; onToggleTheme: 
 
 export default function App() {
   const [path, setPath] = useState(readPath)
-  const [dark, setDark] = useState(readSavedTheme)
-
-  useEffect(() => {
-    document.documentElement.dataset.theme = dark ? 'dark' : 'light'
-    const themeColor = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]')
-    if (themeColor) themeColor.content = dark ? '#101B2B' : '#ffffff'
-    try { window.localStorage.setItem('pijush-theme', dark ? 'dark' : 'light') } catch { /* Session-only preference. */ }
-  }, [dark])
-
-  const toggleTheme = () => setDark(value => !value)
-
   useEffect(() => {
     const onPopState = () => setPath(readPath())
     window.addEventListener('popstate', onPopState)
@@ -108,7 +93,7 @@ export default function App() {
   }
 
   const page = (() => {
-    if (path === '/') return <ReferenceHome dark={dark} onToggleTheme={toggleTheme} />
+    if (path === '/') return <ReferenceHome />
     if (path === '/about') return <AboutPage />
     if (path === '/experiments') return <ExperimentsPage />
     if (path === '/writing') return <WritingPage />
@@ -118,5 +103,5 @@ export default function App() {
     return <NotFoundPage />
   })()
 
-  return path === '/' ? page : <SiteShell navigate={navigate} pathname={path} dark={dark} onToggleTheme={toggleTheme}>{page}</SiteShell>
+  return path === '/' ? page : <SiteShell navigate={navigate} pathname={path}>{page}</SiteShell>
 }
