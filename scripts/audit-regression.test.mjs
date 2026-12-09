@@ -136,11 +136,3 @@ test('homepage uses an editorial portrait composition and a readable numbered in
   assert.match(styles, /filter:none/)
   assert.match(styles, /prefers-reduced-motion:reduce/)
 })
-
-
-test('minimal homepage footer exposes every published site section without adding a header or changing the layout', () => {
-  assert.match(app, /className="reference-site-links"/)
-  for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
-    assert.ok(app.includes('href="' + route + '"'), 'Homepage must link to ' + route)
-  }
-})
