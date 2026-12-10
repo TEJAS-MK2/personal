@@ -146,14 +146,18 @@ test('homepage uses an editorial portrait composition and a readable numbered in
 })
 
 
-test('the sixth essay is linked from the homepage and all six research-backed essays are discoverable', () => {
+test('all nine essays are linked from the homepage and discoverable to readers and crawlers', () => {
   const homepage = read('../src/App.tsx')
   const sitemap = read('../public/sitemap.xml')
   const guide = read('../public/llms.txt')
   assert.match(homepage, /The Internet Is Becoming Less Human/)
+  assert.match(homepage, /Accessibility Is Not a Finishing Touch/)
+  assert.match(homepage, /The Riemann Hypothesis, Prime Numbers, and the AI Proof Debate/)
   assert.match(sitemap, /writing\/internet-becoming-less-human\.html/)
   assert.match(guide, /The Internet Is Becoming Less Human/)
-  for (const slug of ['ai-before-2030', 'thinking-for-ourselves', 'future-of-human-judgement', 'understanding-technology', 'quiet-responsibility-of-software', 'internet-becoming-less-human']) {
+  assert.match(guide, /Accessibility Is Not a Finishing Touch/)
+  assert.match(guide, /The Riemann Hypothesis, Prime Numbers, and the AI Proof Debate/)
+  for (const slug of ['ai-before-2030', 'thinking-for-ourselves', 'future-of-human-judgement', 'understanding-technology', 'quiet-responsibility-of-software', 'internet-becoming-less-human', 'accessibility-is-not-a-finishing-touch', 'what-a-good-interface-leaves-out', 'riemann-hypothesis-ai-and-prime-numbers']) {
     assert.ok(sitemap.includes('/writing/' + slug + '.html'), 'Missing essay from sitemap: ' + slug)
     assert.ok(guide.includes('/writing/' + slug + '.html'), 'Missing essay from public guide: ' + slug)
   }
