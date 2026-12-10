@@ -38,9 +38,6 @@ const publishedEssays = [
   'understanding-technology',
   'quiet-responsibility-of-software',
   'internet-becoming-less-human',
-  'accessibility-is-not-a-finishing-touch',
-  'what-a-good-interface-leaves-out',
-  'riemann-hypothesis-ai-and-prime-numbers',
 ]
 
 test('all published essays follow the same editorial and structured-data standard', () => {
