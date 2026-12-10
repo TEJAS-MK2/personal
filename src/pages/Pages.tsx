@@ -105,11 +105,13 @@ const writingEntries = [
   { number: '04', title: 'Understanding technology, not just using it', href: '/writing/understanding-technology.html', topic: 'DIGITAL LITERACY', summary: 'A case for looking beneath familiar interfaces, understanding their assumptions, and making more informed choices.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ' },
   { number: '05', title: 'The quiet responsibility of building software', href: '/writing/quiet-responsibility-of-software.html', topic: 'SOFTWARE ENGINEERING', summary: 'Why security, reliability, privacy, and care belong in ordinary engineering decisions — not as an afterthought.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '6 MIN READ' },
   { number: '06', title: 'The Internet Is Becoming Less Human', href: '/writing/internet-becoming-less-human.html', topic: 'THE SOCIAL WEB', summary: 'How automation, synthetic media, and recommendation systems are changing what online activity means.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ' },
+  { number: '07', title: 'Accessibility Is Not a Finishing Touch', href: '/writing/accessibility-is-not-a-finishing-touch.html', topic: 'ACCESSIBLE DESIGN', summary: 'Why accessibility belongs in the foundations of every interface, not in a final round of polish.', date: '10 DEC 2026', dateTime: '2026-12-10', time: '6 MIN READ' },
+  { number: '08', title: 'The Things a Good Interface Doesn’t Ask You to Notice', href: '/writing/what-a-good-interface-leaves-out.html', topic: 'INTERFACE DESIGN', summary: 'How clarity, restraint, and predictability make software easier to use and easier to trust.', date: '10 DEC 2026', dateTime: '2026-12-10', time: '6 MIN READ' },
 ]
 
 export function WritingPage() {
   return <div className="inner-page writing-page">
-    <PageIntro number="03" label="FIELD NOTES / SIX ESSAYS" title={<>Ideas worth<br /><em>sitting with.</em></>}>
+    <PageIntro number="03" label="FIELD NOTES / EIGHT ESSAYS" title={<>Ideas worth<br /><em>sitting with.</em></>}>
       <p>Writing about the systems we build, the tools we rely on, and the human questions that technology keeps bringing back. Each essay includes its sources so the argument can be checked, challenged, and followed further.</p>
     </PageIntro>
     <ol className="writing-archive" aria-label="Published essays">
@@ -125,7 +127,7 @@ export function WritingPage() {
         </a>
       </li>)}
     </ol>
-    <p className="page-footnote">Six essays · Independently written · Research links included with each piece.</p>
+    <p className="page-footnote">Eight essays · Independently written · Research links included with each piece.</p>
   </div>
 }
 
