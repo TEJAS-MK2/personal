@@ -1,0 +1,66 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="color-scheme" content="light">
+  <meta name="author" content="Pijush Chakraborty">
+  <meta name="description" content="Accessibility is not a final layer of polish. It is part of whether a website works for the people who arrive to use it.">
+  <meta property="og:type" content="article">
+  <meta property="article:published_time" content="2026-12-10">
+  <meta property="article:author" content="Pijush Chakraborty">
+  <meta property="article:section" content="ACCESSIBLE DESIGN">
+  <meta property="og:title" content="Accessibility Is Not a Finishing Touch — Pijush Chakraborty">
+  <meta property="og:description" content="Accessibility is not a final layer of polish. It is part of whether a website works for the people who arrive to use it.">
+  <meta property="og:url" content="https://pijush.runs-on.dev/writing/accessibility-is-not-a-finishing-touch.html">
+  <meta name="twitter:card" content="summary">
+  <link rel="canonical" href="https://pijush.runs-on.dev/writing/accessibility-is-not-a-finishing-touch.html">
+  <link rel="stylesheet" href="../styles.css">
+  <title>Accessibility Is Not a Finishing Touch — Pijush Chakraborty</title>
+  <script defer src="../reading-progress.js"></script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BlogPosting","headline":"Accessibility Is Not a Finishing Touch","description":"Accessibility is not a final layer of polish. It is part of whether a website works for the people who arrive to use it.","author":{"@type":"Person","name":"Pijush Chakraborty","url":"https://pijush.runs-on.dev/"},"datePublished":"2026-12-10","mainEntityOfPage":{"@type":"WebPage","@id":"https://pijush.runs-on.dev/writing/accessibility-is-not-a-finishing-touch.html"},"url":"https://pijush.runs-on.dev/writing/accessibility-is-not-a-finishing-touch.html","articleSection":"ACCESSIBLE DESIGN","inLanguage":"en"}</script>
+</head>
+<body>
+  <progress class="reading-progress" max="100" value="0" aria-label="Article reading progress">0%</progress>
+  <main class="page essay">
+    <nav class="article-nav" aria-label="Breadcrumb"><a href="/">Pijush Chakraborty</a><span aria-hidden="true"> / </span><a href="/writing">Writing</a></nav>
+    <header class="article-header">
+      <p class="article-meta"><span class="article-topic">ACCESSIBLE DESIGN</span> <span aria-hidden="true">·</span> <time datetime="2026-12-10">10 December 2026</time> <span aria-hidden="true">·</span> 6 min read</p>
+      <h1>Accessibility Is Not a Finishing Touch</h1>
+      <p class="article-dek">Accessibility is not a final layer of polish. It is part of whether a website works for the people who arrive to use it.</p>
+      <p class="article-byline">By Pijush Chakraborty</p>
+    </header>
+    <article class="article-body">
+
+      <p>Accessibility is often discussed as if it were a stage of production: first the design, then the code, then a final pass to make the result accessible. That order tells us something about how the work is understood. It suggests that accessibility is an extra property a finished interface can acquire, rather than one of the conditions that make the interface usable in the first place.</p>
+      <p>I think that is the wrong way to approach it. A page is not successful simply because it looks polished on the screen in front of its creator. It also has to work for people who navigate differently, perceive information differently, use assistive technology, or are dealing with temporary constraints such as glare, noise, a broken mouse, or a small display.</p>
+      <h2>There is no single default user</h2>
+      <p>Designers and developers naturally test with the devices and habits they know best. It is easy to assume that everyone can distinguish a muted label, follow a pointer, hear a notification, or understand an icon without explanation. Those assumptions become invisible because they rarely interrupt the person making the product.</p>
+      <p>But the web is used by people with a wide range of visual, auditory, physical, speech, cognitive, and learning needs. The <a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">W3C Web Content Accessibility Guidelines (WCAG) 2.2</a> organise accessibility around four useful principles: content should be perceivable, operable, understandable, and robust. These are not decorative ideals. They describe practical conditions for interacting with a website.</p>
+      <h2>Small decisions become real barriers</h2>
+      <p>Consider a form that communicates an error only by turning a border red. Someone who cannot distinguish that colour may not know what happened. Add a clear text explanation and associate it with the field, and the problem becomes easier to understand for more people.</p>
+      <p>Or consider a menu that works only when a pointer hovers over it. It may feel effortless on a desktop, but it can become difficult or impossible to use with a keyboard or touch input. A visible focus state, logical tab order, and controls that behave consistently are not finishing touches. They are part of the interaction itself.</p>
+      <p>Even typography and content structure matter. A page with weak contrast, tiny text, vague link labels, or a wall of unbroken paragraphs asks more of its reader than necessary. Clear headings, readable spacing, meaningful labels, and useful alternative text make information easier to navigate. They also make the page better organised for everyone.</p>
+      <h2>Standards help, but they do not replace attention</h2>
+      <p>WCAG gives teams a shared language and testable success criteria. Its four principles help turn a broad intention into questions that can be checked: can the information be perceived? Can every control be operated? Is the behaviour understandable? Will the content work with different browsers and assistive technologies?</p>
+      <p>A checklist is useful, but it cannot anticipate every person or every situation. Automated tools can catch certain issues, such as missing labels or some contrast failures, but they cannot decide whether an instruction is genuinely clear or whether a flow makes sense to someone unfamiliar with the product. Human evaluation still matters.</p>
+      <p>That means testing with a keyboard, checking zoom and text resizing, listening to pages with a screen reader, and asking people with different access needs to use the product where possible. It also means treating feedback as evidence, not as an inconvenience to be explained away.</p>
+      <h2>Build the habit early</h2>
+      <p>For someone learning to build software, accessibility can feel like another large subject to master. It becomes more manageable when it is included in ordinary decisions. Use semantic HTML before reaching for custom controls. Label inputs. Make focus visible. Write link text that makes sense out of context. Do not rely on colour alone. Check the page at a narrow viewport and with a keyboard.</p>
+      <p>These habits are usually cheaper to adopt while a feature is being designed than after an inaccessible pattern has spread through an application. More importantly, they change the questions a developer asks. Instead of asking only whether a component works, we begin asking who can use it, under what conditions, and what happens when the expected interaction is unavailable.</p>
+      <p>Accessibility is not a separate layer of polish placed on top of good software. It is one of the ways we find out whether the software is good at all. A thoughtful interface does not assume that every person arrives with the same abilities, equipment, or circumstances. It makes room for difference from the beginning.</p>
+      <section class="source-note" aria-labelledby="sources-title"><h2 id="sources-title">Sources and further reading</h2><ul>
+        <li><a href="https://www.w3.org/TR/WCAG22/" target="_blank" rel="noopener noreferrer">W3C: Web Content Accessibility Guidelines (WCAG) 2.2</a> — the technical standard and its four organising principles.</li>
+        <li><a href="https://www.w3.org/WAI/standards-guidelines/wcag/" target="_blank" rel="noopener noreferrer">W3C Web Accessibility Initiative: WCAG overview</a> — scope, intended audiences, and supporting guidance.</li>
+        <li><a href="https://www.w3.org/WAI/WCAG22/Understanding/intro" target="_blank" rel="noopener noreferrer">W3C: Understanding WCAG 2.2</a> — explanations of the principles and success criteria.</li>
+      </ul><p class="research-date">Sources checked 10 December 2026. WCAG provides testable guidance, but conformance alone does not guarantee that every person's needs are met.</p></section>
+    </article>
+    <section class="related-reading" aria-labelledby="related-reading-title">
+      <p class="related-reading-label">CONTINUE READING</p><h2 class="related-reading-heading" id="related-reading-title">A related note</h2>
+      <a class="related-reading-link" href="/writing/quiet-responsibility-of-software.html"><span class="related-reading-topic">FIELD NOTES</span><strong>The quiet responsibility of building software</strong><span class="related-reading-summary">Why security, reliability, privacy, and care belong in ordinary engineering decisions.</span><span class="related-reading-arrow" aria-hidden="true">↗</span></a>
+    </section>
+    <footer class="article-footer"><a href="/writing">← All writing</a><p class="copyright">© 2026 Pijush Chakraborty</p></footer>
+  </main>
+</body>
+</html>
