@@ -10,7 +10,7 @@ test('every essay exposes an accessible reading progress indicator and loads it 
     const html = read('../public/writing/' + article)
     assert.ok(html.includes('<progress class="reading-progress" max="100" value="0" aria-label="Article reading progress">'), article + ' needs accessible reading progress')
     assert.ok(html.includes('<script defer src="../reading-progress.js"></script>'), article + ' needs the external progress script')
-    assert.match(html, /<time datetime="2026-12-(09|10)">(9|10) December 2026<\\/time>/, article + ' needs a semantic publication date')
+    assert.ok(html.includes('<time datetime="2026-12-09">9 December 2026</time>') || html.includes('<time datetime="2026-12-10">10 December 2026</time>'), article + ' needs a semantic publication date')
     assert.ok(html.includes('<a href="/writing">Writing</a>'), article + ' needs a linked writing breadcrumb')
     assert.ok(html.includes('Research checked 10 December 2026'), article + ' needs its research review date')
   }
