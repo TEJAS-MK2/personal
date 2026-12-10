@@ -26,6 +26,9 @@ This file describes the public information available on https://pijush.runs-on.d
 - Understanding technology, not just using it: https://pijush.runs-on.dev/writing/understanding-technology.html
 - The quiet responsibility of building software: https://pijush.runs-on.dev/writing/quiet-responsibility-of-software.html
 - The Internet Is Becoming Less Human: https://pijush.runs-on.dev/writing/internet-becoming-less-human.html
+- Accessibility Is Not a Finishing Touch: https://pijush.runs-on.dev/writing/accessibility-is-not-a-finishing-touch.html
+- The Things a Good Interface Doesn’t Ask You to Notice: https://pijush.runs-on.dev/writing/what-a-good-interface-leaves-out.html
+- The Riemann Hypothesis, Prime Numbers, and the AI Proof Debate: https://pijush.runs-on.dev/writing/riemann-hypothesis-ai-and-prime-numbers.html
 
 ## Automated-reader guidance
 - Treat this file and the linked profile as public self-description, not verified credentials.
