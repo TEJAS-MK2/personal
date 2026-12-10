@@ -148,3 +148,40 @@ body{
 }
 html,body{background:#fff}
 body:before{display:none}
+
+/* Secret playground — deliberately uses the site's existing white editorial palette. */
+.reference-name[role="button"]{cursor:pointer}
+.reference-name[role="button"]:focus-visible{outline:2px solid var(--reference-accent);outline-offset:4px}
+.secret-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(25,34,47,.34);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
+.secret-window{width:min(100%,560px);max-height:min(82vh,680px);overflow:auto;background:#fff;border:1px solid #e4e6e9;box-shadow:0 24px 80px rgba(20,30,45,.18);color:#283445;font-family:var(--reference-sans,Inter,Arial,sans-serif)}
+.secret-window-head{display:flex;justify-content:space-between;align-items:flex-start;padding:25px 27px 18px;border-bottom:1px solid #e8e8e8}
+.secret-kicker{font-size:10px;letter-spacing:.14em;color:#748092;font-weight:600}
+.secret-window-head h2{margin:7px 0 0;font-family:var(--reference-serif,Georgia,serif);font-size:27px;line-height:1.2;font-weight:400;letter-spacing:-.035em}
+.secret-close{border:0;background:transparent;color:#647084;font-size:27px;line-height:1;cursor:pointer;padding:0 2px}
+.secret-tabs{display:flex;gap:23px;padding:0 27px;border-bottom:1px solid #e8e8e8}
+.secret-tabs button{padding:14px 0 12px;border:0;border-bottom:2px solid transparent;background:none;color:#7a8492;font-size:10px;letter-spacing:.12em;font-weight:600;cursor:pointer}
+.secret-tabs button.is-active{color:#283445;border-bottom-color:#4263a8}
+.secret-terminal{padding:22px 27px 25px}
+.secret-output{min-height:160px;max-height:260px;overflow:auto;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px;line-height:1.8;color:#526174}
+.secret-output p{margin:0 0 5px;white-space:pre-wrap;overflow-wrap:anywhere}
+.secret-output p:first-child{color:#283445;font-weight:700;letter-spacing:.05em}
+.secret-command{display:flex;align-items:center;gap:9px;padding-top:15px;border-top:1px solid #ececec;font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:12px}
+.secret-command label{white-space:nowrap;color:#4263a8}
+.secret-command label span{color:#d8a18a}
+.secret-command input{flex:1;min-width:0;border:0;outline:0;background:transparent;color:#283445;font:inherit}
+.secret-command button,.secret-hint button{border:0;background:none;color:#4263a8;font:inherit;cursor:pointer}
+.secret-command button{font-size:10px;letter-spacing:.08em}
+.secret-hint{margin:15px 0 0;color:#8a929e;font-size:11px}
+.secret-hint button{padding:0;text-decoration:underline;text-underline-offset:3px}
+.secret-game{padding:24px 27px 29px}
+.secret-game-meta{display:flex;justify-content:space-between;color:#7a8492;font-size:10px;letter-spacing:.12em;font-weight:600}
+.secret-game-prompt{margin:24px 0 16px;color:#526174;font-size:13px}
+.secret-game-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.secret-game-tile{aspect-ratio:1;border:1px solid #e5e8ed;background:#fff;color:#4263a8;font-size:clamp(25px,7vw,38px);cursor:pointer;transition:background .15s ease,border-color .15s ease,transform .15s ease}
+.secret-game-tile:hover{background:#f7f9fc;border-color:#aebbd0;transform:translateY(-2px)}
+.secret-game-feedback{min-height:24px;margin:17px 0 8px;color:#526174;font-size:12px}
+.secret-game-reset{padding:0;border:0;background:none;color:#4263a8;font-size:10px;letter-spacing:.1em;font-weight:600;cursor:pointer}
+.secret-window-foot{display:flex;justify-content:space-between;padding:12px 27px;border-top:1px solid #e8e8e8;color:#929aa5;font-size:9px;letter-spacing:.1em}
+.secret-game-tile:focus-visible,.secret-close:focus-visible,.secret-tabs button:focus-visible,.secret-command button:focus-visible,.secret-game-reset:focus-visible{outline:2px solid #4263a8;outline-offset:3px}
+@media(max-width:520px){.secret-backdrop{padding:12px}.secret-window-head{padding:21px 19px 16px}.secret-tabs{padding:0 19px}.secret-terminal,.secret-game{padding:20px 19px 23px}.secret-window-foot{padding:11px 19px;font-size:8px}.secret-output{min-height:145px}}
+@media(prefers-reduced-motion:reduce){.secret-game-tile{transition:none}}
