@@ -12,7 +12,7 @@ test('every essay exposes an accessible reading progress indicator and loads it 
     assert.ok(html.includes('<script defer src="../reading-progress.js"></script>'), article + ' needs the external progress script')
     assert.ok(html.includes('<time datetime="2026-12-09">9 December 2026</time>') || html.includes('<time datetime="2026-12-10">10 December 2026</time>'), article + ' needs a semantic publication date')
     assert.ok(html.includes('<a href="/writing">Writing</a>'), article + ' needs a linked writing breadcrumb')
-    assert.ok(html.includes('Research checked 10 December 2026'), article + ' needs its research review date')
+    assert.ok(html.includes('Research checked 10 December 2026') || html.includes('Sources checked 10 December 2026'), article + ' needs its research review date')
   }
 })
 
