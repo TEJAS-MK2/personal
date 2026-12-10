@@ -38,6 +38,9 @@ const publishedEssays = [
   'understanding-technology',
   'quiet-responsibility-of-software',
   'internet-becoming-less-human',
+  'accessibility-is-not-a-finishing-touch',
+  'what-a-good-interface-leaves-out',
+  'riemann-hypothesis-ai-and-prime-numbers',
 ]
 
 test('all published essays follow the same editorial and structured-data standard', () => {
@@ -74,10 +77,11 @@ test('all published essays follow the same editorial and structured-data standar
 test('the writing archive uses semantic publication dates and the sitemap records freshness', () => {
   const pages = read('../src/pages/Pages.tsx')
   assert.equal((pages.match(/dateTime: '2026-12-09'/g) || []).length, 6)
+  assert.equal((pages.match(/dateTime: '2026-12-10'/g) || []).length, 3)
   assert.match(pages, /<time dateTime=\{entry\.dateTime\}>\{entry\.date\}<\/time>/)
 
   const sitemap = read('../public/sitemap.xml')
-  assert.equal((sitemap.match(/<url>/g) || []).length, 13)
+  assert.equal((sitemap.match(/<url>/g) || []).length, 16)
   assert.equal((sitemap.match(/<lastmod>2026-12-10<\/lastmod>/g) || []).length, 13)
 })
 
