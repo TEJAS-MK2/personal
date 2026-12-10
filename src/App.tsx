@@ -171,7 +171,7 @@ export default function App() {
   })()
 
   useEffect(() => {
-    const onShortcut = (event: globalThis.KeyboardEvent) => {
+    const onShortcut = (event: WindowEventMap['keydown']) => {
       if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setSecretOpen(true) }
       if (event.key === 'Escape') setSecretOpen(false)
     }
