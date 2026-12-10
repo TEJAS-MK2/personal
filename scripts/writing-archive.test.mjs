@@ -13,9 +13,12 @@ const essays = [
   ['understanding-technology', 'Understanding technology, not just using it'],
   ['quiet-responsibility-of-software', 'The quiet responsibility of building software'],
   ['internet-becoming-less-human', 'The Internet Is Becoming Less Human'],
+  ['accessibility-is-not-a-finishing-touch', 'Accessibility Is Not a Finishing Touch'],
+  ['what-a-good-interface-leaves-out', 'The Things a Good Interface Doesn’t Ask You to Notice'],
+  ['riemann-hypothesis-ai-and-prime-numbers', 'The Riemann Hypothesis, Prime Numbers, and the AI Proof Debate'],
 ]
 
-test('writing archive lists all six published essays and links to their standalone pages', () => {
+test('writing archive lists all nine published essays and links to their standalone pages', () => {
   assert.ok(archive.includes('Ideas worth'))
   assert.ok(archive.includes('Published essays'))
   assert.ok(!archive.includes('AN ESSAY ON AI RISK, UNCERTAINTY AND THE NEXT FOUR YEARS'))

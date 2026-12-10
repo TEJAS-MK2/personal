@@ -45,6 +45,9 @@ function ReferenceHome({ onSecretTap }: { onSecretTap: () => void }) {
         <p><a href="/writing/understanding-technology.html">Understanding technology, not just using it</a><span className="reference-description">A case for looking beneath the interfaces we rely on every day.</span></p>
         <p><a href="/writing/quiet-responsibility-of-software.html">The quiet responsibility of building software</a><span className="reference-description">Why security, reliability, and care belong in everyday engineering decisions.</span></p>
         <p><a href="/writing/internet-becoming-less-human.html">The Internet Is Becoming Less Human</a><span className="reference-description">How automation and synthetic content are changing online conversation.</span></p>
+        <p><a href="/writing/accessibility-is-not-a-finishing-touch.html">Accessibility Is Not a Finishing Touch</a><span className="reference-description">Why accessibility belongs in the foundations of every interface.</span></p>
+        <p><a href="/writing/what-a-good-interface-leaves-out.html">The Things a Good Interface Doesn’t Ask You to Notice</a><span className="reference-description">How clarity, restraint, and predictability make software easier to use.</span></p>
+        <p><a href="/writing/riemann-hypothesis-ai-and-prime-numbers.html">The Riemann Hypothesis, Prime Numbers, and the AI Proof Debate</a><span className="reference-description">A guide to prime numbers and the remarkable mathematical news of 2026.</span></p>
       </div>
     </section>
     <section className="reference-now" aria-labelledby="reference-now-title">
