@@ -368,3 +368,30 @@ a:focus-visible {
   .related-reading-topic { font-size: 10px; }
   .related-reading-summary { font-size: 13px; }
 }
+
+
+/* Editorial illustrations inside long-form writing. */
+.article-body .essay-figure {
+  margin: 31px 0 34px;
+  padding: 20px 0 15px;
+  border-top: 1px solid var(--rule);
+  border-bottom: 1px solid var(--rule);
+}
+.essay-figure img {
+  display: block;
+  width: 100%;
+  height: auto;
+  max-height: 360px;
+  object-fit: contain;
+}
+.essay-figure figcaption {
+  margin-top: 9px;
+  color: var(--muted);
+  font-family: var(--serif);
+  font-size: 13px;
+  line-height: 1.55;
+}
+@media (max-width: 600px) {
+  .article-body .essay-figure { margin: 26px 0 29px; padding: 15px 0 12px; }
+  .essay-figure figcaption { font-size: 12px; }
+}
