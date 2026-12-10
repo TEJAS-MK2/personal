@@ -1,4 +1,4 @@
-import { useEffect, useState } from 'react'
+import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { SiteShell } from './components/SiteShell'
 import {
   AboutPage, ContactPage, ExperimentsPage, NotFoundPage,
@@ -27,10 +27,10 @@ function pageMetadata(path: string) {
   return { ...(metadata[path] ?? { title: 'Page not found — Pijush Chakraborty', description: 'This page could not be found.' }), indexable: knownRoutes.has(path) }
 }
 
-function ReferenceHome() {
+function ReferenceHome({ onSecretTap }: { onSecretTap: () => void }) {
   return <main className="reference-home">
     <header className="reference-introduction">
-      <p className="reference-name">Pijush Chakraborty</p>
+      <p className="reference-name" onClick={onSecretTap} title="A small secret" role="button" tabIndex={0} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSecretTap() } }}>Pijush Chakraborty</p>
       <h1>Building tools for the web<span>.</span></h1>
       <p className="reference-intro-copy">I’m a student developer interested in how technology becomes part of everyday life: the systems people depend on, the interfaces they make sense of, and the decisions that shape both. I like the work of taking an idea that is still indistinct and giving it a useful form. That means thinking about more than whether something runs. It means asking what problem it actually solves, what assumptions it makes, and whether its details make the experience clearer or more difficult.</p>
       <p className="reference-intro-copy">Most of my practical work is centred on the web, but the questions behind it are broader. I’m drawn to software architecture, interaction design, networks, and the small engineering choices that determine how a product behaves once it meets real people and imperfect conditions. I enjoy understanding how things fit together, tracing a problem beyond its visible symptoms, and improving an implementation without making it needlessly elaborate.</p>
@@ -60,8 +60,73 @@ function ReferenceHome() {
   </main>
 }
 
+
+const gameSymbols = ['◆', '●', '▲', '■']
+const oddSymbols = ['✳', '✦', '◇', '⬟']
+function SecretPlayground({ onClose }: { onClose: () => void }) {
+  const [mode, setMode] = useState<'terminal' | 'game'>('terminal')
+  const [command, setCommand] = useState('')
+  const [lines, setLines] = useState<string[]>(['PIJUSH / PRIVATE CONSOLE', 'A small corner of the internet. Type help to see what is here.'])
+  const [round, setRound] = useState(0)
+  const [score, setScore] = useState(0)
+  const [oddIndex, setOddIndex] = useState(() => Math.floor(Math.random() * 4))
+  const [oddSymbol, setOddSymbol] = useState(() => oddSymbols[Math.floor(Math.random() * oddSymbols.length)])
+  const [feedback, setFeedback] = useState('Find the symbol that does not belong.')
+  const inputRef = useRef<HTMLInputElement>(null)
+  useEffect(() => { if (mode === 'terminal') inputRef.current?.focus() }, [mode])
+  const startGame = () => { setMode('game'); setFeedback('Find the symbol that does not belong.') }
+  const runCommand = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    const value = command.trim().toLowerCase()
+    if (!value) return
+    setLines(current => [...current, '> ' + value])
+    setCommand('')
+    if (value === 'help') setLines(current => [...current, 'help       show commands', 'about      what this is', 'whoami     identify the visitor', 'date       show local time', 'ls         list this little place', 'play       open the odd-one-out game', 'clear      clear the terminal', 'exit       close the console'])
+    else if (value === 'about') setLines(current => [...current, 'An intentionally small playground built into Pijush’s personal site.', 'No tracking. No accounts. Just a few lines of code and a tiny game.'])
+    else if (value === 'whoami') setLines(current => [...current, 'A curious visitor. That is quite enough.'])
+    else if (value === 'date') setLines(current => [...current, new Date().toLocaleString()])
+    else if (value === 'ls') setLines(current => [...current, 'about.txt   notes/   tiny-game/   good-questions.txt'])
+    else if (value === 'play') startGame()
+    else if (value === 'clear') setLines([])
+    else if (value === 'exit') onClose()
+    else setLines(current => [...current, 'Command not found: ' + value + '. Try help.'])
+  }
+  const chooseSymbol = (index: number) => {
+    if (index === oddIndex) { setScore(value => value + 1); setFeedback('Exactly. Your pattern radar is working.') }
+    else setFeedback('Not that one. Look for the odd shape.')
+    setRound(value => value + 1)
+    setOddIndex(Math.floor(Math.random() * 4))
+    setOddSymbol(oddSymbols[Math.floor(Math.random() * oddSymbols.length)])
+  }
+  const onDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => { if (event.key === 'Escape') onClose() }
+  return <div className="secret-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
+    <section className="secret-window" role="dialog" aria-modal="true" aria-labelledby="secret-title" onKeyDown={onDialogKeyDown}>
+      <header className="secret-window-head"><div><span className="secret-kicker">PIJUSH / AFTER HOURS</span><h2 id="secret-title">{mode === 'terminal' ? 'A little terminal.' : 'Odd one out.'}</h2></div><button className="secret-close" type="button" onClick={onClose} aria-label="Close secret playground">×</button></header>
+      <div className="secret-tabs" role="tablist" aria-label="Playground modes">
+        <button type="button" role="tab" aria-selected={mode === 'terminal'} className={mode === 'terminal' ? 'is-active' : ''} onClick={() => setMode('terminal')}>TERMINAL</button>
+        <button type="button" role="tab" aria-selected={mode === 'game'} className={mode === 'game' ? 'is-active' : ''} onClick={startGame}>TINY GAME</button>
+      </div>
+      {mode === 'terminal' ? <div className="secret-terminal">
+        <div className="secret-output" aria-live="polite">{lines.map((line, index) => <p key={index + '-' + line}>{line}</p>)}</div>
+        <form className="secret-command" onSubmit={runCommand}><label htmlFor="secret-command-input">visitor<span>:</span>~$</label><input ref={inputRef} id="secret-command-input" value={command} onChange={event => setCommand(event.target.value)} autoComplete="off" spellCheck={false} aria-label="Terminal command" /><button type="submit">RUN ↵</button></form>
+        <p className="secret-hint">Try <button type="button" onClick={() => { setCommand('help'); inputRef.current?.focus() }}>help</button> or <button type="button" onClick={startGame}>play</button>.</p>
+      </div> : <div className="secret-game">
+        <div className="secret-game-meta"><span>ROUND {String(round + 1).padStart(2, '0')}</span><span>SCORE {String(score).padStart(2, '0')}</span></div>
+        <p className="secret-game-prompt">One of these shapes is different. Find it.</p>
+        <div className="secret-game-grid">{gameSymbols.map((symbol, index) => <button type="button" key={round + '-' + index} onClick={() => chooseSymbol(index)} aria-label={'Choose shape ' + (index + 1)} className="secret-game-tile">{index === oddIndex ? oddSymbol : symbol}</button>)}</div>
+        <p className="secret-game-feedback" aria-live="polite">{feedback}</p>
+        <button className="secret-game-reset" type="button" onClick={() => { setScore(0); setRound(0); setFeedback('Score reset. Find the odd symbol.'); setOddIndex(Math.floor(Math.random() * 4)); setOddSymbol(oddSymbols[Math.floor(Math.random() * oddSymbols.length)]) }}>RESET SCORE ↺</button>
+      </div>}
+      <footer className="secret-window-foot"><span>NO TRACKING · JUST FOR FUN</span><span>ESC TO CLOSE</span></footer>
+    </section>
+  </div>
+}
+
 export default function App() {
   const [path, setPath] = useState(readPath)
+  const [secretOpen, setSecretOpen] = useState(false)
+  const nameTapCount = useRef(0)
+  const handleSecretTap = () => { nameTapCount.current += 1; if (nameTapCount.current >= 5) { setSecretOpen(true); nameTapCount.current = 0 } }
   useEffect(() => {
     const onPopState = () => setPath(readPath())
     window.addEventListener('popstate', onPopState)
@@ -95,7 +160,7 @@ export default function App() {
   }
 
   const page = (() => {
-    if (path === '/') return <ReferenceHome />
+    if (path === '/') return <ReferenceHome onSecretTap={handleSecretTap} />
     if (path === '/about') return <AboutPage />
     if (path === '/experiments') return <ExperimentsPage />
     if (path === '/writing') return <WritingPage />
@@ -105,5 +170,13 @@ export default function App() {
     return <NotFoundPage />
   })()
 
-  return path === '/' ? page : <SiteShell navigate={navigate} pathname={path}>{page}</SiteShell>
+  useEffect(() => {
+    const onShortcut = (event: WindowEventMap['keydown']) => {
+      if ((event.ctrlKey || event.metaKey) && event.key.toLowerCase() === 'k') { event.preventDefault(); setSecretOpen(true) }
+      if (event.key === 'Escape') setSecretOpen(false)
+    }
+    window.addEventListener('keydown', onShortcut)
+    return () => window.removeEventListener('keydown', onShortcut)
+  }, [])
+  return <>{path === '/' ? page : <SiteShell navigate={navigate} pathname={path}>{page}</SiteShell>}{secretOpen && <SecretPlayground onClose={() => setSecretOpen(false)} />}</>
 }
