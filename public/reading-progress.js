@@ -7,7 +7,7 @@
   let articleId = ''
   try {
     const canonicalUrl = new URL(canonicalLink?.href || window.location.href)
-    articleId = canonicalUrl.pathname.split('/').pop()?.replace(/\\.html$/, '') || ''
+    articleId = canonicalUrl.pathname.split('/').pop()?.replace(/\.html$/, '') || ''
   } catch {
     articleId = ''
   }
