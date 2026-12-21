@@ -400,3 +400,24 @@ a:focus-visible {
   .source-note li { font-size: 13px; line-height: 1.75; }
   .article-body .research-date { font-size: 12px; }
 }
+
+
+/* Individual essays use the same white, blue-link palette as the homepage. */
+:root{
+  --background:#fff;
+  --text:#283445;
+  --muted:#667383;
+  --rule:#e5e1d9;
+}
+html,body{background:#fff;color:#283445}
+a{color:#4263a8;text-decoration-color:#b7c2d5}
+a:hover{color:#263f72;text-decoration-color:#4263a8}
+.article-nav a{color:#667383}
+.article-nav a:hover{color:#4263a8}
+.article-dek{color:#465365}
+.article-body{color:#465365}
+.article-body h2{color:#283445}
+.article-body a{color:#4263a8;text-decoration-color:#b7c2d5}
+.article-body a:hover{color:#263f72;text-decoration-color:#4263a8}
+.article-footer .copyright{color:#667383}
+.source-note{border-color:#e5e1d9}
