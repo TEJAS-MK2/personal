@@ -61,3 +61,34 @@ test('writing archive search styling remains responsive and keyboard visible', (
   assert.match(styles, /:focus-visible/)
   assert.match(styles, /prefers-reduced-motion:reduce/)
 })
+
+
+test('the archive supports saved-only filtering and persistent bookmarks', () => {
+  assert.ok(archive.includes("pijush:reading-bookmarks:v1"))
+  assert.ok(archive.includes('localStorage.setItem(BOOKMARKS_KEY'))
+  assert.ok(archive.includes('aria-pressed={savedOnly}'))
+  assert.ok(archive.includes('aria-pressed={saved}'))
+  assert.ok(archive.includes('savedOnly'))
+  assert.ok(archive.includes('Nothing saved yet.'))
+  assert.ok(archive.includes('Bookmarks and reading progress stay in this browser.'))
+})
+
+test('the archive offers a resume card, per-essay progress, and remaining-time estimates', () => {
+  assert.ok(archive.includes("pijush:reading-progress:v1"))
+  assert.ok(archive.includes("entry.minutes * (100 - continueEntry.progress.percent) / 100"))
+  assert.ok(archive.includes("entry.href + '#continue-reading'"))
+  assert.ok(archive.includes('role="progressbar"'))
+  assert.ok(archive.includes('ABOUT ${remaining} MIN LEFT'))
+  assert.ok(archive.includes("minutes: 8"), 'Every article needs a numeric reading-time estimate')
+})
+
+test('every essay links to a real related reading destination', () => {
+  for (const [slug] of essays) {
+    const html = read('../public/writing/' + slug + '.html')
+    assert.ok(html.includes('class="related-reading-link"'), slug + ' needs a related essay recommendation')
+    const match = html.match(/class="related-reading-link" href="([^"]+)"/)
+    assert.ok(match, slug + ' needs a related reading URL')
+    assert.ok(match[1].startsWith('/writing/'), slug + ' should link within the writing library')
+    assert.ok(read('../public' + match[1]), slug + ' related essay target must exist')
+  }
+})
