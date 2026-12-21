@@ -99,7 +99,6 @@ assert.equal((sitemap.match(/<url>/g) || []).length, 16, 'Sitemap must contain s
 assert.match(sitemap, /<loc>https:\/\/pijush\.runs-on\.dev\/writing<\/loc><lastmod>2026-12-21<\/lastmod>/)
 for (const article of expectedEssays) {
   assert.ok(sitemap.includes('https://pijush.runs-on.dev/writing/' + article), 'Sitemap must include ' + article)
-}
   const articlePath = 'dist/writing/' + article
   assert.ok(existsSync(articlePath), 'The reference writing page must be served directly: ' + article)
   const articleHtml = readFileSync(articlePath, 'utf8')
