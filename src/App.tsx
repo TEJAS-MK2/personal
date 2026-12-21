@@ -2,12 +2,13 @@ import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 
 import { SiteShell } from './components/SiteShell'
 import {
   AboutPage, ContactPage, ExperimentsPage, NotFoundPage,
-  WritingPage, UsesPage, NowPage,
+  WritingPage, UsesPage, NowPage, TermsPage, PrivacyPage,
 } from './pages/Pages'
 import './mobbin-style.css'
 import './reference-home.css'
+import './pages/editorial-pages.css'
 
-const knownRoutes = new Set(['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact'])
+const knownRoutes = new Set(['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact', '/terms', '/privacy'])
 
 function readPath() {
   const path = window.location.pathname.replace(/\/+$/, '')
@@ -23,6 +24,8 @@ function pageMetadata(path: string) {
     '/uses': { title: 'Uses — Pijush Chakraborty', description: 'The tools and environments in Pijush’s current toolkit.' },
     '/now': { title: 'Now — Pijush Chakraborty', description: 'A snapshot of what Pijush is currently learning and exploring.' },
     '/contact': { title: 'Contact — Pijush Chakraborty', description: 'Get in touch through Pijush’s public profiles.' },
+    '/terms': { title: 'Terms & Conditions — Pijush Chakraborty', description: 'Terms for using Pijush Chakraborty’s personal website and published writing.' },
+    '/privacy': { title: 'Privacy Policy — Pijush Chakraborty', description: 'How this personal website handles browser-stored reading preferences, technical requests, and external links.' },
   }
   return { ...(metadata[path] ?? { title: 'Page not found — Pijush Chakraborty', description: 'This page could not be found.' }), indexable: knownRoutes.has(path) }
 }
@@ -59,6 +62,7 @@ function ReferenceHome({ onSecretTap }: { onSecretTap: () => void }) {
     <footer className="reference-connect">
       <p>Elsewhere, you can find me on <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://www.instagram.com/koi.nam.nai.mila" target="_blank" rel="noopener noreferrer">Instagram</a>, or reach me at <a href="mailto:omarchyhyprland@gmail.com">email</a>.</p>
       <p className="reference-copyright">© 2026 Pijush Chakraborty</p>
+      <p className="reference-legal-links"><a href="/terms">Terms &amp; Conditions</a><span aria-hidden="true"> · </span><a href="/privacy">Privacy Policy</a></p>
     </footer>
   </main>
 }
@@ -227,6 +231,8 @@ export default function App() {
     if (path === '/uses') return <UsesPage />
     if (path === '/now') return <NowPage />
     if (path === '/contact') return <ContactPage />
+    if (path === '/terms') return <TermsPage />
+    if (path === '/privacy') return <PrivacyPage />
     return <NotFoundPage />
   })()
 

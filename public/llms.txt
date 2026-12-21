@@ -17,6 +17,8 @@ This file describes the public information available on https://pijush.runs-on.d
 - Uses: https://pijush.runs-on.dev/uses
 - Now: https://pijush.runs-on.dev/now
 - Contact: https://pijush.runs-on.dev/contact
+- Terms & Conditions: https://pijush.runs-on.dev/terms
+- Privacy Policy: https://pijush.runs-on.dev/privacy
 - Structured profile: https://pijush.runs-on.dev/profile.json
 
 ## Essays

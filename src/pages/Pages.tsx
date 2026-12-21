@@ -208,7 +208,7 @@ export function WritingPage() {
     setSavedOnly(false)
   }
 
-  return <div className="inner-page writing-page">
+  return <div className="inner-page editorial-page writing-page">
     <PageIntro number="03" label="FIELD NOTES / NINE ESSAYS" title={<>Ideas worth<br /><em>sitting with.</em></>}>
       <p>Writing about the systems we build, the tools we rely on, and the human questions that technology keeps bringing back. Each essay includes its sources so the argument can be checked, challenged, and followed further.</p>
     </PageIntro>
@@ -314,11 +314,104 @@ export function NowPage() {
 export function ContactPage() {
   return <div className="inner-page contact-page">
     <PageIntro number="06" label="CONTACT" title={<>Have an idea?<br /><em>Let’s talk code.</em></>}><p>Questions, thoughtful feedback or a conversation about making software — find me here.</p></PageIntro>
-    <a className="contact-destination" href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer"><span><small>GITHUB PROFILE</small><strong>github.com/TEJAS-MK2</strong></span><span>↗</span></a>
-    <p className="page-footnote">GitHub is the public contact route linked here. I don’t publish a personal email address on this site.</p>
+    <a className="contact-destination" href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer"><span><small>GITHUB PROFILE</small><strong>github.com/TEJAS-MK2</strong></span><span>↗</span></a>
+    <a className="contact-destination" href="mailto:omarchyhyprland@gmail.com"><span><small>EMAIL</small><strong>Send a message</strong></span><span>↗</span></a>
+    <p className="page-footnote">Use either public route for questions, corrections, or thoughtful feedback.</p>
   </div>
 }
 
 export function NotFoundPage() {
-  return <div className="inner-page not-found-page"><PageIntro number="404" label="NOT FOUND" title={<>Wrong turn.<br /><em>It happens.</em></>} /><a className="button-link" href="/">Back to the homepage <span>↗</span></a></div>
+  return <div className="inner-page editorial-page not-found-page">
+    <PageIntro number="404" label="PAGE NOT FOUND" title={<>That page isn’t here.<br /><em>Let’s find another way.</em></>}>
+      <p>The address may be out of date, or the page may have moved. You can return to the homepage or browse the writing archive instead.</p>
+    </PageIntro>
+    <div className="not-found-actions">
+      <a className="not-found-home" href="/">Return to the homepage <span aria-hidden="true">↗</span></a>
+      <a href="/writing">Browse the writing archive <span aria-hidden="true">↗</span></a>
+    </div>
+  </div>
+}
+
+
+function LegalSection({ number, title, children }: { number: string; title: string; children: ReactNode }) {
+  return <section className="legal-section">
+    <span className="legal-section-number" aria-hidden="true">{number}</span>
+    <div className="legal-section-content">
+      <h2>{title}</h2>
+      <div className="legal-section-copy">{children}</div>
+    </div>
+  </section>
+}
+
+export function TermsPage() {
+  return <div className="inner-page editorial-page legal-page">
+    <PageIntro number="07" label="TERMS & CONDITIONS" title={<>A few ground rules.<br /><em>Nothing complicated.</em>}>
+      <p>These terms explain the basic conditions for using this personal website and reading the material published here.</p>
+    </PageIntro>
+    <p className="legal-updated">LAST UPDATED · 21 DECEMBER 2026</p>
+    <div className="legal-content">
+      <LegalSection number="01" title="Using this website">
+        <p>This is a personal website containing information about my work and interests, along with essays and other writing. By accessing it, you agree to use it lawfully and in a way that does not interfere with the site or other visitors.</p>
+        <p>You must not attempt to disrupt the website, bypass security controls, introduce malicious code, or use the site in a way that violates applicable laws.</p>
+      </LegalSection>
+      <LegalSection number="02" title="Writing and intellectual property">
+        <p>Unless a page says otherwise, the original writing, design, and other material on this website belong to Pijush Chakraborty. You may link to a page and quote a reasonable excerpt for commentary or reference when you clearly credit the source and link back to the original.</p>
+        <p>Please do not republish complete essays or present original material as your own without permission. Third-party names, quotations, images, and linked resources remain subject to their respective owners’ rights.</p>
+      </LegalSection>
+      <LegalSection number="03" title="Information, not professional advice">
+        <p>The material is published for general information, education, and discussion. It is not professional legal, financial, medical, cybersecurity, or other specialist advice, and it should not be relied on as a substitute for advice from a suitably qualified professional.</p>
+        <p>Research notes and linked sources are provided to help readers investigate a subject. They are not a guarantee that every source will remain available or unchanged.</p>
+      </LegalSection>
+      <LegalSection number="04" title="External websites">
+        <p>Some pages link to external websites, research papers, social profiles, and other resources. Those sites are operated by third parties. I do not control their content, availability, security, or privacy practices, and a link does not necessarily mean that I endorse everything published there.</p>
+      </LegalSection>
+      <LegalSection number="05" title="Availability and changes">
+        <p>I may update, move, or remove pages and features as the website develops. I do not promise uninterrupted availability or that every item will always be current. These terms may also change; the date at the top of this page shows when they were last revised.</p>
+      </LegalSection>
+      <LegalSection number="06" title="Liability">
+        <p>The website and its content are provided on an “as available” basis. To the extent permitted by applicable law, I make no guarantee that the site will always be error-free, uninterrupted, or suitable for a particular purpose, and I am not responsible for losses arising from reliance on general website content or from third-party services.</p>
+      </LegalSection>
+      <LegalSection number="07" title="Contact">
+        <p>Questions about these terms can be sent to <a href="mailto:omarchyhyprland@gmail.com">omarchyhyprland@gmail.com</a> or through the <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">public GitHub profile</a>.</p>
+      </LegalSection>
+    </div>
+    <p className="page-footnote">Last reviewed: 21 December 2026. These terms are written for this personal website and should be reviewed if its features or data practices change.</p>
+  </div>
+}
+
+export function PrivacyPage() {
+  return <div className="inner-page editorial-page legal-page">
+    <PageIntro number="08" label="PRIVACY POLICY" title={<>What this site stores.<br /><em>And what it doesn’t.</em>}>
+      <p>This page explains what happens when you browse the site and use the optional reading-library features.</p>
+    </PageIntro>
+    <p className="legal-updated">LAST UPDATED · 21 DECEMBER 2026</p>
+    <div className="legal-content">
+      <LegalSection number="01" title="No accounts or online forms">
+        <p>This website does not provide visitor accounts, subscriptions, checkout, public comments, or a contact form. You can browse the pages without registering or creating a profile.</p>
+      </LegalSection>
+      <LegalSection number="02" title="Bookmarks and reading progress">
+        <p>The writing archive can save bookmarks and reading progress in your browser using local storage. The site uses the browser keys <code>pijush:reading-bookmarks:v1</code> and <code>pijush:reading-progress:v1</code> for those features.</p>
+        <p>These preferences are stored in the browser profile you are using. The website does not send those bookmark or progress values to a personal-site account or application database. They are not automatically shared with me. Clearing this site’s browser storage removes them.</p>
+      </LegalSection>
+      <LegalSection number="03" title="Technical information">
+        <p>When a web page or image is requested, the hosting and content-delivery services needed to deliver it may receive technical request information, such as an IP address, browser or device details, the requested page, and the time of the request. These services process that information under their own terms and privacy practices. I do not control every provider-level log or its retention period.</p>
+        <p>Some images are delivered through a content-delivery network. Your browser contacts that service when it loads those images.</p>
+      </LegalSection>
+      <LegalSection number="04" title="Cookies, analytics, and advertising">
+        <p>The site’s reading-library feature uses browser local storage rather than an account or an advertising profile. The current site source does not include advertising pixels or a configured visitor-analytics script. The site itself does not need you to create an account to use its pages.</p>
+        <p>Hosting or delivery providers may use their own technical mechanisms when serving the site. Those practices are governed by the relevant provider’s policies.</p>
+      </LegalSection>
+      <LegalSection number="05" title="Email and external links">
+        <p>If you choose to contact me by email, the information you include is sent through your email service and may be used to read and respond to your message. Please avoid sending information you do not need to share.</p>
+        <p>Links to GitHub, Instagram, research sources, and other external sites take you to services with their own privacy policies. This policy does not cover what those services do after you leave this website.</p>
+      </LegalSection>
+      <LegalSection number="06" title="Your choices">
+        <p>You can use the site without saving bookmarks or reading progress. You can remove saved reading-library information by clearing this website’s local storage or site data in your browser. You can also manage what information you choose to include in an email.</p>
+      </LegalSection>
+      <LegalSection number="07" title="Changes and contact">
+        <p>If the site’s features or data practices change, this policy will be updated and the revision date above will change. For privacy questions, contact <a href="mailto:omarchyhyprland@gmail.com">omarchyhyprland@gmail.com</a> or use the <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">public GitHub profile</a>.</p>
+      </LegalSection>
+    </div>
+    <p className="page-footnote">Last reviewed: 21 December 2026. This policy describes the features visible in the site repository on that date; it should be revised if new third-party services or data collection are added.</p>
+  </div>
 }

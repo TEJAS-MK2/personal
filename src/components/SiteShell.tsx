@@ -53,6 +53,14 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
       </nav>
     </header>
     <main id="main" tabIndex={-1}>{children}</main>
-    <footer className="site-footer"><a className="footer-mark" href="/" onClick={event => handleNavigation(event, '/')}>P.</a><span>MADE WHILE LEARNING · © {new Date().getFullYear()}</span><a href="https://github.com/TEJAS-MK2" target="_blank" rel="noreferrer">GITHUB ↗</a></footer>
+    <footer className="site-footer">
+      <a className="footer-mark" href="/" onClick={event => handleNavigation(event, '/')}>P.</a>
+      <span>MADE WHILE LEARNING · © {new Date().getFullYear()}</span>
+      <nav className="site-footer-legal" aria-label="Legal information">
+        <a href="/terms">TERMS</a>
+        <a href="/privacy">PRIVACY</a>
+      </nav>
+      <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">GITHUB ↗</a>
+    </footer>
   </div>
 }

@@ -11,7 +11,9 @@ const routes = {
   writing: ['Field notes — Pijush Chakraborty', 'Working notes and observations about learning and building software.'],
   uses: ['Uses — Pijush Chakraborty', 'The tools and environments in Pijush’s current toolkit.'],
   now: ['Now — Pijush Chakraborty', 'A snapshot of what Pijush is currently learning and exploring.'],
-  contact: ['Contact — Pijush Chakraborty', 'Get in touch through Pijush’s public GitHub profile.'],
+  contact: ['Contact — Pijush Chakraborty', 'Get in touch through Pijush’s public profiles.'],
+  terms: ['Terms & Conditions — Pijush Chakraborty', 'Terms for using Pijush Chakraborty’s personal website and published writing.'],
+  privacy: ['Privacy Policy — Pijush Chakraborty', 'How this personal website handles browser-stored reading preferences, technical requests, and external links.'],
 }
 
 function escapeAttribute(value) {
@@ -30,7 +32,7 @@ function routeDocument(route, title, description, indexable = true) {
   setMeta('name', 'robots', indexable ? 'index,follow' : 'noindex,nofollow')
   setMeta('property', 'og:title', title)
   setMeta('property', 'og:description', description)
-  setMeta('property', 'og:url', url)
+  if (indexable) setMeta('property', 'og:url', url)
   setMeta('property', 'og:image', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JYUOupfnbfGuibIt7uE53FdEg8/3697d0d4-5f7e-482e-b45d-4126bb77bf9a.webp')
   setMeta('property', 'og:image:secure_url', 'https://d2ol7oe51mr4n9.cloudfront.net/user_3JYUOupfnbfGuibIt7uE53FdEg8/3697d0d4-5f7e-482e-b45d-4126bb77bf9a.webp')
   setMeta('property', 'og:image:type', 'image/webp')
@@ -41,7 +43,12 @@ function routeDocument(route, title, description, indexable = true) {
   setMeta('name', 'twitter:image:alt', 'Portrait of Pijush Chakraborty')
   setMeta('name', 'twitter:title', title)
   setMeta('name', 'twitter:description', description)
-  html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, '<link rel="canonical" href="' + url + '" />')
+  if (indexable) {
+    html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, '<link rel="canonical" href="' + url + '" />')
+  } else {
+    html = html.replace(/<meta property="og:url" content="[^"]*" \/>/, '')
+    html = html.replace(/<link rel="canonical" href="[^"]*" \/>/, '')
+  }
   return html
 }
 
