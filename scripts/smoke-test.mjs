@@ -34,6 +34,8 @@ assert.ok(person.sameAs.includes('https://www.instagram.com/koi.nam.nai.mila'))
 assert.match(html, /theme-color.*#ffffff/)
 assert.match(fallback, /<title>Page not found — Pijush Chakraborty<\/title>/)
 assert.match(fallback, /name="robots" content="noindex,nofollow"/)
+assert.doesNotMatch(fallback, /rel="canonical"/, 'The 404 fallback must not canonicalise to a fake /404 URL')
+assert.doesNotMatch(fallback, /property="og:url"/, 'The 404 fallback must not publish a misleading Open Graph URL')
 
 const routeTitles = {
   about: 'About — Pijush Chakraborty',
@@ -42,6 +44,8 @@ const routeTitles = {
   uses: 'Uses — Pijush Chakraborty',
   now: 'Now — Pijush Chakraborty',
   contact: 'Contact — Pijush Chakraborty',
+  terms: 'Terms &amp; Conditions — Pijush Chakraborty',
+  privacy: 'Privacy Policy — Pijush Chakraborty',
 }
 for (const [route, title] of Object.entries(routeTitles)) {
   const routeHtml = 'dist/' + route + '/index.html'
@@ -68,7 +72,7 @@ assert.ok(!js.includes('>Building</h2>'), 'The removed Building heading must not
 for (const phrase of ['Pijush', 'systems people depend on', 'independent judgement', 'strengthening the fundamentals', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'The future of intelligence is not a contest', 'Understanding technology, not just using it', 'The quiet responsibility of building software', 'The Internet Is Becoming Less Human', 'github.com/TEJAS-MK2']) {
   assert.ok(js.includes(phrase), 'Missing site content: ' + phrase)
 }
-for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
+for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact', '/terms', '/privacy']) {
   assert.ok(js.includes(route), 'Missing route: ' + route)
 }
 assert.doesNotMatch(js, /Agent mode|reference-agent-view|GitHubTimeline|reference-timeline/, 'The removed agent control and project catalogue must not ship')
@@ -95,7 +99,7 @@ const actualEssays = readdirSync('dist/writing').filter(name => name.endsWith('.
 assert.deepEqual(actualEssays, [...expectedEssays].sort(), 'Production must contain exactly the nine published essays')
 assert.ok(existsSync('dist/sitemap.xml'), 'The generated sitemap must be copied to production')
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
-assert.equal((sitemap.match(/<url>/g) || []).length, 16, 'Sitemap must contain seven site routes and nine essays')
+assert.equal((sitemap.match(/<url>/g) || []).length, 18, 'Sitemap must contain nine site routes and nine essays')
 assert.match(sitemap, /<loc>https:\/\/pijush\.runs-on\.dev\/writing<\/loc><lastmod>2026-12-21<\/lastmod>/)
 for (const article of expectedEssays) {
   assert.ok(sitemap.includes('https://pijush.runs-on.dev/writing/' + article), 'Sitemap must include ' + article)

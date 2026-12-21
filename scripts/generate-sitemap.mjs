@@ -17,6 +17,8 @@ const staticPages = [
   ['/uses', '2026-12-10'],
   ['/now', '2026-12-10'],
   ['/contact', '2026-12-10'],
+  ['/terms', '2026-12-21'],
+  ['/privacy', '2026-12-21'],
 ]
 
 function validateDate(value, label) {

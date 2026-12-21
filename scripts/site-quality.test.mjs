@@ -98,12 +98,12 @@ test('the writing archive and generated sitemap stay in sync with all published 
   const sitemap = read('../public/sitemap.xml')
   const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g)]
   const sitemapDates = new Map(entries.map(([, url, lastmod]) => [url, lastmod]))
-  assert.equal(entries.length, 16, 'Sitemap should contain seven site pages and nine essays')
+  assert.equal(entries.length, 18, 'Sitemap should contain nine site pages and nine essays')
   assert.equal(sitemapDates.get('https://pijush.runs-on.dev/writing'), '2026-12-21', 'The archive timestamp should reflect the reading-library update')
 
-  const siteRoutes = ['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact']
+  const siteRoutes = ['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact', '/terms', '/privacy']
   for (const route of siteRoutes) {
-    const expected = route === '/writing' ? '2026-12-21' : '2026-12-10'
+    const expected = ['/writing', '/terms', '/privacy'].includes(route) ? '2026-12-21' : '2026-12-10'
     assert.equal(sitemapDates.get('https://pijush.runs-on.dev' + route), expected, route)
   }
 
