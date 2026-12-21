@@ -1,4 +1,4 @@
-import { useMemo, useState, type ReactNode } from 'react'
+import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import './writing-archive.css'
 
 function PageIntro({ number, label, title, children }: { number: string; label: string; title: ReactNode; children?: ReactNode }) {
@@ -100,33 +100,112 @@ export function ExperimentsPage() {
 }
 
 const writingEntries = [
-  { number: '01', title: 'Will AI end the world before 2030?', href: '/writing/ai-before-2030.html', topic: 'AI & SOCIETY', summary: 'A careful look at catastrophic risk, the evidence available today, and what a 2030 horizon can — and cannot — tell us.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '6 MIN READ' },
-  { number: '02', title: 'Are we still thinking for ourselves?', href: '/writing/thinking-for-ourselves.html', topic: 'LEARNING & JUDGEMENT', summary: 'What research says about AI assistance, cognitive effort, and the difference between getting an answer and learning.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '5 MIN READ' },
-  { number: '03', title: 'The future of intelligence is not a contest', href: '/writing/future-of-human-judgement.html', topic: 'HUMAN–AI DECISIONS', summary: 'Why capability is only one part of intelligence, and why human judgement needs a meaningful place in automated decisions.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ' },
-  { number: '04', title: 'Understanding technology, not just using it', href: '/writing/understanding-technology.html', topic: 'DIGITAL LITERACY', summary: 'A case for looking beneath familiar interfaces, understanding their assumptions, and making more informed choices.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ' },
-  { number: '05', title: 'The quiet responsibility of building software', href: '/writing/quiet-responsibility-of-software.html', topic: 'SOFTWARE ENGINEERING', summary: 'Why security, reliability, privacy, and care belong in ordinary engineering decisions — not as an afterthought.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '6 MIN READ' },
-  { number: '06', title: 'The Internet Is Becoming Less Human', href: '/writing/internet-becoming-less-human.html', topic: 'THE SOCIAL WEB', summary: 'How automation, synthetic media, and recommendation systems are changing what online activity means.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ' },
-  { number: '07', title: 'Accessibility Is Not a Finishing Touch', href: '/writing/accessibility-is-not-a-finishing-touch.html', topic: 'ACCESSIBLE DESIGN', summary: 'Why accessibility belongs in the foundations of every interface, not in a final round of polish.', date: '10 DEC 2026', dateTime: '2026-12-10', time: '6 MIN READ' },
-  { number: '08', title: 'The Things a Good Interface Doesn’t Ask You to Notice', href: '/writing/what-a-good-interface-leaves-out.html', topic: 'INTERFACE DESIGN', summary: 'How clarity, restraint, and predictability make software easier to use and easier to trust.', date: '10 DEC 2026', dateTime: '2026-12-10', time: '6 MIN READ' },
-  { number: '09', title: 'The Riemann Hypothesis, Prime Numbers, and the AI Proof Debate', href: '/writing/riemann-hypothesis-ai-and-prime-numbers.html', topic: 'MATHEMATICS & AI', summary: 'A guide to the hidden pattern in prime numbers and the extraordinary 2026 reports of an AI-assisted proof.', date: '10 DEC 2026', dateTime: '2026-12-10', time: '8 MIN READ' },
+  { number: '01', title: 'Will AI end the world before 2030?', href: '/writing/ai-before-2030.html', topic: 'AI & SOCIETY', summary: 'A careful look at catastrophic risk, the evidence available today, and what a 2030 horizon can — and cannot — tell us.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '6 MIN READ', minutes: 6 },
+  { number: '02', title: 'Are we still thinking for ourselves?', href: '/writing/thinking-for-ourselves.html', topic: 'LEARNING & JUDGEMENT', summary: 'What research says about AI assistance, cognitive effort, and the difference between getting an answer and learning.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '5 MIN READ', minutes: 5 },
+  { number: '03', title: 'The future of intelligence is not a contest', href: '/writing/future-of-human-judgement.html', topic: 'HUMAN–AI DECISIONS', summary: 'Why capability is only one part of intelligence, and why human judgement needs a meaningful place in automated decisions.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ', minutes: 7 },
+  { number: '04', title: 'Understanding technology, not just using it', href: '/writing/understanding-technology.html', topic: 'DIGITAL LITERACY', summary: 'A case for looking beneath familiar interfaces, understanding their assumptions, and making more informed choices.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ', minutes: 7 },
+  { number: '05', title: 'The quiet responsibility of building software', href: '/writing/quiet-responsibility-of-software.html', topic: 'SOFTWARE ENGINEERING', summary: 'Why security, reliability, privacy, and care belong in ordinary engineering decisions — not as an afterthought.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '6 MIN READ', minutes: 6 },
+  { number: '06', title: 'The Internet Is Becoming Less Human', href: '/writing/internet-becoming-less-human.html', topic: 'THE SOCIAL WEB', summary: 'How automation, synthetic media, and recommendation systems are changing what online activity means.', date: '09 DEC 2026', dateTime: '2026-12-09', time: '7 MIN READ', minutes: 7 },
+  { number: '07', title: 'Accessibility Is Not a Finishing Touch', href: '/writing/accessibility-is-not-a-finishing-touch.html', topic: 'ACCESSIBLE DESIGN', summary: 'Why accessibility belongs in the foundations of every interface, not in a final round of polish.', date: '10 DEC 2026', dateTime: '2026-12-10', time: '6 MIN READ', minutes: 6 },
+  { number: '08', title: 'The Things a Good Interface Doesn’t Ask You to Notice', href: '/writing/what-a-good-interface-leaves-out.html', topic: 'INTERFACE DESIGN', summary: 'How clarity, restraint, and predictability make software easier to use and easier to trust.', date: '10 DEC 2026', dateTime: '2026-12-10', time: '6 MIN READ', minutes: 6 },
+  { number: '09', title: 'The Riemann Hypothesis, Prime Numbers, and the AI Proof Debate', href: '/writing/riemann-hypothesis-ai-and-prime-numbers.html', topic: 'MATHEMATICS & AI', summary: 'A guide to the hidden pattern in prime numbers and the extraordinary 2026 reports of an AI-assisted proof.', date: '10 DEC 2026', dateTime: '2026-12-10', time: '8 MIN READ', minutes: 8 },
 ]
+
+
+const BOOKMARKS_KEY = 'pijush:reading-bookmarks:v1'
+const PROGRESS_KEY = 'pijush:reading-progress:v1'
+
+type ReadingProgressRecord = { percent: number; updatedAt: number }
+type ReadingProgressMap = Record<string, ReadingProgressRecord>
+
+function readBookmarks(): string[] {
+  if (typeof window === 'undefined') return []
+  try {
+    const value: unknown = JSON.parse(window.localStorage.getItem(BOOKMARKS_KEY) || '[]')
+    return Array.isArray(value) ? value.filter((item): item is string => typeof item === 'string') : []
+  } catch {
+    return []
+  }
+}
+
+function readReadingProgress(): ReadingProgressMap {
+  if (typeof window === 'undefined') return {}
+  try {
+    const value: unknown = JSON.parse(window.localStorage.getItem(PROGRESS_KEY) || '{}')
+    if (!value || typeof value !== 'object' || Array.isArray(value)) return {}
+    return Object.fromEntries(Object.entries(value).flatMap(([slug, record]) => {
+      if (!record || typeof record !== 'object') return []
+      const percent = Number((record as ReadingProgressRecord).percent)
+      const updatedAt = Number((record as ReadingProgressRecord).updatedAt)
+      if (!Number.isFinite(percent) || !Number.isFinite(updatedAt)) return []
+      return [[slug, { percent: Math.min(100, Math.max(0, percent)), updatedAt }]]
+    }))
+  } catch {
+    return {}
+  }
+}
+
+function entrySlug(href: string) {
+  return href.split('/').pop()?.replace(/\.html$/, '') || ''
+}
 
 export function WritingPage() {
   const [query, setQuery] = useState('')
   const [activeTopic, setActiveTopic] = useState('ALL')
+  const [savedOnly, setSavedOnly] = useState(false)
+  const [bookmarks, setBookmarks] = useState<string[]>(readBookmarks)
+  const [readingProgress, setReadingProgress] = useState<ReadingProgressMap>(readReadingProgress)
   const topics = Array.from(new Set(writingEntries.map(entry => entry.topic)))
+
+  useEffect(() => {
+    const refreshLibrary = () => {
+      setBookmarks(readBookmarks())
+      setReadingProgress(readReadingProgress())
+    }
+    const syncLibrary = (event: StorageEvent) => {
+      if (event.key === null || event.key === BOOKMARKS_KEY) setBookmarks(readBookmarks())
+      if (event.key === null || event.key === PROGRESS_KEY) setReadingProgress(readReadingProgress())
+    }
+    window.addEventListener('storage', syncLibrary)
+    window.addEventListener('pageshow', refreshLibrary)
+    return () => {
+      window.removeEventListener('storage', syncLibrary)
+      window.removeEventListener('pageshow', refreshLibrary)
+    }
+  }, [])
+
+  const toggleBookmark = (slug: string) => {
+    const next = bookmarks.includes(slug)
+      ? bookmarks.filter(item => item !== slug)
+      : [...bookmarks, slug]
+    setBookmarks(next)
+    try {
+      window.localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(next))
+    } catch {
+      // The archive remains usable when browser storage is unavailable.
+    }
+  }
+
   const filteredEntries = useMemo(() => {
     const normalizedQuery = query.trim().toLocaleLowerCase()
     return writingEntries.filter(entry => {
       const matchesTopic = activeTopic === 'ALL' || entry.topic === activeTopic
+      const matchesSaved = !savedOnly || bookmarks.includes(entrySlug(entry.href))
       const searchableText = `${entry.title} ${entry.topic} ${entry.summary}`.toLocaleLowerCase()
-      return matchesTopic && (!normalizedQuery || searchableText.includes(normalizedQuery))
+      return matchesTopic && matchesSaved && (!normalizedQuery || searchableText.includes(normalizedQuery))
     })
-  }, [activeTopic, query])
-  const filtersActive = query.trim().length > 0 || activeTopic !== 'ALL'
+  }, [activeTopic, bookmarks, query, savedOnly])
+
+  const continueEntry = useMemo(() => writingEntries
+    .map(entry => ({ entry, progress: readingProgress[entrySlug(entry.href)] }))
+    .filter((item): item is { entry: (typeof writingEntries)[number]; progress: ReadingProgressRecord } => Boolean(item.progress && item.progress.percent >= 3 && item.progress.percent < 100))
+    .sort((a, b) => b.progress.updatedAt - a.progress.updatedAt)[0], [readingProgress])
+
+  const filtersActive = query.trim().length > 0 || activeTopic !== 'ALL' || savedOnly
   const clearFilters = () => {
     setQuery('')
     setActiveTopic('ALL')
+    setSavedOnly(false)
   }
 
   return <div className="inner-page writing-page">
@@ -152,28 +231,63 @@ export function WritingPage() {
           {topics.map(topic => <option key={topic} value={topic}>{topic}</option>)}
         </select>
       </div>
+      <button className={savedOnly ? 'writing-saved-filter is-active' : 'writing-saved-filter'} type="button" aria-pressed={savedOnly} onClick={() => setSavedOnly(value => !value)}>
+        <span aria-hidden="true">★</span> SAVED <span className="writing-saved-count">{bookmarks.length}</span>
+      </button>
       {filtersActive && <button className="writing-filter-clear" type="button" onClick={clearFilters}>CLEAR FILTERS</button>}
     </div>
+    {continueEntry && <section className="writing-continue" aria-labelledby="writing-continue-title">
+      <div className="writing-continue-copy">
+        <p className="writing-continue-label">PICK UP WHERE YOU LEFT OFF</p>
+        <h2 id="writing-continue-title">{continueEntry.entry.title}</h2>
+        <p>{continueEntry.progress.percent}% read · about {Math.max(1, Math.ceil(continueEntry.entry.minutes * (100 - continueEntry.progress.percent) / 100))} min remaining</p>
+        <div className="writing-progress-track" role="progressbar" aria-label={`Reading progress for ${continueEntry.entry.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(continueEntry.progress.percent)}>
+          <span style={{ width: `${continueEntry.progress.percent}%` }} />
+        </div>
+      </div>
+      <a className="writing-continue-link" href={continueEntry.entry.href + '#continue-reading'}>CONTINUE READING <span aria-hidden="true">↗</span></a>
+    </section>}
     <p className="writing-results" role="status" aria-live="polite">
-      {filteredEntries.length} {filteredEntries.length === 1 ? 'essay' : 'essays'} {filtersActive ? 'found' : 'in the archive'}
+      {filteredEntries.length} {filteredEntries.length === 1 ? 'essay' : 'essays'} {savedOnly ? 'saved' : filtersActive ? 'found' : 'in the archive'}
     </p>
     <ol className="writing-archive" aria-label="Published essays">
-      {filteredEntries.length > 0 ? filteredEntries.map(entry => <li className="writing-archive-item" key={entry.number}>
-        <a className="writing-entry" href={entry.href}>
-          <span className="writing-entry-number">{entry.number}</span>
-          <span className="writing-entry-copy">
-            <span className="writing-entry-topic">{entry.topic}</span>
-            <h2 className="writing-entry-title">{entry.title}</h2>
-            <span className="writing-entry-summary">{entry.summary}</span>
-          </span>
-          <span className="writing-entry-meta"><time dateTime={entry.dateTime}>{entry.date}</time><span>{entry.time}</span><span className="writing-entry-arrow" aria-hidden="true">↗</span></span>
-        </a>
-      </li>) : <li className="writing-empty">
-        <p>No essays match those filters.</p>
-        <span>Try another phrase or choose a different topic.</span>
+      {filteredEntries.length > 0 ? filteredEntries.map(entry => {
+        const slug = entrySlug(entry.href)
+        const saved = bookmarks.includes(slug)
+        const progress = readingProgress[slug]
+        const remaining = progress ? Math.max(0, Math.ceil(entry.minutes * (100 - progress.percent) / 100)) : entry.minutes
+        return <li className="writing-archive-item" key={entry.number}>
+          <div className="writing-entry-row">
+            <a className="writing-entry" href={entry.href}>
+              <span className="writing-entry-number">{entry.number}</span>
+              <span className="writing-entry-copy">
+                <span className="writing-entry-topic">{entry.topic}</span>
+                <h2 className="writing-entry-title">{entry.title}</h2>
+                <span className="writing-entry-summary">{entry.summary}</span>
+              </span>
+              <span className="writing-entry-meta"><time dateTime={entry.dateTime}>{entry.date}</time><span>{entry.time}</span><span className="writing-entry-arrow" aria-hidden="true">↗</span></span>
+            </a>
+            <button className={saved ? 'writing-bookmark is-saved' : 'writing-bookmark'} type="button" aria-pressed={saved} aria-label={saved ? `Remove bookmark: ${entry.title}` : `Bookmark: ${entry.title}`} onClick={() => toggleBookmark(slug)}>
+              <span aria-hidden="true">{saved ? '★' : '☆'}</span><span>{saved ? 'SAVED' : 'SAVE'}</span>
+            </button>
+          </div>
+          {progress && <div className="writing-entry-progress">
+            <div className="writing-progress-track" role="progressbar" aria-label={`Reading progress for ${entry.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(progress.percent)}>
+              <span style={{ width: `${progress.percent}%` }} />
+            </div>
+            <span>{progress.percent >= 100 ? 'COMPLETED' : `${Math.round(progress.percent)}% READ · ABOUT ${remaining} MIN LEFT`}</span>
+            {progress.percent < 100
+              ? <a href={entry.href + '#continue-reading'}>RESUME ↗</a>
+              : <a href={entry.href}>READ AGAIN ↗</a>}
+          </div>}
+        </li>
+      }) : <li className="writing-empty">
+        <p>{savedOnly && bookmarks.length === 0 ? 'Nothing saved yet.' : 'No essays match those filters.'}</p>
+        <span>{savedOnly && bookmarks.length === 0 ? 'Use the save control beside an essay to build your reading list.' : 'Try another phrase, clear a filter, or choose a different topic.'}</span>
       </li>}
     </ol>
     <p className="page-footnote">Nine essays · Independently written · Research links included with each piece.</p>
+    <p className="writing-privacy-note">Bookmarks and reading progress stay in this browser. They are not sent to a server.</p>
   </div>
 }
 
