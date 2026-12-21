@@ -80,7 +80,25 @@ assert.ok(readingProgressScript.includes('pijush:reading-progress:v1'), 'Article
 assert.ok(readingProgressScript.includes('#continue-reading'), 'Articles must support resume links')
 assert.ok(readingProgressScript.includes('localStorage.setItem'), 'Reading progress must be saved for the archive')
 assert.ok(existsSync('dist/styles.css'), 'The reference writing stylesheet must be copied to production')
-for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html', 'future-of-human-judgement.html', 'understanding-technology.html', 'quiet-responsibility-of-software.html', 'internet-becoming-less-human.html']) {
+const expectedEssays = [
+  "accessibility-is-not-a-finishing-touch.html",
+  "ai-before-2030.html",
+  "future-of-human-judgement.html",
+  "internet-becoming-less-human.html",
+  "quiet-responsibility-of-software.html",
+  "riemann-hypothesis-ai-and-prime-numbers.html",
+  "thinking-for-ourselves.html",
+  "understanding-technology.html",
+  "what-a-good-interface-leaves-out.html"
+]
+const actualEssays = readdirSync('dist/writing').filter(name => name.endsWith('.html') && name !== 'index.html').sort()
+assert.deepEqual(actualEssays, [...expectedEssays].sort(), 'Production must contain exactly the nine published essays')
+assert.ok(existsSync('dist/sitemap.xml'), 'The generated sitemap must be copied to production')
+const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
+assert.equal((sitemap.match(/<url>/g) || []).length, 16, 'Sitemap must contain seven site routes and nine essays')
+assert.match(sitemap, /<loc>https:\/\/pijush\.runs-on\.dev\/writing<\/loc><lastmod>2026-12-21<\/lastmod>/)
+for (const article of expectedEssays) {
+  assert.ok(sitemap.includes('https://pijush.runs-on.dev/writing/' + article), 'Sitemap must include ' + article)
   const articlePath = 'dist/writing/' + article
   assert.ok(existsSync(articlePath), 'The reference writing page must be served directly: ' + article)
   const articleHtml = readFileSync(articlePath, 'utf8')
@@ -118,10 +136,10 @@ assert.match(guide, /understanding-technology/)
 assert.equal(profile.github_username, 'TEJAS-MK2')
 assert.equal(profile.privacy.private_activity_exposed, false)
 assert.equal(profile.privacy.interactive_agent, false)
-const sixthEssay = readFileSync('dist/writing/internet-becoming-less-human.html', 'utf8')
-assert.match(sixthEssay, /Thales Bad Bot Report/)
-assert.match(sixthEssay, /Scientific Reports/)
-assert.match(sixthEssay, /Harvard Kennedy School Misinformation Review/)
-assert.match(sixthEssay, /Research checked 10 December 2026/)
+const internetEssay = readFileSync('dist/writing/internet-becoming-less-human.html', 'utf8')
+assert.match(internetEssay, /Thales Bad Bot Report/)
+assert.match(internetEssay, /Scientific Reports/)
+assert.match(internetEssay, /Harvard Kennedy School Misinformation Review/)
+assert.match(internetEssay, /Research checked 10 December 2026/)
 
-console.log('PIJUSH production smoke test passed: preserved editorial design, homepage content, six essays, research trails, route metadata and privacy boundaries.')
+console.log('PIJUSH production smoke test passed: preserved editorial design, homepage content, all nine essays, research trails, generated sitemap, route metadata and privacy boundaries.')

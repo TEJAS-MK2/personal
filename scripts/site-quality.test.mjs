@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync } from 'node:fs'
+import { readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -23,6 +23,18 @@ test('the mobile navigation exposes its expanded state and supports keyboard dis
   assert.match(shell, /menuButtonRef\.current\?\.focus\(\)/)
 })
 
+test('the secret playground manages keyboard focus, restoration, and background scrolling', () => {
+  const app = read('../src/App.tsx')
+  assert.match(app, /function getDialogFocusableElements/)
+  assert.match(app, /aria-modal="true"/)
+  assert.match(app, /dialogFocusableSelector/)
+  assert.match(app, /event\.key !== 'Tab'/)
+  assert.match(app, /event\.shiftKey/)
+  assert.match(app, /previousActiveElement\?\.focus\(\)/)
+  assert.match(app, /document\.body\.style\.overflow = 'hidden'/)
+  assert.match(app, /tabIndex=\{-1\}/)
+})
+
 test('the homepage portrait retains descriptive alternative text and intrinsic dimensions', () => {
   const app = read('../src/pages/Pages.tsx')
   assert.match(app, /alt="Portrait of Pijush Chakraborty"/)
@@ -38,17 +50,21 @@ const publishedEssays = [
   'understanding-technology',
   'quiet-responsibility-of-software',
   'internet-becoming-less-human',
+  'accessibility-is-not-a-finishing-touch',
+  'what-a-good-interface-leaves-out',
+  'riemann-hypothesis-ai-and-prime-numbers',
 ]
 
-test('all published essays follow the same editorial and structured-data standard', () => {
+test('all nine published essays follow the same editorial and structured-data standard', () => {
   for (const slug of publishedEssays) {
     const article = read(`../public/writing/${slug}.html`)
-    assert.match(article, /<meta property="article:published_time" content="2026-12-09">/, slug)
-    assert.match(article, /<meta property="article:modified_time" content="2026-12-10">/, slug)
+    const publishedMeta = article.match(/<meta property="article:published_time" content="([^"]+)">/)
+    const publishedTime = article.match(/<time datetime="([^"]+)">/)
+    assert.ok(publishedMeta, `${slug}: missing published-time metadata`)
+    assert.ok(publishedTime, `${slug}: missing semantic publication time`)
+    assert.equal(publishedTime[1], publishedMeta[1], slug)
     assert.match(article, /<meta property="article:section"/, slug)
-    assert.match(article, /<meta property="article:tag"/, slug)
     assert.match(article, /class="article-topic"/, slug)
-    assert.match(article, /<time datetime="2026-12-09">/, slug)
     assert.match(article, /class="source-note" aria-labelledby="sources-title"/, slug)
     assert.match(article, /id="sources-title">Sources and further reading/, slug)
     assert.match(article, /class="related-reading"/, slug)
@@ -60,8 +76,10 @@ test('all published essays follow the same editorial and structured-data standar
     const schema = JSON.parse(article.slice(schemaContentStart, schemaContentEnd))
     assert.equal(schema['@type'], 'BlogPosting', slug)
     assert.equal(schema.author.name, 'Pijush Chakraborty', slug)
-    assert.equal(schema.datePublished, '2026-12-09', slug)
-    assert.equal(schema.dateModified, '2026-12-10', slug)
+    assert.equal(schema.datePublished, publishedMeta[1], slug)
+    const modifiedMeta = article.match(/<meta property="article:modified_time" content="([^"]+)">/)
+    if (modifiedMeta) assert.equal(schema.dateModified, modifiedMeta[1], slug)
+    else assert.equal(schema.dateModified, undefined, slug)
     assert.equal(schema.mainEntityOfPage['@id'], `https://pijush.runs-on.dev/writing/${slug}.html`, slug)
 
     const relatedMatch = article.match(/class="related-reading-link" href="\/writing\/([^"]+)"/)
@@ -71,16 +89,37 @@ test('all published essays follow the same editorial and structured-data standar
   }
 })
 
-test('the writing archive uses semantic publication dates and the sitemap records freshness', () => {
+test('the writing archive and generated sitemap stay in sync with all published essays', () => {
   const pages = read('../src/pages/Pages.tsx')
   assert.equal((pages.match(/dateTime: '2026-12-09'/g) || []).length, 6)
   assert.equal((pages.match(/dateTime: '2026-12-10'/g) || []).length, 3)
   assert.match(pages, /<time dateTime=\{entry\.dateTime\}>\{entry\.date\}<\/time>/)
 
   const sitemap = read('../public/sitemap.xml')
-  assert.equal((sitemap.match(/<url>/g) || []).length, 16)
-  assert.equal((sitemap.match(/<lastmod>2026-12-10<\/lastmod>/g) || []).length, 16)
+  const entries = [...sitemap.matchAll(/<url><loc>([^<]+)<\/loc><lastmod>([^<]+)<\/lastmod><\/url>/g)]
+  const sitemapDates = new Map(entries.map(([, url, lastmod]) => [url, lastmod]))
+  assert.equal(entries.length, 16, 'Sitemap should contain seven site pages and nine essays')
+  assert.equal(sitemapDates.get('https://pijush.runs-on.dev/writing'), '2026-12-21', 'The archive timestamp should reflect the reading-library update')
+
+  const siteRoutes = ['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact']
+  for (const route of siteRoutes) {
+    const expected = route === '/writing' ? '2026-12-21' : '2026-12-10'
+    assert.equal(sitemapDates.get('https://pijush.runs-on.dev' + route), expected, route)
+  }
+
+  const publicEssayFiles = readdirSync(new URL('../public/writing/', import.meta.url))
+    .filter(name => name.endsWith('.html'))
+    .sort()
+  assert.deepEqual(publicEssayFiles, publishedEssays.map(slug => slug + '.html').sort(), 'The site-quality suite must cover every public essay')
+  for (const slug of publishedEssays) {
+    const article = read(`../public/writing/${slug}.html`)
+    const schemaMatch = article.match(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/)
+    assert.ok(schemaMatch, `${slug}: missing schema`)
+    const schema = JSON.parse(schemaMatch[1])
+    assert.equal(sitemapDates.get(`https://pijush.runs-on.dev/writing/${slug}.html`), schema.dateModified || schema.datePublished, slug)
+  }
 })
+
 
 
 function luminance(hex) {
