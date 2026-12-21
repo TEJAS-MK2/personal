@@ -75,6 +75,10 @@ assert.doesNotMatch(js, /Agent mode|reference-agent-view|GitHubTimeline|referenc
 assert.doesNotMatch(js, /supabase-js|supabase\.co/, 'The portfolio must not ship a Supabase integration')
 
 assert.ok(existsSync('dist/reading-progress.js'), 'The accessible reading progress script must be copied to production')
+const readingProgressScript = readFileSync('dist/reading-progress.js', 'utf8')
+assert.ok(readingProgressScript.includes('pijush:reading-progress:v1'), 'Article reading progress must persist locally')
+assert.ok(readingProgressScript.includes('#continue-reading'), 'Articles must support resume links')
+assert.ok(readingProgressScript.includes('localStorage.setItem'), 'Reading progress must be saved for the archive')
 assert.ok(existsSync('dist/styles.css'), 'The reference writing stylesheet must be copied to production')
 for (const article of ['ai-before-2030.html', 'thinking-for-ourselves.html', 'future-of-human-judgement.html', 'understanding-technology.html', 'quiet-responsibility-of-software.html', 'internet-becoming-less-human.html']) {
   const articlePath = 'dist/writing/' + article
