@@ -22,7 +22,7 @@ test('reading progress script is scroll-aware and schedules updates efficiently'
   assert.ok(script.includes('requestAnimationFrame'))
   assert.ok(script.includes("addEventListener('scroll', scheduleUpdate, { passive: true })"))
   assert.ok(script.includes("addEventListener('resize', scheduleUpdate)"))
-  assert.ok(script.includes('progress.value = Math.round(percentage * 10) / 10'))
+  assert.ok(script.includes('progress.value = Math.round(currentPercentage * 10) / 10'))
 })
 
 test('the reading progress indicator is fixed and does not add layout height', () => {
