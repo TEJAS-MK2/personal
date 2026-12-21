@@ -6,7 +6,7 @@ const navigation = [
   { label: 'Home', path: '/' },
   { label: 'About', path: '/about' },
   { label: 'Interests', path: '/experiments' },
-  { label: 'Notes', path: '/writing' },
+  { label: 'Writing', path: '/writing' },
   { label: 'Uses', path: '/uses' },
   { label: 'Now', path: '/now' },
   { label: 'Contact', path: '/contact' },
@@ -34,12 +34,10 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
     navigate(path)
   }
 
-  return <div className="site-frame">
+  return <div className="site-frame reference-site-frame">
     <a className="skip-link" href="#main">Skip to content</a>
-    <header className="site-header">
-      <a className="wordmark" href="/" onClick={event => handleNavigation(event, '/')} aria-label="Pijush home">
-        <span className="wordmark-symbol">P<span>.</span></span><span>PIJUSH /</span>
-      </a>
+    <header className="site-header reference-shell-header">
+      <a className="wordmark reference-shell-name" href="/" onClick={event => handleNavigation(event, '/')} aria-label="Pijush home">Pijush Chakraborty</a>
       <button ref={menuButtonRef} className="menu-toggle" type="button" aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'} aria-expanded={menuOpen} aria-controls="site-navigation" onClick={() => setMenuOpen(value => !value)}>
         <span className="menu-toggle-lines" aria-hidden="true"><span /><span /></span>
         <span className="menu-toggle-label">MENU</span>
@@ -53,7 +51,7 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
       </nav>
     </header>
     <main id="main" tabIndex={-1}>{children}</main>
-    <footer className="site-footer">
+    <footer className="site-footer reference-shell-footer">
       <a className="footer-mark" href="/" onClick={event => handleNavigation(event, '/')}>P.</a>
       <span>MADE WHILE LEARNING · © {new Date().getFullYear()}</span>
       <nav className="site-footer-legal" aria-label="Legal information">

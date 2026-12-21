@@ -661,3 +661,126 @@ body:before{opacity:.13;background-size:9px 9px}
 @media(prefers-reduced-motion:reduce){
   .writing-entry,.writing-entry:hover,.writing-entry-arrow{transition:none;padding-left:0}
 }
+
+
+
+/* Route shell alignment — retain the accessible menu while matching the homepage measure. */
+.reference-site-frame{
+  width:min(calc(100% - 48px),640px);
+  margin:0 auto;
+}
+.reference-site-frame .site-header{
+  position:static;
+  display:block;
+  min-height:0;
+  margin:0;
+  padding:62px 0 0;
+  border:0;
+  background:#fff;
+  backdrop-filter:none;
+  -webkit-backdrop-filter:none;
+}
+.reference-site-frame .wordmark{
+  display:inline-block;
+  width:auto;
+  margin:0;
+  color:#667383;
+  font:500 14px/1.82 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:.035em;
+  text-decoration:none;
+}
+.reference-site-frame .wordmark:hover{color:#4263a8}
+.reference-site-frame .wordmark-symbol{display:none}
+.reference-site-frame .menu-toggle{color:#283445}
+.reference-site-frame .main-nav{margin:14px 0 0}
+.reference-site-frame .main-nav .nav-panel-heading,
+.reference-site-frame .main-nav .nav-panel-footer{display:none}
+.reference-site-frame .main-nav .nav-panel-links{display:flex;flex-wrap:wrap;align-items:center;gap:7px 18px}
+.reference-site-frame .main-nav .nav-panel-links a{
+  display:inline-flex;
+  align-items:center;
+  gap:5px;
+  min-height:30px;
+  padding:4px 0;
+  color:#667383;
+  font:12px/1.5 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  text-decoration:none;
+}
+.reference-site-frame .main-nav .nav-panel-links a:hover,
+.reference-site-frame .main-nav .nav-panel-links a[aria-current="page"]{color:#4263a8}
+.reference-site-frame .nav-link-index,
+.reference-site-frame .nav-link-arrow{display:none}
+.reference-site-frame #main{min-height:0}
+.reference-site-frame .inner-page{
+  width:100%;
+  min-height:0;
+  margin:0;
+  padding:40px 0 72px;
+}
+.reference-site-frame .editorial-page{
+  width:100%;
+  max-width:none;
+  min-height:0;
+  margin:0;
+  padding:40px 0 72px;
+}
+.reference-site-frame .site-footer{
+  display:flex;
+  flex-wrap:wrap;
+  gap:12px 20px;
+  margin:0;
+  padding:17px 0 28px;
+  border-top:1px solid #e5e1d9;
+  color:#667383;
+  font:10px/1.7 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.reference-site-frame .site-footer .footer-mark{display:none}
+.reference-site-frame .site-footer a{
+  color:#4263a8;
+  text-decoration:underline;
+  text-decoration-color:#b7c2d5;
+  text-underline-offset:3px;
+}
+.reference-site-frame .site-footer a:hover{color:#263f72}
+.reference-site-frame .site-footer-legal{gap:14px}
+.reference-site-frame .site-footer-legal a{color:#667383;text-decoration:none}
+.reference-site-frame .site-footer-legal a:hover{color:#4263a8}
+@media(min-width:651px){
+  .reference-site-frame .menu-toggle{display:none}
+  .reference-site-frame .site-header{display:block}
+  .reference-site-frame .main-nav{display:flex;justify-content:flex-start;gap:0}
+  .reference-site-frame .main-nav .nav-panel-links{display:flex}
+}
+@media(max-width:650px){
+  .reference-site-frame{width:calc(100% - 40px)}
+  .reference-site-frame .site-header{padding-top:43px}
+  .reference-site-frame .main-nav{margin-top:0}
+  .reference-site-frame .main-nav.mobile-menu-open{display:grid}
+  .reference-site-frame .main-nav.mobile-menu-open .nav-panel-heading,
+  .reference-site-frame .main-nav.mobile-menu-open .nav-panel-footer{display:flex}
+  .reference-site-frame .main-nav.mobile-menu-open .nav-panel-links{display:grid}
+  .reference-site-frame .main-nav .nav-panel-links a{
+    display:grid;
+    grid-template-columns:30px minmax(0,1fr) 20px;
+    width:100%;
+    min-height:44px;
+    padding:8px 0;
+    font-size:13px;
+  }
+  .reference-site-frame .nav-link-index,
+  .reference-site-frame .nav-link-arrow{display:inline}
+  .reference-site-frame .inner-page,
+  .reference-site-frame .editorial-page{padding:29px 0 52px}
+  .reference-site-frame .site-footer{font-size:10px}
+  .reference-site-frame .writing-entry-topic{font-size:9px}
+  .reference-site-frame .writing-entry-summary{font-size:12px;line-height:1.8}
+  .reference-site-frame .writing-entry-meta{min-height:24px}
+  .reference-site-frame .writing-entry{grid-template-columns:34px minmax(0,1fr)}
+}
+
+@media(max-width:650px){
+  .writing-entry-topic{font-size:9px}
+  .writing-entry-summary{font-size:12px;line-height:1.8}
+  .writing-entry-meta{min-height:24px}
+  .writing-entry{grid-template-columns:34px minmax(0,1fr)}
+}
