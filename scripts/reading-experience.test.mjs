@@ -48,7 +48,7 @@ test('mobile essays improve body and source readability without changing the whi
   assert.match(mobile, /\.article-body\s*\{\s*font-size:\s*16px;\s*line-height:\s*1\.85;/)
   assert.match(mobile, /\.source-note li\s*\{\s*font-size:\s*13px;/)
   assert.match(mobile, /\.article-body \.research-date\s*\{\s*font-size:\s*12px;/)
-  assert.match(mobile, /min-height:\s*24px/)
+  assert.match(mobile, /\.article-body \.essay-figure\s*\{\s*margin:\s*26px 0 29px;\s*padding:\s*15px 0 12px;/)
   assert.match(css, /--background:\s*#fff/)
   assert.match(css, /color-scheme:\s*light/)
 })

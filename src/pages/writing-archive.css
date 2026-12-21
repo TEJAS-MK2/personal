@@ -1,0 +1,81 @@
+/* Search and topic controls for the editorial writing archive. */
+.writing-filter{
+  display:grid;
+  grid-template-columns:minmax(0,1fr) minmax(200px,.58fr) auto;
+  align-items:end;
+  gap:14px;
+  margin:34px 0 0;
+  padding-bottom:20px;
+  border-bottom:1px solid var(--line);
+}
+.writing-filter-field{display:grid;gap:9px;min-width:0}
+.writing-filter label{
+  color:var(--faint);
+  font:9px var(--mono);
+  letter-spacing:.12em;
+}
+.writing-filter input,
+.writing-filter select{
+  width:100%;
+  min-width:0;
+  height:46px;
+  padding:0 13px;
+  border:1px solid var(--line);
+  border-radius:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:12px var(--sans);
+  transition:border-color .18s ease,box-shadow .18s ease;
+}
+.writing-filter input::placeholder{color:var(--faint);opacity:1}
+.writing-filter input:focus-visible,
+.writing-filter select:focus-visible,
+.writing-filter-clear:focus-visible{
+  outline:2px solid var(--accent);
+  outline-offset:3px;
+}
+.writing-filter input:focus-visible,
+.writing-filter select:focus-visible{border-color:var(--accent)}
+.writing-filter-clear{
+  min-height:46px;
+  padding:0 15px;
+  border:1px solid var(--line);
+  border-radius:0;
+  background:var(--paper);
+  color:var(--ink);
+  font:9px var(--mono);
+  letter-spacing:.1em;
+  cursor:pointer;
+  transition:border-color .18s ease,color .18s ease;
+}
+.writing-filter-clear:hover{border-color:var(--accent);color:var(--accent)}
+.writing-results{
+  margin:18px 0 -28px;
+  color:var(--faint);
+  font:9px var(--mono);
+  letter-spacing:.08em;
+}
+.writing-empty{
+  padding:42px 14px;
+  border-bottom:1px solid var(--line);
+  color:var(--muted);
+  text-align:center;
+}
+.writing-empty p{margin:0 0 7px;color:var(--ink);font:500 23px var(--display)}
+.writing-empty span{font-size:12px;line-height:1.8}
+@media(max-width:650px){
+  .writing-filter{
+    grid-template-columns:1fr;
+    gap:13px;
+    margin-top:27px;
+    padding-bottom:17px;
+  }
+  .writing-filter-clear{width:max-content}
+  .writing-results{margin:16px 0 -18px}
+  .writing-empty{padding:34px 10px}
+}
+@media(prefers-reduced-motion:reduce){
+  .writing-filter input,
+  .writing-filter select,
+  .writing-filter-clear{transition:none}
+}

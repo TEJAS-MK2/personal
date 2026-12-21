@@ -1,4 +1,5 @@
-import type { ReactNode } from 'react'
+import { useMemo, useState, type ReactNode } from 'react'
+import './writing-archive.css'
 
 function PageIntro({ number, label, title, children }: { number: string; label: string; title: ReactNode; children?: ReactNode }) {
   return <header className="page-intro">
@@ -111,12 +112,53 @@ const writingEntries = [
 ]
 
 export function WritingPage() {
+  const [query, setQuery] = useState('')
+  const [activeTopic, setActiveTopic] = useState('ALL')
+  const topics = Array.from(new Set(writingEntries.map(entry => entry.topic)))
+  const filteredEntries = useMemo(() => {
+    const normalizedQuery = query.trim().toLocaleLowerCase()
+    return writingEntries.filter(entry => {
+      const matchesTopic = activeTopic === 'ALL' || entry.topic === activeTopic
+      const searchableText = `${entry.title} ${entry.topic} ${entry.summary}`.toLocaleLowerCase()
+      return matchesTopic && (!normalizedQuery || searchableText.includes(normalizedQuery))
+    })
+  }, [activeTopic, query])
+  const filtersActive = query.trim().length > 0 || activeTopic !== 'ALL'
+  const clearFilters = () => {
+    setQuery('')
+    setActiveTopic('ALL')
+  }
+
   return <div className="inner-page writing-page">
     <PageIntro number="03" label="FIELD NOTES / NINE ESSAYS" title={<>Ideas worth<br /><em>sitting with.</em></>}>
       <p>Writing about the systems we build, the tools we rely on, and the human questions that technology keeps bringing back. Each essay includes its sources so the argument can be checked, challenged, and followed further.</p>
     </PageIntro>
+    <div className="writing-filter" role="search" aria-label="Search published essays">
+      <div className="writing-filter-field">
+        <label htmlFor="writing-search">SEARCH THE ARCHIVE</label>
+        <input
+          id="writing-search"
+          type="search"
+          placeholder="Try “AI”, “interfaces”, or “judgement”"
+          value={query}
+          onChange={event => setQuery(event.target.value)}
+          autoComplete="off"
+        />
+      </div>
+      <div className="writing-filter-field">
+        <label htmlFor="writing-topic">FILTER BY TOPIC</label>
+        <select id="writing-topic" value={activeTopic} onChange={event => setActiveTopic(event.target.value)}>
+          <option value="ALL">All topics</option>
+          {topics.map(topic => <option key={topic} value={topic}>{topic}</option>)}
+        </select>
+      </div>
+      {filtersActive && <button className="writing-filter-clear" type="button" onClick={clearFilters}>CLEAR FILTERS</button>}
+    </div>
+    <p className="writing-results" role="status" aria-live="polite">
+      {filteredEntries.length} {filteredEntries.length === 1 ? 'essay' : 'essays'} {filtersActive ? 'found' : 'in the archive'}
+    </p>
     <ol className="writing-archive" aria-label="Published essays">
-      {writingEntries.map(entry => <li className="writing-archive-item" key={entry.number}>
+      {filteredEntries.length > 0 ? filteredEntries.map(entry => <li className="writing-archive-item" key={entry.number}>
         <a className="writing-entry" href={entry.href}>
           <span className="writing-entry-number">{entry.number}</span>
           <span className="writing-entry-copy">
@@ -126,7 +168,10 @@ export function WritingPage() {
           </span>
           <span className="writing-entry-meta"><time dateTime={entry.dateTime}>{entry.date}</time><span>{entry.time}</span><span className="writing-entry-arrow" aria-hidden="true">↗</span></span>
         </a>
-      </li>)}
+      </li>) : <li className="writing-empty">
+        <p>No essays match those filters.</p>
+        <span>Try another phrase or choose a different topic.</span>
+      </li>}
     </ol>
     <p className="page-footnote">Nine essays · Independently written · Research links included with each piece.</p>
   </div>
