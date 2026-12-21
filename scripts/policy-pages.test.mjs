@@ -84,3 +84,12 @@ test('terms and privacy use the homepage narrow sans-serif editorial layout rath
   assert.match(styles, /@media\(max-width:600px\)[\s\S]*?\.editorial-page\.legal-page/)
   assert.match(styles, /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.editorial-page\.legal-page/)
 })
+
+
+test('legal pages use the exact homepage white, text, muted, rule and link colours', () => {
+  const styles = read('../src/pages/editorial-pages.css')
+  assert.match(styles, /\.editorial-page\.legal-page\{\s*background:#fff;\s*color:#283445;/)
+  assert.match(styles, /\.editorial-page\.legal-page \.page-intro \.page-lede,\s*\.editorial-page\.legal-page \.legal-section-copy\{color:#465365}/)
+  assert.match(styles, /\.editorial-page\.legal-page \.legal-content,\s*\.editorial-page\.legal-page \.legal-section\{border-color:#e5e1d9}/)
+  assert.match(styles, /\.editorial-page\.legal-page \.legal-section-copy a\{\s*color:#4263a8;/)
+})
