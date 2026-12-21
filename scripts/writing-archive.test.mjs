@@ -42,3 +42,22 @@ test('each published essay has a research trail, research date, and reading meta
     assert.ok(footer.includes('href="/writing"'), slug + ' should link back to the writing archive')
   }
 })
+
+
+test('writing archive provides accessible search, topic filtering, and an honest empty state', () => {
+  assert.ok(archive.includes('id="writing-search"'), 'Search input needs a stable label target')
+  assert.ok(archive.includes('type="search"'), 'Search should use the native search input')
+  assert.ok(archive.includes('id="writing-topic"'), 'Topic filter needs a stable label target')
+  assert.ok(archive.includes('FILTER BY TOPIC'), 'Topic filter should be visibly labelled')
+  assert.ok(archive.includes('role="status" aria-live="polite"'), 'Result count should be announced politely')
+  assert.ok(archive.includes('entry.topic'), 'Topic options should come from published essay metadata')
+  assert.ok(archive.includes('No essays match those filters.'), 'Empty results should explain what happened')
+  assert.ok(archive.includes('clearFilters'), 'The archive should provide a way to reset filters')
+})
+
+test('writing archive search styling remains responsive and keyboard visible', () => {
+  const styles = read('../src/pages/writing-archive.css')
+  assert.match(styles, /@media\(max-width:650px\)/)
+  assert.match(styles, /:focus-visible/)
+  assert.match(styles, /prefers-reduced-motion:reduce/)
+})
