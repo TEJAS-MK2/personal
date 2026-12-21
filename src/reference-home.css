@@ -226,3 +226,5 @@ body:before{display:none}
   .reference-site-nav{gap:7px 14px;margin-bottom:24px;padding-bottom:13px}
   .reference-site-nav a{font-size:11px}
 }
+
+.reference-home .reference-name{margin-bottom:12px}
