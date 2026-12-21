@@ -30,6 +30,8 @@ jobs:
         run: npm audit --audit-level=high
       - name: Build for GitHub Pages
         run: npm run build
+      - name: Enforce production asset budgets
+        run: npm run audit:performance
       - name: Prepare direct GitHub Pages routes
         run: node scripts/prepare-pages.mjs
       - name: Smoke-test the production output

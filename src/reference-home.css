@@ -29,11 +29,20 @@ body{
 }
 .reference-name-row .reference-name{margin:0}
 .reference-name{
+  display:block;
   margin:0 0 23px;
+  padding:0;
+  border:0;
+  appearance:none;
+  background:transparent;
   color:var(--reference-muted);
+  font-family:inherit;
   font-size:14px;
   font-weight:500;
+  line-height:inherit;
   letter-spacing:.035em;
+  text-align:left;
+  cursor:pointer;
 }
 .reference-home h1{
   margin:0 0 25px;
@@ -119,7 +128,7 @@ body{
   color:var(--reference-muted);
   font-size:11px;
 }
-.reference-home a:focus-visible{
+.reference-home a:focus-visible,.reference-name:focus-visible{
   outline:2px solid var(--reference-accent);
   outline-offset:4px;
   border-radius:1px;
@@ -150,8 +159,7 @@ html,body{background:#fff}
 body:before{display:none}
 
 /* Secret playground — deliberately uses the site's existing white editorial palette. */
-.reference-name[role="button"]{cursor:pointer}
-.reference-name[role="button"]:focus-visible{outline:2px solid var(--reference-accent);outline-offset:4px}
+.reference-name:focus-visible{outline:2px solid var(--reference-accent);outline-offset:4px}
 .secret-backdrop{position:fixed;inset:0;z-index:1000;display:grid;place-items:center;padding:20px;background:rgba(25,34,47,.34);backdrop-filter:blur(5px);-webkit-backdrop-filter:blur(5px)}
 .secret-window{width:min(100%,560px);max-height:min(82vh,680px);overflow:auto;background:#fff;border:1px solid #e4e6e9;box-shadow:0 24px 80px rgba(20,30,45,.18);color:#283445;font-family:var(--reference-sans,Inter,Arial,sans-serif)}
 .secret-window-head{display:flex;justify-content:space-between;align-items:flex-start;padding:25px 27px 18px;border-bottom:1px solid #e8e8e8}

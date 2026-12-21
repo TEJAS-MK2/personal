@@ -58,13 +58,20 @@ for (const [route, title] of Object.entries(routeTitles)) {
   assert.ok(document.includes('property="og:title" content="' + title + '"'), '/' + route + '/ must have a route-specific social title')
 }
 
-assert.ok(cssAssets.length === 1, 'The site should ship one consolidated stylesheet')
+assert.ok(cssAssets.length >= 2, 'Homepage and interior-page styles should be emitted as separate CSS assets')
 assert.ok(jsAssets.length > 0, 'The app must emit JavaScript')
-const css = readFileSync(assetsPath + '/' + cssAssets[0], 'utf8')
-assert.ok(statSync(assetsPath + '/' + cssAssets[0]).size > 7000, 'The stylesheet must contain the complete design system')
+const css = cssAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
+const totalCssBytes = cssAssets.reduce((total, name) => total + statSync(assetsPath + '/' + name).size, 0)
+assert.ok(totalCssBytes > 7000, 'The emitted stylesheets must contain the complete design system')
 for (const selector of ['reference-home', 'reference-index-grid', 'reference-now', 'reference-connect']) {
   assert.ok(css.includes(selector), 'Missing design styling: ' + selector)
 }
+assert.ok(css.includes('editorial-page'), 'Interior-page styles must remain in the lazy-loaded stylesheet')
+const initialCssLinks = [...html.matchAll(/<link[^>]+href="([^"]+\.css)"/g)].map(match => match[1])
+assert.ok(initialCssLinks.length > 0, 'The homepage must load its own stylesheet')
+const initialCss = initialCssLinks.map(href => readFileSync('dist' + href, 'utf8')).join('\n')
+assert.ok(initialCss.includes('reference-home'), 'The homepage stylesheet must include its editorial design')
+assert.ok(!initialCss.includes('editorial-page'), 'The homepage must not eagerly download interior-page styles')
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
 assert.ok(js.includes('Building tools for the web'), 'The homepage must match the PIJUSH reference headline')
 assert.ok(!js.includes('Web applications'), 'The removed Building section must not appear on the homepage')

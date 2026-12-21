@@ -13,12 +13,17 @@ test('the shared site canvas stays pure white across every route', () => {
   assert.match(styles, /body:before\s*\{display:none\}/)
 })
 
-test('the mobile navigation exposes its expanded state and supports keyboard dismissal', () => {
+test('desktop navigation stays available to keyboard and assistive-technology users', () => {
   const shell = read('../src/components/SiteShell.tsx')
+  const styles = read('../src/mobbin-style.css')
   assert.match(shell, /aria-expanded=\{menuOpen\}/)
   assert.match(shell, /aria-controls="site-navigation"/)
-  assert.match(shell, /aria-hidden=\{!menuOpen\}/)
-  assert.match(shell, /tabIndex=\{menuOpen \? 0 : -1\}/)
+  assert.match(shell, /aria-current=\{pathname === item\.path \? 'page' : undefined\}/)
+  assert.doesNotMatch(shell, /aria-hidden=\{!menuOpen\}/)
+  assert.doesNotMatch(shell, /tabIndex=\{menuOpen \? 0 : -1\}/)
+  assert.match(styles, /\.main-nav\{display:flex/)
+  assert.match(styles, /\.main-nav\{[\s\S]*?display:none/)
+  assert.match(styles, /\.main-nav\.mobile-menu-open\{display:grid\}/)
   assert.match(shell, /event\.key === 'Escape'/)
   assert.match(shell, /menuButtonRef\.current\?\.focus\(\)/)
 })

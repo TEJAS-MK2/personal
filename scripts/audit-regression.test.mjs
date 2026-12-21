@@ -5,17 +5,20 @@ import { readFileSync, existsSync } from 'node:fs'
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
 const app = read('../src/App.tsx')
 const shell = read('../src/components/SiteShell.tsx')
+const router = read('../src/pages/RoutePages.tsx')
 const pages = read('../src/pages/Pages.tsx')
 const styles = read('../src/mobbin-style.css')
 const policies = read('../supabase/storage-policies.sql')
 const packageJson = JSON.parse(read('../package.json'))
 
 test('all published routes are explicitly routed and unknown routes resolve to not-found', () => {
+  for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact', '/terms', '/privacy']) {
+    assert.ok(router.includes(`'${route}'`), `Missing route ${route}`)
+  }
   for (const route of ['/about', '/experiments', '/writing', '/uses', '/now', '/contact']) {
-    assert.ok(app.includes(`'${route}'`), `Missing route ${route}`)
     assert.ok(shell.includes(`'${route}'`), `Missing navigation route ${route}`)
   }
-  assert.match(app, /return <NotFoundPage \/>/)
+  assert.match(router, /default: return <NotFoundPage \/>/)
 })
 
 test('Writing page metadata matches the direct-route document during client navigation', () => {

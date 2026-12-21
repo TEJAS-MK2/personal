@@ -44,10 +44,10 @@ export function SiteShell({ children, navigate, pathname = '/' }: { children: Re
         <span className="menu-toggle-lines" aria-hidden="true"><span /><span /></span>
         <span className="menu-toggle-label">MENU</span>
       </button>
-      <nav id="site-navigation" className={menuOpen ? 'main-nav mobile-menu-open' : 'main-nav'} aria-label="Main navigation" aria-hidden={!menuOpen}>
+      <nav id="site-navigation" className={menuOpen ? 'main-nav mobile-menu-open' : 'main-nav'} aria-label="Main navigation">
         <div className="nav-panel-heading"><span className="nav-panel-kicker">PIJUSH / PERSONAL</span><span className="nav-panel-caption">Explore the site</span></div>
         <div className="nav-panel-links">
-          {navigation.map((item, index) => <a key={item.path} href={item.path} aria-current={pathname === item.path ? 'page' : undefined} tabIndex={menuOpen ? 0 : -1} onClick={event => { handleNavigation(event, item.path); setMenuOpen(false) }}><span className="nav-link-index">0{index + 1}</span><span className="nav-link-label">{item.label}</span><span className="nav-link-arrow" aria-hidden="true">↗</span></a>)}
+          {navigation.map((item, index) => <a key={item.path} href={item.path} aria-current={pathname === item.path ? 'page' : undefined} onClick={event => { handleNavigation(event, item.path); setMenuOpen(false) }}><span className="nav-link-index">0{index + 1}</span><span className="nav-link-label">{item.label}</span><span className="nav-link-arrow" aria-hidden="true">↗</span></a>)}
         </div>
         <div className="nav-panel-footer"><span>STUDENT DEVELOPER</span><span>INDIA · 2026</span></div>
       </nav>

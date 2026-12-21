@@ -8,6 +8,7 @@ test('the reading library, not-found page, and legal pages use the homepage edit
   const pages = read('../src/pages/Pages.tsx')
   const styles = read('../src/pages/editorial-pages.css')
   const app = read('../src/App.tsx')
+  const routePages = read('../src/pages/RoutePages.tsx')
   const shell = read('../src/components/SiteShell.tsx')
 
   assert.match(pages, /className="inner-page editorial-page writing-page"/)
@@ -19,7 +20,8 @@ test('the reading library, not-found page, and legal pages use the homepage edit
   assert.match(styles, /--reference-rule/)
   assert.match(styles, /@media\(max-width:650px\)/)
   assert.match(styles, /@media\(prefers-reduced-motion:reduce\)/)
-  assert.match(app, /import '\.\/pages\/editorial-pages\.css'/)
+  assert.match(routePages, /import '\.\.\/mobbin-style\.css'/)
+  assert.match(routePages, /import '\.\/editorial-pages\.css'/)
   assert.match(shell, /href="\/terms">TERMS/)
   assert.match(shell, /href="\/privacy">PRIVACY/)
   assert.match(app, /href="\/terms">Terms &amp; Conditions/)
