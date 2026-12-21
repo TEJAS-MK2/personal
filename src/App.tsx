@@ -1,12 +1,8 @@
-import { useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
+import { lazy, Suspense, useEffect, useRef, useState, type FormEvent, type KeyboardEvent } from 'react'
 import { SiteShell } from './components/SiteShell'
-import {
-  AboutPage, ContactPage, ExperimentsPage, NotFoundPage,
-  WritingPage, UsesPage, NowPage, TermsPage, PrivacyPage,
-} from './pages/Pages'
-import './mobbin-style.css'
 import './reference-home.css'
-import './pages/editorial-pages.css'
+
+const RoutePages = lazy(() => import('./pages/RoutePages'))
 
 const knownRoutes = new Set(['/', '/about', '/experiments', '/writing', '/uses', '/now', '/contact', '/terms', '/privacy'])
 
@@ -33,7 +29,7 @@ function pageMetadata(path: string) {
 function ReferenceHome({ onSecretTap }: { onSecretTap: () => void }) {
   return <main className="reference-home">
     <header className="reference-introduction">
-      <p className="reference-name" onClick={onSecretTap} title="A small secret" role="button" tabIndex={0} onKeyDown={event => { if (event.key === "Enter" || event.key === " ") { event.preventDefault(); onSecretTap() } }}>Pijush Chakraborty</p>
+      <button type="button" className="reference-name" onClick={onSecretTap} title="A small secret" aria-label="Open the secret playground after five activations">Pijush Chakraborty</button>
       <h1>Building tools for the web<span>.</span></h1>
       <p className="reference-intro-copy">I’m a student developer interested in how technology becomes part of everyday life: the systems people depend on, the interfaces they make sense of, and the decisions that shape both. I like the work of taking an idea that is still indistinct and giving it a useful form. That means thinking about more than whether something runs. It means asking what problem it actually solves, what assumptions it makes, and whether its details make the experience clearer or more difficult.</p>
       <p className="reference-intro-copy">Most of my practical work is centred on the web, but the questions behind it are broader. I’m drawn to software architecture, interaction design, networks, and the small engineering choices that determine how a product behaves once it meets real people and imperfect conditions. I enjoy understanding how things fit together, tracing a problem beyond its visible symptoms, and improving an implementation without making it needlessly elaborate.</p>
@@ -166,9 +162,9 @@ function SecretPlayground({ onClose }: { onClose: () => void }) {
   return <div className="secret-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
     <section ref={dialogRef} className="secret-window" role="dialog" aria-modal="true" aria-labelledby="secret-title" tabIndex={-1} onKeyDown={onDialogKeyDown}>
       <header className="secret-window-head"><div><span className="secret-kicker">PIJUSH / AFTER HOURS</span><h2 id="secret-title">{mode === 'terminal' ? 'A little terminal.' : 'Odd one out.'}</h2></div><button className="secret-close" type="button" onClick={onClose} aria-label="Close secret playground">×</button></header>
-      <div className="secret-tabs" role="tablist" aria-label="Playground modes">
-        <button type="button" role="tab" aria-selected={mode === 'terminal'} className={mode === 'terminal' ? 'is-active' : ''} onClick={() => setMode('terminal')}>TERMINAL</button>
-        <button type="button" role="tab" aria-selected={mode === 'game'} className={mode === 'game' ? 'is-active' : ''} onClick={startGame}>TINY GAME</button>
+      <div className="secret-tabs" role="group" aria-label="Playground mode">
+        <button type="button" aria-pressed={mode === 'terminal'} className={mode === 'terminal' ? 'is-active' : ''} onClick={() => setMode('terminal')}>TERMINAL</button>
+        <button type="button" aria-pressed={mode === 'game'} className={mode === 'game' ? 'is-active' : ''} onClick={startGame}>TINY GAME</button>
       </div>
       {mode === 'terminal' ? <div className="secret-terminal">
         <div className="secret-output" aria-live="polite">{lines.map((line, index) => <p key={index + '-' + line}>{line}</p>)}</div>
@@ -223,18 +219,11 @@ export default function App() {
     setPath(next)
   }
 
-  const page = (() => {
-    if (path === '/') return <ReferenceHome onSecretTap={handleSecretTap} />
-    if (path === '/about') return <AboutPage />
-    if (path === '/experiments') return <ExperimentsPage />
-    if (path === '/writing') return <WritingPage />
-    if (path === '/uses') return <UsesPage />
-    if (path === '/now') return <NowPage />
-    if (path === '/contact') return <ContactPage />
-    if (path === '/terms') return <TermsPage />
-    if (path === '/privacy') return <PrivacyPage />
-    return <NotFoundPage />
-  })()
+  const page = path === '/'
+    ? <ReferenceHome onSecretTap={handleSecretTap} />
+    : <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
+        <RoutePages path={path} />
+      </Suspense>
 
   useEffect(() => {
     const onShortcut = (event: WindowEventMap['keydown']) => {
