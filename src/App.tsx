@@ -66,6 +66,15 @@ function ReferenceHome({ onSecretTap }: { onSecretTap: () => void }) {
 
 const gameSymbols = ['◆', '●', '▲', '■']
 const oddSymbols = ['✳', '✦', '◇', '⬟']
+
+const dialogFocusableSelector = 'a[href], button:not([disabled]), input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+
+function getDialogFocusableElements(dialog: HTMLElement) {
+  return Array.from(dialog.querySelectorAll<HTMLElement>(dialogFocusableSelector))
+    .filter(element => !element.hasAttribute('hidden')
+      && element.getAttribute('aria-hidden') !== 'true'
+      && element.getClientRects().length > 0)
+}
 function SecretPlayground({ onClose }: { onClose: () => void }) {
   const [mode, setMode] = useState<'terminal' | 'game'>('terminal')
   const [command, setCommand] = useState('')
@@ -77,6 +86,25 @@ function SecretPlayground({ onClose }: { onClose: () => void }) {
   const [feedback, setFeedback] = useState('Find the symbol that does not belong.')
   const inputRef = useRef<HTMLInputElement>(null)
   useEffect(() => { if (mode === 'terminal') inputRef.current?.focus() }, [mode])
+  const dialogRef = useRef<HTMLElement>(null)
+  useEffect(() => {
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    const previousActiveElement = document.activeElement instanceof HTMLElement ? document.activeElement : null
+    const previousBodyOverflow = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
+
+    const initialFocus = dialog.querySelector<HTMLElement>('#secret-command-input')
+      ?? getDialogFocusableElements(dialog)[0]
+      ?? dialog
+    initialFocus.focus()
+
+    return () => {
+      document.body.style.overflow = previousBodyOverflow
+      previousActiveElement?.focus()
+    }
+  }, [])
   const startGame = () => { setMode('game'); setFeedback('Find the symbol that does not belong.') }
   const runCommand = (event: FormEvent<HTMLFormElement>) => {
     event.preventDefault()
@@ -101,9 +129,38 @@ function SecretPlayground({ onClose }: { onClose: () => void }) {
     setOddIndex(Math.floor(Math.random() * 4))
     setOddSymbol(oddSymbols[Math.floor(Math.random() * oddSymbols.length)])
   }
-  const onDialogKeyDown = (event: KeyboardEvent<HTMLDivElement>) => { if (event.key === 'Escape') onClose() }
+  const onDialogKeyDown = (event: KeyboardEvent<HTMLElement>) => {
+    if (event.key === 'Escape') {
+      event.preventDefault()
+      onClose()
+      return
+    }
+    if (event.key !== 'Tab') return
+
+    const dialog = dialogRef.current
+    if (!dialog) return
+
+    const focusable = getDialogFocusableElements(dialog)
+    if (focusable.length === 0) {
+      event.preventDefault()
+      dialog.focus()
+      return
+    }
+
+    const first = focusable[0]
+    const last = focusable[focusable.length - 1]
+    const focusIsOutsideDialog = !dialog.contains(document.activeElement)
+
+    if (event.shiftKey && (document.activeElement === first || focusIsOutsideDialog)) {
+      event.preventDefault()
+      last.focus()
+    } else if (!event.shiftKey && (document.activeElement === last || focusIsOutsideDialog)) {
+      event.preventDefault()
+      first.focus()
+    }
+  }
   return <div className="secret-backdrop" onMouseDown={event => { if (event.target === event.currentTarget) onClose() }}>
-    <section className="secret-window" role="dialog" aria-modal="true" aria-labelledby="secret-title" onKeyDown={onDialogKeyDown}>
+    <section ref={dialogRef} className="secret-window" role="dialog" aria-modal="true" aria-labelledby="secret-title" tabIndex={-1} onKeyDown={onDialogKeyDown}>
       <header className="secret-window-head"><div><span className="secret-kicker">PIJUSH / AFTER HOURS</span><h2 id="secret-title">{mode === 'terminal' ? 'A little terminal.' : 'Odd one out.'}</h2></div><button className="secret-close" type="button" onClick={onClose} aria-label="Close secret playground">×</button></header>
       <div className="secret-tabs" role="tablist" aria-label="Playground modes">
         <button type="button" role="tab" aria-selected={mode === 'terminal'} className={mode === 'terminal' ? 'is-active' : ''} onClick={() => setMode('terminal')}>TERMINAL</button>
