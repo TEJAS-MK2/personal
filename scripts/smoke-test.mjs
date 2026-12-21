@@ -74,6 +74,9 @@ assert.ok(initialCss.includes('reference-home'), 'The homepage stylesheet must i
 assert.ok(!initialCss.includes('editorial-page'), 'The homepage must not eagerly download interior-page styles')
 const js = jsAssets.map(name => readFileSync(assetsPath + '/' + name, 'utf8')).join('\n')
 assert.ok(js.includes('Building tools for the web'), 'The homepage must match the PIJUSH reference headline')
+assert.ok(js.includes('Main navigation'), 'The homepage and interior pages must expose consistent primary navigation')
+assert.ok(js.includes('Pijush Chakraborty'), 'The shared interior header must use the homepage identity')
+
 assert.ok(!js.includes('Web applications'), 'The removed Building section must not appear on the homepage')
 assert.ok(!js.includes('>Building</h2>'), 'The removed Building heading must not appear on the homepage')
 for (const phrase of ['Pijush', 'systems people depend on', 'independent judgement', 'strengthening the fundamentals', 'Will AI end the world before 2030?', 'Are we still thinking for ourselves?', 'The future of intelligence is not a contest', 'Understanding technology, not just using it', 'The quiet responsibility of building software', 'The Internet Is Becoming Less Human', 'github.com/TEJAS-MK2']) {
