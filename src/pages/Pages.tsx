@@ -146,7 +146,7 @@ function readReadingProgress(): ReadingProgressMap {
 }
 
 function entrySlug(href: string) {
-  return href.split('/').pop()?.replace(/\\.html$/, '') || ''
+  return href.split('/').pop()?.replace(/\.html$/, '') || ''
 }
 
 export function WritingPage() {
@@ -190,7 +190,7 @@ export function WritingPage() {
 
   const continueEntry = useMemo(() => writingEntries
     .map(entry => ({ entry, progress: readingProgress[entrySlug(entry.href)] }))
-    .filter(item => item.progress && item.progress.percent >= 3 && item.progress.percent < 100)
+    .filter((item): item is { entry: (typeof writingEntries)[number]; progress: ReadingProgressRecord } => Boolean(item.progress && item.progress.percent >= 3 && item.progress.percent < 100))
     .sort((a, b) => b.progress.updatedAt - a.progress.updatedAt)[0], [readingProgress])
 
   const filtersActive = query.trim().length > 0 || activeTopic !== 'ALL' || savedOnly
