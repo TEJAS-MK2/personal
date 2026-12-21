@@ -345,7 +345,7 @@ function LegalSection({ number, title, children }: { number: string; title: stri
 
 export function TermsPage() {
   return <div className="inner-page editorial-page legal-page">
-    <PageIntro number="07" label="TERMS & CONDITIONS" title={<>A few ground rules.<br /><em>Nothing complicated.</em>}>
+    <PageIntro number="07" label="TERMS & CONDITIONS" title={<>A few ground rules.<br /><em>Nothing complicated.</em></>}>
       <p>These terms explain the basic conditions for using this personal website and reading the material published here.</p>
     </PageIntro>
     <p className="legal-updated">LAST UPDATED · 21 DECEMBER 2026</p>
@@ -381,7 +381,7 @@ export function TermsPage() {
 
 export function PrivacyPage() {
   return <div className="inner-page editorial-page legal-page">
-    <PageIntro number="08" label="PRIVACY POLICY" title={<>What this site stores.<br /><em>And what it doesn’t.</em>}>
+    <PageIntro number="08" label="PRIVACY POLICY" title={<>What this site stores.<br /><em>And what it doesn’t.</em></>}>
       <p>This page explains what happens when you browse the site and use the optional reading-library features.</p>
     </PageIntro>
     <p className="legal-updated">LAST UPDATED · 21 DECEMBER 2026</p>
