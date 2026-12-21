@@ -91,7 +91,7 @@ const expectedEssays = [
   "understanding-technology.html",
   "what-a-good-interface-leaves-out.html"
 ]
-const actualEssays = readdirSync('dist/writing').filter(name => name.endsWith('.html')).sort()
+const actualEssays = readdirSync('dist/writing').filter(name => name.endsWith('.html') && name !== 'index.html').sort()
 assert.deepEqual(actualEssays, [...expectedEssays].sort(), 'Production must contain exactly the nine published essays')
 assert.ok(existsSync('dist/sitemap.xml'), 'The generated sitemap must be copied to production')
 const sitemap = readFileSync('dist/sitemap.xml', 'utf8')
