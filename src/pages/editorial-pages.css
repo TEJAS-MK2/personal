@@ -536,3 +536,30 @@
 @media(prefers-reduced-motion:reduce){
   .editorial-page.legal-page a{transition:none}
 }
+
+
+/* Exact homepage palette lock — legal routes must not introduce their own colours. */
+.editorial-page.legal-page{
+  background:#fff;
+  color:#283445;
+}
+.editorial-page.legal-page .page-intro>.eyebrow,
+.editorial-page.legal-page .legal-updated,
+.editorial-page.legal-page .legal-section-number,
+.editorial-page.legal-page .page-footnote{color:#667383}
+.editorial-page.legal-page .page-intro h1,
+.editorial-page.legal-page .legal-section-content h2,
+.editorial-page.legal-page .legal-section-copy code{color:#283445}
+.editorial-page.legal-page .page-intro .page-lede,
+.editorial-page.legal-page .legal-section-copy{color:#465365}
+.editorial-page.legal-page .legal-content,
+.editorial-page.legal-page .legal-section{border-color:#e5e1d9}
+.editorial-page.legal-page .legal-section-copy a{
+  color:#4263a8;
+  text-decoration-color:#b7c2d5;
+}
+.editorial-page.legal-page .legal-section-copy a:hover{
+  color:#263f72;
+  text-decoration-color:#4263a8;
+}
+.editorial-page.legal-page .legal-section-copy code{background:#fff}
