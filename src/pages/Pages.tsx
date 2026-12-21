@@ -158,12 +158,20 @@ export function WritingPage() {
   const topics = Array.from(new Set(writingEntries.map(entry => entry.topic)))
 
   useEffect(() => {
+    const refreshLibrary = () => {
+      setBookmarks(readBookmarks())
+      setReadingProgress(readReadingProgress())
+    }
     const syncLibrary = (event: StorageEvent) => {
       if (event.key === null || event.key === BOOKMARKS_KEY) setBookmarks(readBookmarks())
       if (event.key === null || event.key === PROGRESS_KEY) setReadingProgress(readReadingProgress())
     }
     window.addEventListener('storage', syncLibrary)
-    return () => window.removeEventListener('storage', syncLibrary)
+    window.addEventListener('pageshow', refreshLibrary)
+    return () => {
+      window.removeEventListener('storage', syncLibrary)
+      window.removeEventListener('pageshow', refreshLibrary)
+    }
   }, [])
 
   const toggleBookmark = (slug: string) => {
