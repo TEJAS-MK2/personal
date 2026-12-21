@@ -777,3 +777,10 @@ body:before{opacity:.13;background-size:9px 9px}
   .reference-site-frame .writing-entry-meta{min-height:24px}
   .reference-site-frame .writing-entry{grid-template-columns:34px minmax(0,1fr)}
 }
+
+@media(max-width:650px){
+  .writing-entry-topic{font-size:9px}
+  .writing-entry-summary{font-size:12px;line-height:1.8}
+  .writing-entry-meta{min-height:24px}
+  .writing-entry{grid-template-columns:34px minmax(0,1fr)}
+}
