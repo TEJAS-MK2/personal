@@ -399,3 +399,140 @@
   .editorial-page .writing-continue-link,
   .editorial-page .writing-bookmark{transition:none}
 }
+
+
+/*
+ * Legal pages: use the same quiet, narrow editorial language as the homepage.
+ * Keep this block last so the previous interior-page system cannot leak through.
+ */
+.editorial-page.legal-page{
+  box-sizing:border-box;
+  width:min(calc(100% - 48px),640px);
+  max-width:640px;
+  margin:0 auto;
+  padding:96px 0 46px;
+  color:var(--reference-text,#283445);
+  font-family:var(--reference-sans,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif);
+}
+.editorial-page.legal-page .page-intro{
+  display:block;
+  max-width:none;
+  min-height:0;
+  padding:0;
+  border:0;
+}
+.editorial-page.legal-page .page-intro>.eyebrow{
+  display:block;
+  margin:0 0 18px;
+  color:var(--reference-muted,#667383);
+  font:600 11px/1.5 var(--reference-sans,Inter,Arial,sans-serif);
+  letter-spacing:.12em;
+}
+.editorial-page.legal-page .page-intro>.eyebrow>span{
+  margin-right:9px;
+  color:var(--reference-accent,#4263a8);
+}
+.editorial-page.legal-page .page-folio{display:none}
+.editorial-page.legal-page .page-intro h1{
+  max-width:620px;
+  margin:0 0 24px;
+  color:var(--reference-text,#283445);
+  font:500 clamp(28px,5vw,35px)/1.24 var(--reference-sans,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif);
+  letter-spacing:-.055em;
+}
+.editorial-page.legal-page .page-intro h1 em{
+  color:inherit;
+  font-family:inherit;
+  font-style:normal;
+  font-weight:400;
+}
+.editorial-page.legal-page .page-intro .page-lede{
+  max-width:620px;
+  margin:0;
+  color:#465365;
+  font:400 15px/1.9 var(--reference-sans,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif);
+}
+.editorial-page.legal-page .page-intro .page-lede p{margin:0}
+.editorial-page.legal-page .legal-updated{
+  margin:25px 0 0;
+  color:var(--reference-muted,#667383);
+  font:500 10px/1.7 var(--reference-sans,Inter,Arial,sans-serif);
+  letter-spacing:.1em;
+}
+.editorial-page.legal-page .legal-content{
+  margin:27px 0 0;
+  border-top:1px solid var(--reference-rule,#e5e1d9);
+}
+.editorial-page.legal-page .legal-section{
+  display:block;
+  padding:23px 0 24px;
+  border-bottom:1px solid var(--reference-rule,#e5e1d9);
+}
+.editorial-page.legal-page .legal-section-number{
+  display:block;
+  margin:0 0 8px;
+  padding:0;
+  color:var(--reference-muted,#667383);
+  font:600 10px/1.5 var(--reference-sans,Inter,Arial,sans-serif);
+  letter-spacing:.1em;
+}
+.editorial-page.legal-page .legal-section-number::before{content:"SECTION "}
+.editorial-page.legal-page .legal-section-content h2{
+  margin:0 0 10px;
+  color:var(--reference-text,#283445);
+  font:500 18px/1.4 var(--reference-sans,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif);
+  letter-spacing:-.025em;
+}
+.editorial-page.legal-page .legal-section-copy{
+  max-width:620px;
+  color:#465365;
+  font:400 14px/1.9 var(--reference-sans,Inter,"Helvetica Neue",Helvetica,Arial,sans-serif);
+}
+.editorial-page.legal-page .legal-section-copy p{margin:0 0 13px}
+.editorial-page.legal-page .legal-section-copy p:last-child{margin-bottom:0}
+.editorial-page.legal-page .legal-section-copy a{
+  color:var(--reference-accent,#4263a8);
+  text-decoration:underline;
+  text-decoration-color:#b7c2d5;
+  text-decoration-thickness:1px;
+  text-underline-offset:3px;
+}
+.editorial-page.legal-page .legal-section-copy a:hover{
+  color:#263f72;
+  text-decoration-color:var(--reference-accent,#4263a8);
+}
+.editorial-page.legal-page .legal-section-copy code{
+  overflow-wrap:anywhere;
+  padding:1px 3px;
+  background:#f4f5f7;
+  color:var(--reference-text,#283445);
+  font:11px ui-monospace,SFMono-Regular,Menlo,monospace;
+}
+.editorial-page.legal-page .page-footnote{
+  max-width:620px;
+  margin:23px 0 0;
+  color:var(--reference-muted,#667383);
+  font:400 11px/1.8 var(--reference-sans,Inter,Arial,sans-serif);
+}
+@media(max-width:600px){
+  .editorial-page.legal-page{
+    width:min(calc(100% - 40px),640px);
+    padding:62px 0 42px;
+  }
+  .editorial-page.legal-page .page-intro h1{
+    margin-bottom:21px;
+    font-size:clamp(28px,7vw,34px);
+  }
+  .editorial-page.legal-page .page-intro .page-lede{
+    font-size:14px;
+    line-height:1.85;
+  }
+  .editorial-page.legal-page .legal-updated{margin-top:21px;font-size:9px}
+  .editorial-page.legal-page .legal-content{margin-top:23px}
+  .editorial-page.legal-page .legal-section{padding:20px 0 21px}
+  .editorial-page.legal-page .legal-section-content h2{font-size:17px}
+  .editorial-page.legal-page .legal-section-copy{font-size:13px;line-height:1.85}
+}
+@media(prefers-reduced-motion:reduce){
+  .editorial-page.legal-page a{transition:none}
+}

@@ -72,3 +72,15 @@ test('the contact page and homepage expose consistent public contact routes', ()
   assert.match(pages, /href="https:\/\/github\.com\/TEJAS-MK2"/)
   assert.match(app, /href="mailto:omarchyhyprland@gmail\.com"/)
 })
+
+
+test('terms and privacy use the homepage narrow sans-serif editorial layout rather than legacy interior cards', () => {
+  const styles = read('../src/pages/editorial-pages.css')
+  assert.match(styles, /\.editorial-page\.legal-page\{[\s\S]*?width:min\(calc\(100% - 48px\),640px\)/)
+  assert.match(styles, /\.editorial-page\.legal-page \.page-intro h1\{[\s\S]*?var\(--reference-sans/)
+  assert.match(styles, /\.editorial-page\.legal-page \.page-folio\{display:none\}/)
+  assert.match(styles, /\.editorial-page\.legal-page \.legal-section\{\s*display:block/)
+  assert.match(styles, /\.editorial-page\.legal-page \.legal-section-content h2\{[\s\S]*?var\(--reference-sans/)
+  assert.match(styles, /@media\(max-width:600px\)[\s\S]*?\.editorial-page\.legal-page/)
+  assert.match(styles, /@media\(prefers-reduced-motion:reduce\)[\s\S]*?\.editorial-page\.legal-page/)
+})
