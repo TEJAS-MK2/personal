@@ -93,3 +93,21 @@ test('legal pages use the exact homepage white, text, muted, rule and link colou
   assert.match(styles, /\.editorial-page\.legal-page \.legal-content,\s*\.editorial-page\.legal-page \.legal-section\{border-color:#e5e1d9}/)
   assert.match(styles, /\.editorial-page\.legal-page \.legal-section-copy a\{\s*color:#4263a8;/)
 })
+
+test('interior routes and standalone essays inherit the homepage editorial design tokens', () => {
+  const shellStyles = read('../src/mobbin-style.css')
+  const editorialStyles = read('../src/pages/editorial-pages.css')
+  const articleStyles = read('../public/styles.css')
+  for (const [styles, selectors] of [
+    [shellStyles, ['.reference-site-frame .inner-page .page-intro h1', '.reference-site-frame .inner-page .page-lede', '.reference-site-frame .inner-page .contact-destination']],
+    [editorialStyles, ['.reference-site-frame .editorial-page .page-intro h1', '.reference-site-frame .editorial-page .writing-entry-title']],
+    [articleStyles, ['.article-header h1', '.article-body', '.related-reading-link strong']],
+  ]) {
+    for (const selector of selectors) assert.ok(styles.includes(selector), 'Missing shared editorial rule: ' + selector)
+  }
+  assert.match(shellStyles, /color:#283445/)
+  assert.match(shellStyles, /color:#465365/)
+  assert.match(shellStyles, /border-color:#e5e1d9/)
+  assert.match(editorialStyles, /font:500 clamp\(28px,5vw,35px\)\/1\.24 Inter/)
+  assert.match(articleStyles, /width:min\(100% - 48px,640px\)/)
+})

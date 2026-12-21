@@ -421,3 +421,77 @@ a:hover{color:#263f72;text-decoration-color:#4263a8}
 .article-body a:hover{color:#263f72;text-decoration-color:#4263a8}
 .article-footer .copyright{color:#667383}
 .source-note{border-color:#e5e1d9}
+
+/* Standalone essays share the homepage's 640px, white, sans-serif reading system. */
+.page{
+  width:min(100% - 48px,640px);
+  padding:96px 0 46px;
+}
+.article-nav{
+  margin:0 0 28px;
+  color:#667383;
+  font:12px/1.6 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.article-nav a{color:#667383}
+.article-nav a:hover{color:#4263a8}
+.article-header{margin-bottom:27px}
+.article-meta{
+  color:#667383;
+  font:10px/1.7 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:.08em;
+}
+.article-header h1{
+  max-width:620px;
+  margin:0 0 18px;
+  color:#283445;
+  font:500 clamp(28px,5vw,35px)/1.24 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.055em;
+}
+.article-dek{
+  max-width:620px;
+  color:#465365;
+  font:400 15px/1.9 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.article-byline{
+  color:#667383;
+  font:11px/1.7 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.article-body{
+  max-width:620px;
+  color:#465365;
+  font:400 15px/1.9 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.article-body h2{
+  margin:34px 0 12px;
+  color:#283445;
+  font:500 19px/1.45 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:-.025em;
+}
+.source-note{border-color:#e5e1d9}
+.article-body .source-note h2{color:#667383}
+.article-body .research-date{color:#667383}
+.article-footer{
+  border-color:#e5e1d9;
+  color:#667383;
+  font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.related-reading{border-color:#e5e1d9}
+.related-reading-label,.related-reading-topic,.related-reading-summary{color:#667383}
+.related-reading-heading,
+.related-reading-link strong{
+  color:#283445;
+  font-family:Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.related-reading-link{border-color:#e5e1d9}
+.related-reading-link:hover{border-color:#4263a8;background:#fff}
+.related-reading-arrow{color:#4263a8}
+.reading-progress::-webkit-progress-value,
+.reading-progress::-moz-progress-bar{background:#4263a8}
+@media(max-width:600px){
+  .page{width:min(100% - 40px,640px);padding-top:62px}
+  .article-nav{margin-bottom:25px}
+  .article-header h1{font-size:clamp(28px,7vw,34px)}
+  .article-dek{font-size:14px;line-height:1.85}
+  .article-body{font-size:15px;line-height:1.9}
+  .article-body h2{font-size:18px}
+}
