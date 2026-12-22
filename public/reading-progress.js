@@ -39,6 +39,7 @@
   }
 
   const saveProgress = () => {
+    currentPercentage = getPercentage()
     const percent = currentPercentage >= 99 ? 100 : Math.floor(currentPercentage)
     if (percent <= highestSaved || (percent < 99 && percent - highestSaved < 2)) return
 

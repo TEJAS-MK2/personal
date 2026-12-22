@@ -240,7 +240,7 @@ export function WritingPage() {
       <div className="writing-continue-copy">
         <p className="writing-continue-label">PICK UP WHERE YOU LEFT OFF</p>
         <h2 id="writing-continue-title">{continueEntry.entry.title}</h2>
-        <p>{continueEntry.progress.percent}% read · about {Math.max(1, Math.ceil(continueEntry.entry.minutes * (100 - continueEntry.progress.percent) / 100))} min remaining</p>
+        <p>{Math.round(continueEntry.progress.percent)}% read · about {Math.max(1, Math.ceil(continueEntry.entry.minutes * (100 - continueEntry.progress.percent) / 100))} min remaining</p>
         <div className="writing-progress-track" role="progressbar" aria-label={`Reading progress for ${continueEntry.entry.title}`} aria-valuemin={0} aria-valuemax={100} aria-valuenow={Math.round(continueEntry.progress.percent)}>
           <span style={{ width: `${continueEntry.progress.percent}%` }} />
         </div>
