@@ -214,14 +214,33 @@ export default function App() {
     setMeta('meta[property="og:description"]', metadata.description)
     setMeta('meta[name="twitter:title"]', metadata.title)
     setMeta('meta[name="twitter:description"]', metadata.description)
-    setMeta('meta[property="og:url"]', window.location.origin + path)
+    const url = window.location.origin + path
+    const ogUrl = document.querySelector<HTMLMetaElement>('meta[property="og:url"]')
     const canonical = document.querySelector<HTMLLinkElement>('link[rel="canonical"]')
-    if (canonical) canonical.href = window.location.origin + path
+    if (metadata.indexable) {
+      if (ogUrl) ogUrl.content = url
+      else {
+        const meta = document.createElement('meta')
+        meta.setAttribute('property', 'og:url')
+        meta.content = url
+        document.head.appendChild(meta)
+      }
+      if (canonical) canonical.href = url
+      else {
+        const link = document.createElement('link')
+        link.rel = 'canonical'
+        link.href = url
+        document.head.appendChild(link)
+      }
+    } else {
+      ogUrl?.remove()
+      canonical?.remove()
+    }
     window.scrollTo({ top: 0, behavior: 'instant' })
   }, [path])
 
   const navigate = (nextPath: string) => {
-    const next = nextPath.startsWith('/') ? nextPath : '/' + nextPath
+    const next = (nextPath.startsWith('/') ? nextPath : '/' + nextPath).replace(/\/+$/, '') || '/'
     if (next === path) return
     window.history.pushState({}, '', next)
     setPath(next)
