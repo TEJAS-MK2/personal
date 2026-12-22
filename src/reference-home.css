@@ -193,38 +193,3 @@ body:before{display:none}
 .secret-game-tile:focus-visible,.secret-close:focus-visible,.secret-tabs button:focus-visible,.secret-command button:focus-visible,.secret-game-reset:focus-visible{outline:2px solid #4263a8;outline-offset:3px}
 @media(max-width:520px){.secret-backdrop{padding:12px}.secret-window-head{padding:21px 19px 16px}.secret-tabs{padding:0 19px}.secret-terminal,.secret-game{padding:20px 19px 23px}.secret-window-foot{padding:11px 19px;font-size:8px}.secret-output{min-height:145px}}
 @media(prefers-reduced-motion:reduce){.secret-game-tile{transition:none}}
-
-
-/* Shared navigation: the same quiet editorial language on the homepage and every route. */
-.reference-site-nav{
-  display:flex;
-  flex-wrap:wrap;
-  align-items:center;
-  gap:8px 18px;
-  margin:0 0 28px;
-  padding:0 0 16px;
-  border-bottom:1px solid var(--reference-rule);
-}
-.reference-site-nav a{
-  color:var(--reference-muted);
-  font-size:12px;
-  line-height:1.6;
-  text-decoration:none;
-  text-underline-offset:4px;
-}
-.reference-site-nav a:hover,
-.reference-site-nav a[aria-current="page"]{
-  color:var(--reference-accent);
-  text-decoration:underline;
-  text-decoration-color:#b7c2d5;
-}
-.reference-site-nav a:focus-visible{
-  outline:2px solid var(--reference-accent);
-  outline-offset:4px;
-}
-@media(max-width:600px){
-  .reference-site-nav{gap:7px 14px;margin-bottom:24px;padding-bottom:13px}
-  .reference-site-nav a{font-size:11px}
-}
-
-.reference-home .reference-name{margin-bottom:12px}

@@ -74,7 +74,7 @@
 .editorial-page .writing-filter input,
 .editorial-page .writing-filter select{
   height:43px;
-  border:1px solid #dedfe3;
+  border:1px solid #e5e1d9;
   background:#fff;
   color:var(--reference-text,#283445);
   font:12px var(--reference-sans,Inter,Arial,sans-serif);
@@ -89,7 +89,7 @@
 .editorial-page .writing-filter-clear,
 .editorial-page .writing-saved-filter{
   min-height:43px;
-  border:1px solid #dedfe3;
+  border:1px solid #e5e1d9;
   background:#fff;
   color:var(--reference-text,#283445);
   font:9px var(--mono,monospace);
@@ -100,7 +100,7 @@
 .editorial-page .writing-saved-filter.is-active{
   border-color:var(--reference-accent,#4263a8);
   color:var(--reference-accent,#4263a8);
-  background:#f7f9fc;
+  background:#fff;
 }
 .editorial-page .writing-results{
   margin:18px 0 0;
@@ -125,18 +125,18 @@
   letter-spacing:-.025em;
 }
 .editorial-page .writing-continue-copy>p:not(.writing-continue-label){
-  color:#586477;
+  color:#465365;
   font-size:12px;
 }
 .editorial-page .writing-continue-link{
   min-height:40px;
-  border:1px solid #d7dce5;
+  border:1px solid #e5e1d9;
   color:var(--reference-accent,#4263a8);
   font:9px var(--mono,monospace);
   letter-spacing:.08em;
 }
 .editorial-page .writing-continue-link:hover{border-color:var(--reference-accent,#4263a8)}
-.editorial-page .writing-progress-track{height:3px;background:#e9ebef}
+.editorial-page .writing-progress-track{height:3px;background:#e5e1d9}
 .editorial-page .writing-progress-track>span{background:var(--reference-accent,#4263a8)}
 .editorial-page .writing-archive{
   margin:18px 0 0;
@@ -162,7 +162,7 @@
 .editorial-page .writing-entry:hover{padding-left:0;background:transparent}
 .editorial-page .writing-entry-number{
   padding-top:3px;
-  color:#9a765f;
+  color:#667383;
   font:9px var(--mono,monospace);
 }
 .editorial-page .writing-entry-copy{gap:6px}
@@ -178,7 +178,7 @@
   letter-spacing:-.02em;
 }
 .editorial-page .writing-entry-summary{
-  color:#586477;
+  color:#465365;
   font-size:12px;
   line-height:1.75;
 }
@@ -228,7 +228,7 @@
 .editorial-page .writing-empty{
   padding:35px 12px;
   border-bottom:0;
-  color:#586477;
+  color:#465365;
   text-align:left;
 }
 .editorial-page .writing-empty p{
@@ -260,7 +260,7 @@
 }
 .legal-section-number{
   padding-top:4px;
-  color:#9a765f;
+  color:#667383;
   font:9px var(--mono,monospace);
 }
 .legal-section-content h2{
@@ -287,7 +287,7 @@
 .legal-section-copy code{
   overflow-wrap:anywhere;
   padding:1px 3px;
-  background:#f4f5f7;
+  background:#fff;
   color:var(--reference-text,#283445);
   font:11px var(--mono,monospace);
 }
@@ -504,7 +504,7 @@
 .editorial-page.legal-page .legal-section-copy code{
   overflow-wrap:anywhere;
   padding:1px 3px;
-  background:#f4f5f7;
+  background:#fff;
   color:var(--reference-text,#283445);
   font:11px ui-monospace,SFMono-Regular,Menlo,monospace;
 }
