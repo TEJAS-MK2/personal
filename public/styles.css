@@ -484,7 +484,12 @@ a:hover{color:#263f72;text-decoration-color:#4263a8}
 }
 .related-reading-link{border-color:#e5e1d9}
 .related-reading-link:hover{border-color:#4263a8;background:#fff}
+.related-reading-link:focus-visible{outline:2px solid #4263a8;outline-offset:4px}
 .related-reading-arrow{color:#4263a8}
+h1 span,.article-header h1 span{color:#d8a18a}
+::selection{background:#dce4f2;color:#23334e}
+a:focus-visible{outline:2px solid #4263a8;outline-offset:4px}
+.reading-progress{color:#4263a8}
 .reading-progress::-webkit-progress-value,
 .reading-progress::-moz-progress-bar{background:#4263a8}
 @media(max-width:600px){

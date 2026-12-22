@@ -30,14 +30,6 @@ function ReferenceHome({ onSecretTap }: { onSecretTap: () => void }) {
   return <main className="reference-home">
     <header className="reference-introduction">
       <button type="button" className="reference-name" onClick={onSecretTap} title="A small secret" aria-label="Open the secret playground after five activations">Pijush Chakraborty</button>
-      <nav className="reference-site-nav" aria-label="Main navigation">
-        <a href="/about">About</a>
-        <a href="/experiments">Interests</a>
-        <a href="/writing">Writing</a>
-        <a href="/uses">Uses</a>
-        <a href="/now">Now</a>
-        <a href="/contact">Contact</a>
-      </nav>
       <h1>Building tools for the web<span>.</span></h1>
       <p className="reference-intro-copy">I’m a student developer interested in how technology becomes part of everyday life: the systems people depend on, the interfaces they make sense of, and the decisions that shape both. I like the work of taking an idea that is still indistinct and giving it a useful form. That means thinking about more than whether something runs. It means asking what problem it actually solves, what assumptions it makes, and whether its details make the experience clearer or more difficult.</p>
       <p className="reference-intro-copy">Most of my practical work is centred on the web, but the questions behind it are broader. I’m drawn to software architecture, interaction design, networks, and the small engineering choices that determine how a product behaves once it meets real people and imperfect conditions. I enjoy understanding how things fit together, tracing a problem beyond its visible symptoms, and improving an implementation without making it needlessly elaborate.</p>

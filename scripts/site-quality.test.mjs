@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict'
-import { readFileSync, readdirSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync } from 'node:fs'
 import test from 'node:test'
 
 const read = path => readFileSync(new URL(path, import.meta.url), 'utf8')
@@ -209,3 +209,34 @@ test('every published essay includes a social image and matching BlogPosting ima
     assert.ok(schema.image.startsWith('https://d2ol7oe51mr4n9.cloudfront.net/'), slug)
   }
 })
+
+test('homepage omits the top navigation bar while keeping its editorial spacing', () => {
+  const app = read('../src/App.tsx')
+  const homeCss = read('../src/reference-home.css')
+  assert.doesNotMatch(app, /reference-site-nav/)
+  assert.doesNotMatch(homeCss, /\.reference-site-nav/)
+})
+
+test('interior routes, standalone essays, SVGs, and favicons stay aligned to the homepage palette', () => {
+  const shellCss = read('../src/mobbin-style.css')
+  const essayCss = read('../public/styles.css')
+  const editorialCss = read('../src/pages/editorial-pages.css')
+  const faviconSvg = read('../public/favicon.svg')
+
+  assert.ok(shellCss.includes('::selection{background:#dce4f2;color:#23334e}'))
+  assert.ok(shellCss.includes('.reference-site-frame .inner-page .page-intro{\n  display:block;\n}'))
+  assert.ok(shellCss.includes('.reference-site-frame .nav-link-label{'))
+  assert.ok(essayCss.includes('::selection{background:#dce4f2;color:#23334e}'))
+  assert.ok(essayCss.includes('h1 span,.article-header h1 span{color:#d8a18a}'))
+  assert.ok(essayCss.includes('.reading-progress{color:#4263a8}'))
+  assert.doesNotMatch(editorialCss, /#dedfe3|#f7f9fc|#586477|#d7dce5|#e9ebef|#9a765f|#f4f5f7/)
+  assert.match(faviconSvg, /#283445/)
+  assert.match(faviconSvg, /#d8a18a/)
+  assert.doesNotMatch(faviconSvg, /#090a0d|#b6f36b|#8b7cff/)
+  assert.ok(existsSync(new URL('../public/favicon.ico', import.meta.url)))
+  for (const slug of publishedEssays) {
+    const html = read(`../public/writing/${slug}.html`)
+    assert.ok(html.includes('%23283445'), `${slug}: inline favicon should use homepage ink color`)
+  }
+})
+
