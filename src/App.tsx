@@ -11,6 +11,10 @@ function readPath() {
   return path || '/'
 }
 
+if (typeof window !== 'undefined' && readPath() !== '/') {
+  void import('./pages/RoutePages')
+}
+
 function pageMetadata(path: string) {
   const metadata: Record<string, { title: string; description: string }> = {
     '/': { title: 'Pijush Chakraborty', description: 'Pijush Chakraborty writes about software, technology, design, and the human questions that accompany building for the web.' },
@@ -26,15 +30,15 @@ function pageMetadata(path: string) {
   return { ...(metadata[path] ?? { title: 'Page not found — Pijush Chakraborty', description: 'This page could not be found.' }), indexable: knownRoutes.has(path) }
 }
 
-function ReferenceHome({ onSecretTap }: { onSecretTap: () => void }) {
+function ReferenceHome({ onSecretTap, onNavigate }: { onSecretTap: () => void; onNavigate: (path: string) => void }) {
   return <main className="reference-home">
-    <header className="reference-introduction">
+    <div className="reference-introduction">
       <button type="button" className="reference-name" onClick={onSecretTap} title="A small secret" aria-label="Open the secret playground after five activations">Pijush Chakraborty</button>
-      <h1>Building tools for the web<span>.</span></h1>
+      <h1>Building tools for the web<span aria-hidden="true">.</span></h1>
       <p className="reference-intro-copy">I’m a student developer interested in how technology becomes part of everyday life: the systems people depend on, the interfaces they make sense of, and the decisions that shape both. I like the work of taking an idea that is still indistinct and giving it a useful form. That means thinking about more than whether something runs. It means asking what problem it actually solves, what assumptions it makes, and whether its details make the experience clearer or more difficult.</p>
       <p className="reference-intro-copy">Most of my practical work is centred on the web, but the questions behind it are broader. I’m drawn to software architecture, interaction design, networks, and the small engineering choices that determine how a product behaves once it meets real people and imperfect conditions. I enjoy understanding how things fit together, tracing a problem beyond its visible symptoms, and improving an implementation without making it needlessly elaborate.</p>
       <p className="reference-intro-copy">I’m still learning, and I want this site to reflect that honestly. I don’t consider a finished project proof that I have mastered its subject; it is usually evidence that I have found a better question to investigate. I’m trying to build sound technical foundations, develop independent judgement, and become more attentive to the difference between complexity that is necessary and complexity that is simply there.</p>
-    </header>
+    </div>
     <section className="reference-index-grid" aria-label="Writing">
       <div className="reference-index-column">
         <h2>Writing</h2>
@@ -58,7 +62,7 @@ function ReferenceHome({ onSecretTap }: { onSecretTap: () => void }) {
     <footer className="reference-connect">
       <p>Elsewhere, you can find me on <a href="https://github.com/TEJAS-MK2" target="_blank" rel="noopener noreferrer">GitHub</a> and <a href="https://www.instagram.com/koi.nam.nai.mila" target="_blank" rel="noopener noreferrer">Instagram</a>, or reach me at <a href="mailto:omarchyhyprland@gmail.com">email</a>.</p>
       <p className="reference-copyright">© 2026 Pijush Chakraborty</p>
-      <p className="reference-legal-links"><a href="/terms">Terms &amp; Conditions</a><span aria-hidden="true"> · </span><a href="/privacy">Privacy Policy</a></p>
+      <p className="reference-legal-links"><a onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); onNavigate('/terms') } }} href="/terms">Terms &amp; Conditions</a><span aria-hidden="true"> · </span><a onClick={event => { if (event.button === 0 && !event.metaKey && !event.ctrlKey && !event.shiftKey && !event.altKey) { event.preventDefault(); onNavigate('/privacy') } }} href="/privacy">Privacy Policy</a></p>
     </footer>
   </main>
 }
@@ -81,6 +85,7 @@ function SecretPlayground({ onClose }: { onClose: () => void }) {
   const [lines, setLines] = useState<string[]>(['PIJUSH / PRIVATE CONSOLE', 'A small corner of the internet. Type help to see what is here.'])
   const [round, setRound] = useState(0)
   const [score, setScore] = useState(0)
+  const [baseSymbol, setBaseSymbol] = useState(() => gameSymbols[Math.floor(Math.random() * gameSymbols.length)])
   const [oddIndex, setOddIndex] = useState(() => Math.floor(Math.random() * 4))
   const [oddSymbol, setOddSymbol] = useState(() => oddSymbols[Math.floor(Math.random() * oddSymbols.length)])
   const [feedback, setFeedback] = useState('Find the symbol that does not belong.')
@@ -106,9 +111,8 @@ function SecretPlayground({ onClose }: { onClose: () => void }) {
     }
   }, [])
   const startGame = () => { setMode('game'); setFeedback('Find the symbol that does not belong.') }
-  const runCommand = (event: FormEvent<HTMLFormElement>) => {
-    event.preventDefault()
-    const value = command.trim().toLowerCase()
+  const executeCommand = (rawValue: string) => {
+    const value = rawValue.trim().toLowerCase()
     if (!value) return
     setLines(current => [...current, '> ' + value])
     setCommand('')
@@ -122,12 +126,20 @@ function SecretPlayground({ onClose }: { onClose: () => void }) {
     else if (value === 'exit') onClose()
     else setLines(current => [...current, 'Command not found: ' + value + '. Try help.'])
   }
+  const runCommand = (event: FormEvent<HTMLFormElement>) => {
+    event.preventDefault()
+    executeCommand(command)
+  }
+  const nextRoundSymbols = () => {
+    setBaseSymbol(gameSymbols[Math.floor(Math.random() * gameSymbols.length)])
+    setOddIndex(Math.floor(Math.random() * 4))
+    setOddSymbol(oddSymbols[Math.floor(Math.random() * oddSymbols.length)])
+  }
   const chooseSymbol = (index: number) => {
     if (index === oddIndex) { setScore(value => value + 1); setFeedback('Exactly. Your pattern radar is working.') }
     else setFeedback('Not that one. Look for the odd shape.')
     setRound(value => value + 1)
-    setOddIndex(Math.floor(Math.random() * 4))
-    setOddSymbol(oddSymbols[Math.floor(Math.random() * oddSymbols.length)])
+    nextRoundSymbols()
   }
   const onDialogKeyDown = (event: KeyboardEvent<HTMLElement>) => {
     if (event.key === 'Escape') {
@@ -169,13 +181,13 @@ function SecretPlayground({ onClose }: { onClose: () => void }) {
       {mode === 'terminal' ? <div className="secret-terminal">
         <div className="secret-output" aria-live="polite">{lines.map((line, index) => <p key={index + '-' + line}>{line}</p>)}</div>
         <form className="secret-command" onSubmit={runCommand}><label htmlFor="secret-command-input">visitor<span>:</span>~$</label><input ref={inputRef} id="secret-command-input" value={command} onChange={event => setCommand(event.target.value)} autoComplete="off" spellCheck={false} aria-label="Terminal command" /><button type="submit">RUN ↵</button></form>
-        <p className="secret-hint">Try <button type="button" onClick={() => { setCommand('help'); inputRef.current?.focus() }}>help</button> or <button type="button" onClick={startGame}>play</button>.</p>
+        <p className="secret-hint">Try <button type="button" onClick={() => { executeCommand('help'); inputRef.current?.focus() }}>help</button> or <button type="button" onClick={startGame}>play</button>.</p>
       </div> : <div className="secret-game">
         <div className="secret-game-meta"><span>ROUND {String(round + 1).padStart(2, '0')}</span><span>SCORE {String(score).padStart(2, '0')}</span></div>
         <p className="secret-game-prompt">One of these shapes is different. Find it.</p>
-        <div className="secret-game-grid">{gameSymbols.map((symbol, index) => <button type="button" key={round + '-' + index} onClick={() => chooseSymbol(index)} aria-label={'Choose shape ' + (index + 1)} className="secret-game-tile">{index === oddIndex ? oddSymbol : symbol}</button>)}</div>
+        <div className="secret-game-grid">{[0, 1, 2, 3].map(index => <button type="button" key={round + '-' + index} onClick={() => chooseSymbol(index)} aria-label={'Choose shape ' + (index + 1)} className="secret-game-tile">{index === oddIndex ? oddSymbol : baseSymbol}</button>)}</div>
         <p className="secret-game-feedback" aria-live="polite">{feedback}</p>
-        <button className="secret-game-reset" type="button" onClick={() => { setScore(0); setRound(0); setFeedback('Score reset. Find the odd symbol.'); setOddIndex(Math.floor(Math.random() * 4)); setOddSymbol(oddSymbols[Math.floor(Math.random() * oddSymbols.length)]) }}>RESET SCORE ↺</button>
+        <button className="secret-game-reset" type="button" onClick={() => { setScore(0); setRound(0); setFeedback('Score reset. Find the odd symbol.'); nextRoundSymbols() }}>RESET SCORE ↺</button>
       </div>}
       <footer className="secret-window-foot"><span>NO TRACKING · JUST FOR FUN</span><span>ESC TO CLOSE</span></footer>
     </section>
@@ -239,7 +251,7 @@ export default function App() {
   }
 
   const page = path === '/'
-    ? <ReferenceHome onSecretTap={handleSecretTap} />
+    ? <ReferenceHome onSecretTap={handleSecretTap} onNavigate={navigate} />
     : <Suspense fallback={<div className="route-loading" role="status">Loading page…</div>}>
         <RoutePages path={path} />
       </Suspense>

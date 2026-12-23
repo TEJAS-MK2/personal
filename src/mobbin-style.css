@@ -1047,6 +1047,26 @@ body{
 .reference-site-frame .inner-page .story-layout h2 em{
   text-decoration:none;
 }
+.reference-site-frame .inner-page .story-layout>.eyebrow{
+  align-self:start;
+  margin:0;
+  padding-top:6px;
+}
+.reference-site-frame .inner-page .uses-list{
+  margin-top:0;
+  border-top:0;
+}
+.reference-site-frame .inner-page .interest-detail-list,
+.reference-site-frame .inner-page .now-focus-list{
+  border-top:0;
+}
+.reference-site-frame .inner-page .toolkit-row>h2{
+  margin:0;
+  color:#667383;
+  font:600 10px/1.8 Inter,"Helvetica Neue",Helvetica,Arial,sans-serif;
+  letter-spacing:.14em;
+}
+.mobile-menu-backdrop{display:none}
 .reference-site-frame .menu-toggle{
   border-color:#e5e1d9;
   background:#fff;
@@ -1059,6 +1079,16 @@ body{
   color:#23334e;
 }
 @media(max-width:650px){
+  .reference-site-frame .site-header{z-index:20}
+  .mobile-menu-backdrop{
+    position:fixed;
+    inset:0;
+    z-index:15;
+    display:block;
+    background:rgba(40,52,69,.16);
+    backdrop-filter:blur(2px);
+    -webkit-backdrop-filter:blur(2px);
+  }
   .reference-site-frame .main-nav.mobile-menu-open .nav-panel-heading{
     display:grid;
     gap:4px;

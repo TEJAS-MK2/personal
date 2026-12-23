@@ -60,6 +60,7 @@
     frame = 0
     currentPercentage = getPercentage()
     progress.value = Math.round(currentPercentage * 10) / 10
+    progress.setAttribute?.('aria-valuenow', String(progress.value))
     saveProgress()
   }
 
@@ -89,6 +90,7 @@
 
   currentPercentage = getPercentage()
   progress.value = Math.round(currentPercentage * 10) / 10
+  progress.setAttribute?.('aria-valuenow', String(progress.value))
 
   if (document.readyState === 'complete') {
     window.requestAnimationFrame(resumeFromSavedPosition)

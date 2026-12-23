@@ -2,12 +2,12 @@ import { useEffect, useMemo, useState, type ReactNode } from 'react'
 import './writing-archive.css'
 
 function PageIntro({ number, label, title, children }: { number: string; label: string; title: ReactNode; children?: ReactNode }) {
-  return <header className="page-intro">
+  return <div className="page-intro">
     <p className="eyebrow"><span>{number}</span>{label}</p>
     <span className="page-folio">PERSONAL NOTEBOOK / {number}</span>
     <h1>{title}</h1>
     {children && <div className="page-lede">{children}</div>}
-  </header>
+  </div>
 }
 
 const interests = [
@@ -250,8 +250,8 @@ export function WritingPage() {
     <p className="writing-results" role="status" aria-live="polite">
       {filteredEntries.length} {filteredEntries.length === 1 ? 'essay' : 'essays'} {savedOnly ? 'saved' : filtersActive ? 'found' : 'in the archive'}
     </p>
-    <ol className="writing-archive" aria-label="Published essays">
-      {filteredEntries.length > 0 ? filteredEntries.map(entry => {
+    {filteredEntries.length > 0 ? <ol className="writing-archive" aria-label="Published essays">
+      {filteredEntries.map(entry => {
         const slug = entrySlug(entry.href)
         const saved = bookmarks.includes(slug)
         const progress = readingProgress[slug]
@@ -281,11 +281,11 @@ export function WritingPage() {
               : <a href={entry.href}>READ AGAIN ↗</a>}
           </div>}
         </li>
-      }) : <li className="writing-empty">
-        <p>{savedOnly && bookmarks.length === 0 ? 'Nothing saved yet.' : 'No essays match those filters.'}</p>
-        <span>{savedOnly && bookmarks.length === 0 ? 'Use the save control beside an essay to build your reading list.' : 'Try another phrase, clear a filter, or choose a different topic.'}</span>
-      </li>}
-    </ol>
+      })}
+    </ol> : <div className="writing-empty">
+      <p>{savedOnly && bookmarks.length === 0 ? 'Nothing saved yet.' : 'No essays match those filters.'}</p>
+      <span>{savedOnly && bookmarks.length === 0 ? 'Use the save control beside an essay to build your reading list.' : 'Try another phrase, clear a filter, or choose a different topic.'}</span>
+    </div>}
     <p className="page-footnote">Nine essays · Independently written · Research links included with each piece.</p>
     <p className="writing-privacy-note">Bookmarks and reading progress stay in this browser. They are not sent to a server.</p>
   </div>
@@ -294,7 +294,7 @@ export function WritingPage() {
 export function UsesPage() {
   return <div className="inner-page">
     <PageIntro number="04" label="USES" title={<>The tools I reach for<br /><em>when making things.</em></>}><p>A practical snapshot of the software and environments I use. Not endorsements or skill rankings — just the current workbench.</p></PageIntro>
-    <div className="toolkit-list uses-list">{toolkit.map(item => <div className="toolkit-row" key={item.group}><span>{item.group}</span><p>{item.items}</p></div>)}</div>
+    <div className="toolkit-list uses-list">{toolkit.map(item => <div className="toolkit-row" key={item.group}><h2>{item.group}</h2><p>{item.items}</p></div>)}</div>
     <p className="page-footnote">The exact setup changes from project to project. I prefer tools that are understandable, reliable and easy to maintain.</p>
   </div>
 }
@@ -320,14 +320,21 @@ export function ContactPage() {
   </div>
 }
 
+function navigateWithinApp(event: React.MouseEvent<HTMLAnchorElement>, to: string) {
+  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+  event.preventDefault()
+  window.history.pushState({}, '', to)
+  window.dispatchEvent(new PopStateEvent('popstate'))
+}
+
 export function NotFoundPage() {
   return <div className="inner-page editorial-page not-found-page">
     <PageIntro number="404" label="PAGE NOT FOUND" title={<>That page isn’t here.<br /><em>Let’s find another way.</em></>}>
       <p>The address may be out of date, or the page may have moved. You can return to the homepage or browse the writing archive instead.</p>
     </PageIntro>
     <div className="not-found-actions">
-      <a className="not-found-home" href="/">Return to the homepage <span aria-hidden="true">↗</span></a>
-      <a href="/writing">Browse the writing archive <span aria-hidden="true">↗</span></a>
+      <a className="not-found-home" href="/" onClick={event => navigateWithinApp(event, '/')}>Return to the homepage <span aria-hidden="true">→</span></a>
+      <a href="/writing" onClick={event => navigateWithinApp(event, '/writing')}>Browse the writing archive <span aria-hidden="true">→</span></a>
     </div>
   </div>
 }
