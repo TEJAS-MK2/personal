@@ -5,6 +5,7 @@ export default defineConfig({
   plugins: [react()],
   base: '/',
   build: {
+    target: 'es2022',
     rollupOptions: {
       output: {
         manualChunks(id) {

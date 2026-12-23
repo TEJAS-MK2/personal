@@ -236,7 +236,20 @@ test('interior routes, standalone essays, SVGs, and favicons stay aligned to the
   assert.ok(existsSync(new URL('../public/favicon.ico', import.meta.url)))
   for (const slug of publishedEssays) {
     const html = read(`../public/writing/${slug}.html`)
-    assert.ok(html.includes('%23283445'), `${slug}: inline favicon should use homepage ink color`)
+    assert.ok(html.includes('href="/favicon.svg"'), `${slug}: should reuse shared /favicon.svg`)
   }
 })
+
+test('secret playground help executes directly, odd-one-out uses a consistent base shape, and landmarks/headings are valid', () => {
+  const app = read('../src/App.tsx')
+  const pages = read('../src/pages/Pages.tsx')
+  const progress = read('../public/reading-progress.js')
+  assert.match(app, /executeCommand\('help'\)/)
+  assert.match(app, /index === oddIndex \? oddSymbol : baseSymbol/)
+  assert.doesNotMatch(app, /<header className="reference-introduction">/)
+  assert.doesNotMatch(pages, /<header className="page-intro">/)
+  assert.match(pages, /<h2>\{item\.group\}<\/h2>/)
+  assert.match(progress, /aria-valuenow/)
+})
+
 

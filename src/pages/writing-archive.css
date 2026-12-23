@@ -1,7 +1,7 @@
-/* Search and topic controls for the editorial writing archive. */
+/* Search, topic filtering, saved essays, and resume cue for the writing archive. */
 .writing-filter{
   display:grid;
-  grid-template-columns:minmax(0,1fr) minmax(200px,.58fr) auto;
+  grid-template-columns:minmax(0,1fr) minmax(190px,.58fr) auto auto;
   align-items:end;
   gap:14px;
   margin:34px 0 0;
@@ -28,12 +28,6 @@
   transition:border-color .18s ease,box-shadow .18s ease;
 }
 .writing-filter input::placeholder{color:var(--faint);opacity:1}
-.writing-filter input:focus-visible,
-.writing-filter select:focus-visible,
-.writing-filter-clear:focus-visible{
-  outline:2px solid var(--accent);
-  outline-offset:3px;
-}
 .writing-filter input:focus-visible,
 .writing-filter select:focus-visible{border-color:var(--accent)}
 .writing-filter-clear{
@@ -62,29 +56,7 @@
   text-align:center;
 }
 .writing-empty p{margin:0 0 7px;color:var(--ink);font:500 23px var(--display)}
-.writing-empty span{font-size:12px;line-height:1.8}
-@media(max-width:650px){
-  .writing-filter{
-    grid-template-columns:1fr;
-    gap:13px;
-    margin-top:27px;
-    padding-bottom:17px;
-  }
-  .writing-filter-clear{width:max-content}
-  .writing-results{margin:16px 0 -18px}
-  .writing-empty{padding:34px 10px}
-}
-@media(prefers-reduced-motion:reduce){
-  .writing-filter input,
-  .writing-filter select,
-  .writing-filter-clear{transition:none}
-}
-
-
-/* Personal reading library: saved essays and a quiet resume cue. */
-.writing-filter{
-  grid-template-columns:minmax(0,1fr) minmax(190px,.58fr) auto auto;
-}
+.writing-empty span{display:block;font-size:12px;line-height:1.8}
 .writing-saved-filter{
   display:inline-flex;
   align-items:center;
@@ -189,6 +161,9 @@
 .writing-bookmark>span:first-child{font:19px/1 var(--sans)}
 .writing-bookmark:hover,
 .writing-bookmark.is-saved{color:var(--accent)}
+.writing-filter input:focus-visible,
+.writing-filter select:focus-visible,
+.writing-filter-clear:focus-visible,
 .writing-bookmark:focus-visible,
 .writing-saved-filter:focus-visible,
 .writing-continue-link:focus-visible,
@@ -219,14 +194,20 @@
   font-size:10px;
   line-height:1.7;
 }
-.writing-empty span{display:block}
 @media(max-width:900px){
   .writing-filter{grid-template-columns:minmax(0,1fr) minmax(175px,.75fr) auto}
   .writing-filter-clear{grid-column:1/-1;justify-self:start}
 }
 @media(max-width:650px){
-  .writing-filter{grid-template-columns:1fr}
-  .writing-filter-clear{grid-column:auto}
+  .writing-filter{
+    grid-template-columns:1fr;
+    gap:13px;
+    margin-top:27px;
+    padding-bottom:17px;
+  }
+  .writing-filter-clear{grid-column:auto;width:max-content}
+  .writing-results{margin:16px 0 -18px}
+  .writing-empty{padding:34px 10px}
   .writing-saved-filter{width:max-content;min-width:105px}
   .writing-continue{
     display:grid;
@@ -247,6 +228,9 @@
   .writing-entry-progress a{justify-self:end}
 }
 @media(prefers-reduced-motion:reduce){
+  .writing-filter input,
+  .writing-filter select,
+  .writing-filter-clear,
   .writing-saved-filter,
   .writing-progress-track>span,
   .writing-continue-link,
